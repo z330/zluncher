@@ -1,0 +1,2765 @@
+# Vietnamese translation of ZLuncher's interface.
+# A machine draft: not reviewed by a native speaker yet. Corrections welcome:
+# see docs/DEVELOPMENT.md (Translations).
+msgid ""
+msgstr ""
+"Project-Id-Version: ZLuncher\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Draft: machine, needs native review\n"
+
+#: source/content/desktop/backend_desktop.cpp
+#, c-format
+msgid "ZLuncher {1} on this computer - a catalogue and downloader for your own PS3 content lists. No games or PKGs are included: add your content sources in Settings."
+msgstr "ZLuncher {1} trên máy tính này - danh mục và trình tải cho các danh sách nội dung PS3 của riêng bạn. Không kèm sẵn trò chơi hay PKG nào: hãy thêm nguồn nội dung trong Cài đặt."
+
+#: source/content/desktop/backend_desktop.cpp
+#, c-format
+msgid "Packages are saved to {1}. Nothing is installed here: copy a PKG to a PS3 (a USB drive's packages folder, or /dev_hdd0/packages) and install it there."
+msgstr "Các gói được lưu vào {1}. Không có gì được cài ở đây: hãy chép PKG sang PS3 (thư mục packages trên ổ USB, hoặc /dev_hdd0/packages) rồi cài trên đó."
+
+#: source/content/desktop/backend_desktop.cpp
+msgid "Free software under the GNU GPL v3; see the licenses folder beside the program."
+msgstr "Phần mềm tự do theo giấy phép GNU GPL v3; xem thư mục licenses cạnh chương trình."
+
+#: source/content/desktop/backend_desktop.cpp source/content/ps3/backend_ps3.cpp
+msgid "Cover art from GameTDB. Game details from the PlayStation Store. Screenshots and box art from libretro-thumbnails - https://github.com/libretro-thumbnails."
+msgstr "Ảnh bìa từ GameTDB. Thông tin trò chơi từ PlayStation Store. Ảnh chụp màn hình và ảnh hộp từ libretro-thumbnails - https://github.com/libretro-thumbnails."
+
+#: source/content/desktop/backend_desktop.cpp
+msgid "Built with SDL2 and libcurl."
+msgstr "Xây dựng bằng SDL2 và libcurl."
+
+#: source/content/desktop/backend_desktop.cpp
+msgid "Show in folder"
+msgstr "Mở thư mục"
+
+#: source/content/host/backend_host.cpp source/content/ps3/backend_ps3.cpp
+#, c-format
+msgid "ZLuncher {1} for PS3 - a catalogue and downloader for your own content lists. No games or PKGs are included: add your content sources in Settings."
+msgstr "ZLuncher {1} cho PS3 - danh mục và trình tải cho các danh sách nội dung của riêng bạn. Không kèm sẵn trò chơi hay PKG nào: hãy thêm nguồn nội dung trong Cài đặt."
+
+#: source/content/host/backend_host.cpp source/content/ps3/backend_ps3.cpp
+msgid "Free software under the GNU GPL v3; see USRDIR/licenses in the package."
+msgstr "Phần mềm tự do theo giấy phép GNU GPL v3; xem USRDIR/licenses trong gói."
+
+#: source/content/host/backend_host.cpp source/content/ps3/backend_ps3.cpp
+msgid "Built with PSL1GHT."
+msgstr "Xây dựng bằng PSL1GHT."
+
+#: source/content/host/backend_host.cpp source/content/ps3/installer_ps3.cpp
+msgid "This file is not a PS3 package."
+msgstr "Tệp này không phải là gói PS3."
+
+#: source/content/host/backend_host.cpp source/content/ps3/installer_ps3.cpp
+#, c-format
+msgid "Deleted {1}."
+msgstr "Đã xóa {1}."
+
+#: source/content/host/backend_host.cpp source/content/ps3/installer_ps3.cpp source/store/downloads.cpp
+#, c-format
+msgid "Could not delete {1}."
+msgstr "Không thể xóa {1}."
+
+#: source/content/host/backend_host.cpp source/content/ps3/backend_ps3.cpp
+msgid "Send to XMB"
+msgstr "Gửi sang XMB"
+
+#: source/content/ps3/backend_ps3.cpp
+#, c-format
+msgid "Packages are saved to /dev_hdd0/packages (or a USB drive). Send to XMB hands one to the console's own installer: install it from the XMB, {1}."
+msgstr "Các gói được lưu vào /dev_hdd0/packages (hoặc ổ USB). Gửi sang XMB sẽ chuyển gói cho trình cài đặt của chính máy: hãy cài gói từ XMB, {1}."
+
+#: source/content/ps3/backend_ps3.cpp
+#, c-format
+msgid "Its settings, content lists and metadata live in {1}."
+msgstr "Cài đặt, danh sách nội dung và siêu dữ liệu của ứng dụng nằm trong {1}."
+
+#: source/content/ps3/backend_ps3.cpp source/ui/screens/options.cpp
+msgid "Could not change the app icon."
+msgstr "Không thể đổi biểu tượng ứng dụng."
+
+#: source/content/ps3/backend_ps3.cpp
+msgid "In RPCS3: quit ZLuncher, choose File > Boot VSH/XMB and press the PS button once. In the Game column, select ★ Install with this title and press X, then leave with Emulation > Stop."
+msgstr "Trong RPCS3: thoát ZLuncher, chọn File > Boot VSH/XMB và nhấn nút PS một lần. Trong cột Game, chọn ★ Install có tên này và nhấn X, rồi thoát bằng Emulation > Stop."
+
+#: source/content/ps3/backend_ps3.cpp
+msgid "Waiting in XMB - in RPCS3: File > Boot VSH/XMB, then Game > ★ Install"
+msgstr "Đang chờ trong XMB - trong RPCS3: File > Boot VSH/XMB, rồi Game > ★ Install"
+
+#: source/content/ps3/installer_ps3.cpp
+#, c-format
+msgid "{1}: the package's content ID ({2}) is not valid."
+msgstr "{1}: ID nội dung của gói ({2}) không hợp lệ."
+
+#: source/content/ps3/installer_ps3.cpp
+msgid "The package's content ID differs from its list's licence."
+msgstr "ID nội dung của gói không khớp với giấy phép trong danh sách."
+
+#: source/content/ps3/installer_ps3.cpp
+#, c-format
+msgid "{1} is on the USB drive. On the XMB go to Game > Package Manager > Install Package Files > Standard, select it and press X. It installs straight from the USB drive."
+msgstr ""
+
+#: source/content/ps3/installer_ps3.cpp
+#, c-format
+msgid "Could not queue {1} for installing: {2}"
+msgstr "Không thể đưa {1} vào hàng chờ cài: {2}"
+
+#: source/content/ps3/installer_ps3.cpp
+#, c-format
+msgid "{1} is ready to install from the XMB: {2}."
+msgstr "{1} đã sẵn sàng để cài từ XMB: {2}."
+
+#: source/content/ps3/installer_ps3.cpp
+#, c-format
+msgid "No PKG of {1} is waiting in the XMB."
+msgstr "Không có PKG nào của {1} đang chờ trong XMB."
+
+#: source/content/ps3/installer_ps3.cpp
+#, c-format
+msgid "Deleted the PKG of {1} waiting in the XMB."
+msgstr "Đã xóa PKG của {1} đang chờ trong XMB."
+
+#: source/content/ps3/installer_ps3.cpp
+msgid "Could not delete all of the PKG waiting in the XMB."
+msgstr "Không thể xóa hết PKG đang chờ trong XMB."
+
+#: source/content/ps3/installer_ps3.cpp
+msgid "its list gives no content ID, which the XMB needs to name the package."
+msgstr "danh sách không có ID nội dung, trong khi XMB cần ID này để đặt tên gói."
+
+#: source/content/ps3/installer_ps3.cpp
+msgid "the XMB's Download Manager only takes http:// links."
+msgstr "Download Manager của XMB chỉ nhận liên kết http://."
+
+#: source/content/ps3/installer_ps3.cpp
+msgid "config.json gives custom HTTP headers for its server, which the XMB's Download Manager cannot send."
+msgstr "config.json đặt HTTP header tùy chỉnh cho máy chủ này, nhưng Download Manager của XMB không gửi được các header đó."
+
+#: source/content/ps3/installer_ps3.cpp
+#, c-format
+msgid "{1} cannot be downloaded in the background: {2}"
+msgstr "Không thể tải {1} trong nền: {2}"
+
+#: source/content/ps3/installer_ps3.cpp
+#, c-format
+msgid "{1} is already in the XMB's downloads."
+msgstr "{1} đã có trong mục tải xuống của XMB."
+
+#: source/content/ps3/installer_ps3.cpp
+#, c-format
+msgid "Could not reach the server for {1}. Check the network and try again."
+msgstr "Không kết nối được máy chủ của {1}. Hãy kiểm tra mạng rồi thử lại."
+
+#: source/content/ps3/installer_ps3.cpp source/ui/screens/common.cpp
+#, c-format
+msgid "Not enough free space for {1}: it needs {2}, {3} is free."
+msgstr "Không đủ dung lượng trống cho {1}: cần {2}, còn trống {3}."
+
+#: source/content/ps3/installer_ps3.cpp
+#, c-format
+msgid "Could not add {1} to the XMB's downloads: {2}"
+msgstr "Không thể thêm {1} vào mục tải xuống của XMB: {2}"
+
+#: source/content/ps3/installer_ps3.cpp
+#, c-format
+msgid "{1} was added to the XMB's downloads. Restart the PS3 to start it (the console only picks up new background downloads when it starts); once downloaded it is listed to install in {2}."
+msgstr "Đã thêm {1} vào mục tải xuống của XMB. Hãy khởi động lại PS3 để bắt đầu tải (máy chỉ nhận lượt tải nền mới khi khởi động); tải xong, gói sẽ hiện để cài trong {2}."
+
+#: source/content/ps3/installer_ps3.cpp
+#, c-format
+msgid "{1} is not in the XMB's downloads."
+msgstr "{1} không có trong mục tải xuống của XMB."
+
+#: source/content/ps3/installer_ps3.cpp
+#, c-format
+msgid "Removed {1} from the XMB's downloads."
+msgstr "Đã gỡ {1} khỏi mục tải xuống của XMB."
+
+#: source/content/ps3/installer_ps3.cpp
+#, c-format
+msgid "Could not remove all of {1} from the XMB's downloads."
+msgstr "Không thể gỡ hết {1} khỏi mục tải xuống của XMB."
+
+#: source/content/ps3/installer_ps3.cpp
+msgid "The install was handed to the XMB."
+msgstr "Đã chuyển việc cài đặt cho XMB."
+
+#: source/content/ps3/installer_ps3.h
+msgid "Game > ★ Package Manager > ★ PlayStation™Network Content"
+msgstr "Game > ★ Package Manager > ★ PlayStation™Network Content"
+
+#: source/content/ps3/ps3_install_task.cpp
+msgid "The package is missing or empty."
+msgstr "Gói bị thiếu hoặc trống."
+
+#: source/content/ps3/ps3_install_task.cpp
+msgid "This is not a PS3 package (no content ID in its header)."
+msgstr "Đây không phải là gói PS3 (header không có ID nội dung)."
+
+#: source/content/ps3/ps3_install_task.cpp
+#, c-format
+msgid "Could not create {1}."
+msgstr "Không thể tạo {1}."
+
+#: source/content/ps3/ps3_install_task.cpp
+#, c-format
+msgid "Could not prepare the install task in {1}."
+msgstr "Không thể chuẩn bị tác vụ cài đặt trong {1}."
+
+#: source/content/ps3/ps3_install_task.cpp
+msgid "The list gives no content ID for it."
+msgstr "Danh sách không có ID nội dung cho mục này."
+
+#: source/content/ps3/ps3_install_task.cpp
+msgid "Its size is not known."
+msgstr "Không rõ dung lượng."
+
+#: source/content/ps3/ps3_install_task.cpp
+msgid "Its link is not a web address."
+msgstr "Liên kết không phải là địa chỉ web."
+
+#: source/content/ps3/ps3_install_task.cpp
+#, c-format
+msgid "Could not prepare the download task in {1} (is there {2} free?)."
+msgstr "Không thể chuẩn bị tác vụ tải xuống trong {1} (còn trống {2} không?)."
+
+#: source/content/ps3/ps3_keys.cpp
+msgid "Keys file: not found. Licences and package icons and backgrounds use ZLuncher's built-in keys. Avatar and theme pictures need the keys file. See the README, Keys file."
+msgstr ""
+
+#: source/content/ps3/ps3_keys.cpp
+msgid "Keys file: not found. This build has no built-in keys, so licences, avatar and theme pictures, and package icons and backgrounds are off. See the README, Keys file."
+msgstr ""
+
+#: source/content/ps3/ps3_keys.cpp
+#, c-format
+msgid "Keys file: found, {1} of {2} keys loaded."
+msgstr "Tệp khóa: đã tìm thấy, đã nạp {1}/{2} khóa."
+
+#: source/content/ps3/ps3_keys.cpp
+msgid "Some keys are missing or wrong, so the features that need them are off; the log names them."
+msgstr "Một số khóa bị thiếu hoặc sai nên các tính năng cần chúng bị tắt; nhật ký ghi tên các khóa đó."
+
+#: source/content/ps3/ps3_license.cpp
+msgid "The licence found does not match this content."
+msgstr "Giấy phép tìm thấy không khớp với nội dung này."
+
+#: source/content/ps3/ps3_license.cpp
+msgid "A licence needs a valid content ID."
+msgstr "Giấy phép cần ID nội dung hợp lệ."
+
+#: source/content/ps3/ps3_license.cpp
+msgid "Console or USB drive"
+msgstr "Máy hoặc ổ USB"
+
+#: source/content/ps3/ps3_license.cpp
+msgid "Backup file"
+msgstr "Tệp sao lưu"
+
+#: source/content/ps3/ps3_license.cpp
+msgid "User profile"
+msgstr "Hồ sơ người dùng"
+
+#: source/content/ps3/ps3_license.cpp
+msgid "List link"
+msgstr "Liên kết trong danh sách"
+
+#: source/content/ps3/ps3_license.cpp
+msgid "The list's licence link could not be used."
+msgstr "Không thể dùng liên kết giấy phép của danh sách."
+
+#: source/content/ps3/ps3_license.cpp
+msgid "Invalid content ID."
+msgstr "ID nội dung không hợp lệ."
+
+#: source/content/ps3/ps3_license.cpp
+msgid "The console's account could not be read; the licence was not finished."
+msgstr "Không đọc được tài khoản của máy; giấy phép chưa hoàn tất."
+
+#: source/content/ps3/ps3_license.cpp
+msgid "The console could not be identified; the licence was not finished."
+msgstr "Không nhận diện được máy; giấy phép chưa hoàn tất."
+
+#: source/content/ps3/ps3_license.cpp
+msgid "The licence needs the keys file; see the developer guide."
+msgstr "Giấy phép cần tệp khóa; xem hướng dẫn dành cho nhà phát triển."
+
+#: source/content/ps3/ps3_license.cpp
+msgid "The licence could not be finished."
+msgstr "Không thể hoàn tất giấy phép."
+
+#: source/content/ps3/ps3_license.cpp
+#, c-format
+msgid "Licence found: {1}."
+msgstr "Đã tìm thấy giấy phép: {1}."
+
+#: source/content/ps3/ps3_license.cpp
+msgid "The licence note could not be saved."
+msgstr "Không thể lưu ghi chú giấy phép."
+
+#: source/content/ps3/ps3_license.cpp
+msgid "No licence was found. The package is kept, but it may not start without one."
+msgstr "Không tìm thấy giấy phép. Gói vẫn được giữ, nhưng có thể không chạy nếu thiếu giấy phép."
+
+#: source/content/ps3/ps3_license.cpp
+msgid "The list's licence is not valid."
+msgstr "Giấy phép trong danh sách không hợp lệ."
+
+#: source/content/ps3/ps3_license.cpp
+msgid "The list's licence does not match a content ID."
+msgstr "Giấy phép trong danh sách không khớp với ID nội dung nào."
+
+#: source/content/ps3/ps3_license.cpp
+msgid "Could not create the licence folder."
+msgstr "Không thể tạo thư mục giấy phép."
+
+#: source/content/ps3/ps3_license.cpp
+msgid "No activated account on the console; the licence was not finished."
+msgstr "Máy không có tài khoản đã kích hoạt; giấy phép chưa hoàn tất."
+
+#: source/content/ps3/ps3_license.cpp
+msgid "Licence saved"
+msgstr "Đã lưu giấy phép"
+
+#: source/content/ps3/ps3_license.cpp
+msgid "Existing licence kept"
+msgstr "Đã giữ giấy phép hiện có"
+
+#: source/content/ps3/ps3_license.cpp
+#, c-format
+msgid "{1} of {2} accounts"
+msgstr "{1}/{2} tài khoản"
+
+#: source/content/ps3/ps3_psn_art.cpp
+msgid "Avatar and theme pictures need the keys file; see the README."
+msgstr "Ảnh avatar và chủ đề cần tệp khóa; xem README."
+
+#: source/content/ps3/rules_ps3.cpp
+msgid "Missing from list - package only"
+msgstr "Danh sách không có - chỉ có gói"
+
+#: source/content/ps3/rules_ps3.cpp
+msgid "Not required by list"
+msgstr "Danh sách không yêu cầu"
+
+#: source/content/ps3/rules_ps3.cpp
+msgid "Not supplied by list"
+msgstr "Danh sách không cung cấp"
+
+#: source/content/ps3/rules_ps3.cpp
+msgid "Supplied by list"
+msgstr "Từ danh sách"
+
+#: source/content/ps3/rules_ps3.cpp
+msgid "Invalid in list"
+msgstr "Không hợp lệ trong danh sách"
+
+#: source/content/ps3/rules_ps3.cpp source/ui/diagnostics.cpp
+msgid "Network"
+msgstr "Mạng"
+
+#: source/content/ps3/rules_ps3.cpp
+msgid "Video"
+msgstr "Video"
+
+#: source/content/ps3/rules_ps3.cpp source/store/ratings.cpp source/ui/screens/settings.cpp
+msgid "Music"
+msgstr "Âm nhạc"
+
+#: source/content/ps3/rules_ps3.cpp
+msgid "Photo"
+msgstr "Ảnh"
+
+#: source/content/ps3/rules_ps3.cpp
+msgid "TV"
+msgstr "TV"
+
+#: source/content/ps3/rules_ps3.cpp
+msgid "Game"
+msgstr "Trò chơi"
+
+#: source/content/ps3/rules_ps3.cpp
+msgid "This title cannot be removed from ZLuncher."
+msgstr "Không thể gỡ tựa này bằng ZLuncher."
+
+#: source/content/ps3/rules_ps3.cpp
+msgid "Select the installed game itself to remove it."
+msgstr "Hãy chọn chính trò chơi đã cài để gỡ."
+
+#: source/content/ps3/rules_ps3.cpp
+msgid "This title is not installed."
+msgstr "Tựa này chưa được cài."
+
+#: source/core/audio.cpp source/ui/diagnostics.cpp source/ui/screens/options.cpp source/ui/screens/settings.cpp
+msgid "Off"
+msgstr "Tắt"
+
+#: source/core/audio.cpp
+msgid "Fantasy"
+msgstr "Huyền ảo"
+
+#: source/core/audio.cpp source/ui/theme.cpp
+msgid "Crystal"
+msgstr "Pha lê"
+
+#: source/core/audio.cpp
+msgid "Music box"
+msgstr "Hộp nhạc"
+
+#: source/core/audio.cpp
+msgid "Lo-fi"
+msgstr "Lo-fi"
+
+#: source/core/audio.cpp
+msgid "Night drive"
+msgstr "Lái xe đêm"
+
+#: source/core/audio.cpp
+msgid "Pixel quest"
+msgstr "Phiêu lưu pixel"
+
+#: source/core/audio.cpp
+msgid "Ambient"
+msgstr "Không gian"
+
+#: source/core/audio.cpp
+msgid "Chiptune"
+msgstr "Chiptune"
+
+#: source/net/http.cpp
+msgid "The address is not a valid http:// or https:// URL."
+msgstr "Địa chỉ không phải là URL http:// hoặc https:// hợp lệ."
+
+#: source/net/http.cpp
+msgid "Too many redirects."
+msgstr "Quá nhiều lần chuyển hướng."
+
+#: source/net/http.cpp
+msgid "The server sent an invalid resume range. The partial file was kept."
+msgstr "Máy chủ gửi phạm vi tải tiếp không hợp lệ. Đã giữ tệp tải dở."
+
+#: source/net/http.cpp
+msgid "The file on the server keeps changing. Try again later."
+msgstr "Tệp trên máy chủ liên tục thay đổi. Hãy thử lại sau."
+
+#: source/net/http.cpp
+msgid "Not enough free space for this download."
+msgstr "Không đủ dung lượng trống cho lượt tải này."
+
+#: source/net/http.cpp
+msgid "Could not write the file (is the storage full?)."
+msgstr "Không thể ghi tệp (bộ nhớ đã đầy?)."
+
+#: source/net/http.cpp
+msgid "The download ended early."
+msgstr "Lượt tải kết thúc sớm."
+
+#: source/net/http.cpp
+msgid "No response from the server."
+msgstr "Máy chủ không phản hồi."
+
+#: source/net/http.cpp
+msgid "Could not start a download worker. The partial download was kept; try again."
+msgstr "Không thể khởi chạy tiến trình tải. Đã giữ phần tải dở; hãy thử lại."
+
+#: source/net/http.cpp
+msgid "The file changed on the server during the download."
+msgstr "Tệp trên máy chủ đã thay đổi trong lúc tải."
+
+#: source/net/http.cpp
+#, c-format
+msgid "No answer from {1} (the secure connection stalled; this console's TLS may not support the server)."
+msgstr "Không có phản hồi từ {1} (kết nối bảo mật bị treo; TLS của máy này có thể không hỗ trợ máy chủ)."
+
+#: source/net/http.cpp
+#, c-format
+msgid "No answer from {1}: {2}."
+msgstr "Không có phản hồi từ {1}: {2}."
+
+#: source/net/http.cpp
+#, c-format
+msgid "No answer from {1} ({2})."
+msgstr "Không có phản hồi từ {1} ({2})."
+
+#: source/net/http.cpp
+#, c-format
+msgid "No answer from {1}."
+msgstr "Không có phản hồi từ {1}."
+
+#: source/net/http.cpp
+#, c-format
+msgid "A secure connection to {1} failed: {2}."
+msgstr "Kết nối bảo mật tới {1} thất bại: {2}."
+
+#: source/net/http.cpp
+#, c-format
+msgid "A secure connection to {1} could not be made ({2})."
+msgstr "Không thể tạo kết nối bảo mật tới {1} ({2})."
+
+#: source/net/http.cpp
+#, c-format
+msgid "The request to {1} failed: {2}."
+msgstr "Yêu cầu tới {1} thất bại: {2}."
+
+#: source/net/http.cpp
+#, c-format
+msgid "Could not find the server {1}."
+msgstr "Không tìm thấy máy chủ {1}."
+
+#: source/net/http.cpp
+#, c-format
+msgid "Could not connect to {1}."
+msgstr "Không thể kết nối tới {1}."
+
+#: source/net/http.cpp
+#, c-format
+msgid "Could not send the request to {1}."
+msgstr "Không thể gửi yêu cầu tới {1}."
+
+#: source/net/http.cpp
+#, c-format
+msgid "The connection to {1} stalled and was closed."
+msgstr "Kết nối tới {1} bị treo và đã bị đóng."
+
+#: source/net/http.cpp
+#, c-format
+msgid "Could not create the request ({1})."
+msgstr "Không thể tạo yêu cầu ({1})."
+
+#: source/net/http.cpp
+msgid "Cancelled."
+msgstr "Đã hủy."
+
+#: source/net/http.cpp
+msgid "The connection closed early."
+msgstr "Kết nối bị đóng sớm."
+
+#: source/net/http.cpp
+msgid "The network library could not start."
+msgstr "Không thể khởi động thư viện mạng."
+
+#: source/net/http.cpp
+msgid "Could not start a connection."
+msgstr "Không thể bắt đầu kết nối."
+
+#: source/net/http.cpp
+msgid "Could not start a secure connection."
+msgstr "Không thể bắt đầu kết nối bảo mật."
+
+#: source/net/http.cpp
+msgid "Could not open a connection."
+msgstr "Không thể mở kết nối."
+
+#: source/net/http.cpp
+msgid "Could not send the request."
+msgstr "Không thể gửi yêu cầu."
+
+#: source/net/http.cpp
+msgid "The server did not answer with HTTP."
+msgstr "Máy chủ không trả lời bằng HTTP."
+
+#: source/net/http.cpp
+msgid "The network is not available."
+msgstr "Mạng không khả dụng."
+
+#: source/net/http.cpp
+msgid "Invalid address."
+msgstr "Địa chỉ không hợp lệ."
+
+#: source/net/http.cpp
+msgid "ZLuncher is closing."
+msgstr "ZLuncher đang đóng."
+
+#: source/net/http.cpp
+msgid "HTTPS is not available in the host build."
+msgstr "HTTPS không có trong bản dành cho máy tính."
+
+#: source/net/http.cpp
+msgid "The server asked for a sign-in, or rejected the one in config.json's HTTP headers (401)."
+msgstr "Máy chủ yêu cầu đăng nhập, hoặc đã từ chối thông tin đăng nhập trong HTTP header của config.json (401)."
+
+#: source/net/http.cpp
+msgid "The server refused access (403). Check the account's permissions."
+msgstr "Máy chủ từ chối truy cập (403). Hãy kiểm tra quyền của tài khoản."
+
+#: source/net/http.cpp
+msgid "The server has no such page (404)."
+msgstr "Máy chủ không có trang này (404)."
+
+#: source/net/http.cpp
+#, c-format
+msgid "The server had an internal error ({1})."
+msgstr "Máy chủ gặp lỗi nội bộ ({1})."
+
+#: source/net/http.cpp
+#, c-format
+msgid "The server answered with status {1}."
+msgstr "Máy chủ trả về mã trạng thái {1}."
+
+#: source/net/http.cpp
+msgid "No response from the server. Check the address and the network connection."
+msgstr "Máy chủ không phản hồi. Hãy kiểm tra địa chỉ và kết nối mạng."
+
+#: source/store/catalog.cpp
+msgid "Games"
+msgstr "Trò chơi"
+
+#: source/store/catalog.cpp
+msgid "Apps"
+msgstr "Ứng dụng"
+
+#: source/store/catalog.cpp
+msgid "Updates"
+msgstr "Cập nhật"
+
+#: source/store/catalog.cpp
+msgid "Demos"
+msgstr "Bản demo"
+
+#: source/store/catalog.cpp
+msgid "Emulators"
+msgstr "Giả lập"
+
+#: source/store/catalog.cpp
+msgid "Themes"
+msgstr "Chủ đề"
+
+#: source/store/catalog.cpp
+msgid "Avatars"
+msgstr "Avatar"
+
+#: source/store/catalog.cpp
+msgid "Tools"
+msgstr "Công cụ"
+
+#: source/store/catalog.cpp source/store/catalog.h
+msgid "Other"
+msgstr "Khác"
+
+#: source/store/catalog.cpp source/store/catalog.h
+msgid "All"
+msgstr "Tất cả"
+
+#: source/store/catalog.cpp
+msgid "Utilities"
+msgstr "Tiện ích"
+
+#: source/store/catalog.cpp
+msgid "Media"
+msgstr "Đa phương tiện"
+
+#: source/store/catalog.cpp
+msgid "Not enough memory to load the lists"
+msgstr "Không đủ bộ nhớ để tải danh sách"
+
+#: source/store/catalog.h source/store/metadata.cpp source/ui/screens/options.cpp
+msgid "Asia"
+msgstr "Châu Á"
+
+#: source/store/catalog.h source/store/metadata.cpp source/ui/screens/options.cpp
+msgid "Europe"
+msgstr "Châu Âu"
+
+#: source/store/catalog.h source/store/metadata.cpp source/ui/screens/options.cpp
+msgid "Japan"
+msgstr "Nhật Bản"
+
+#: source/store/catalog.h source/store/metadata.cpp source/ui/screens/options.cpp
+msgid "USA"
+msgstr "Mỹ"
+
+#: source/store/config.cpp source/store/list_parse.cpp
+msgid "not valid JSON"
+msgstr "JSON không hợp lệ"
+
+#: source/store/config.cpp
+msgid "no http:// or https:// list addresses"
+msgstr "không có địa chỉ danh sách http:// hoặc https://"
+
+#: source/store/downloads.cpp
+msgid "Interrupted when ZLuncher closed. Resume to continue from where it stopped."
+msgstr "Bị gián đoạn khi ZLuncher đóng. Chọn Tiếp tục để tải tiếp từ chỗ đã dừng."
+
+#: source/store/downloads.cpp
+#, c-format
+msgid "{1} is not connected. Reconnect it, then resume: this download stays on that drive."
+msgstr "{1} chưa được kết nối. Hãy cắm lại rồi tiếp tục: lượt tải này vẫn nằm trên ổ đó."
+
+#: source/store/downloads.cpp
+#, c-format
+msgid "{1} is {2}: a FAT32 USB drive cannot hold a file of 4 GB or more. Download it to the console, or to an exFAT or NTFS drive."
+msgstr "{1} có dung lượng {2}: ổ USB FAT32 không chứa được tệp từ 4 GB trở lên. Hãy tải về máy, hoặc về ổ exFAT hay NTFS."
+
+#: source/store/downloads.cpp
+msgid "Stopped. Downloading it again continues from here."
+msgstr "Đã dừng. Tải lại sẽ tiếp tục từ đây."
+
+#: source/store/downloads.cpp
+msgid "Paused."
+msgstr "Đã tạm dừng."
+
+#: source/store/downloads.cpp
+msgid "The download could not be read back from its drive, so it was kept. Try again."
+msgstr "Không đọc lại được tệp tải xuống từ ổ của nó, nên tệp được giữ lại. Hãy thử lại."
+
+#: source/store/downloads.cpp
+msgid "The server did not send a PS3 package (the file was removed)."
+msgstr "Máy chủ không gửi gói PS3 (tệp đã bị xóa)."
+
+#: source/store/downloads.cpp
+#, c-format
+msgid "The file is {1} but the list says {2}: it may be damaged, or the list out of date. The file was kept."
+msgstr "Tệp có dung lượng {1} nhưng danh sách ghi {2}: tệp có thể bị hỏng, hoặc danh sách đã cũ. Đã giữ lại tệp."
+
+#: source/store/downloads.cpp
+msgid "The file does not match the list's SHA-256 checksum: it is damaged or was altered, so it was deleted."
+msgstr "Tệp không khớp checksum SHA-256 của danh sách: tệp bị hỏng hoặc đã bị sửa nên đã bị xóa."
+
+#: source/store/downloads.cpp
+#, c-format
+msgid "Downloaded to {1}"
+msgstr "Đã tải về {1}"
+
+#: source/store/downloads.cpp
+msgid "(the file had changed on the server, so it was downloaded again from the start)"
+msgstr "(tệp trên máy chủ đã thay đổi nên được tải lại từ đầu)"
+
+#: source/store/downloads.cpp
+#, c-format
+msgid "USB drive {1}"
+msgstr "Ổ USB {1}"
+
+#: source/store/downloads.cpp
+msgid "read-only"
+msgstr "chỉ đọc"
+
+#: source/store/downloads.cpp
+#, c-format
+msgid "Not enough free space on {1}: {2} still to download, {3} free. Free at least {4}, then retry. The partial download is kept."
+msgstr "Không đủ dung lượng trống trên {1}: còn {2} cần tải, trống {3}. Hãy giải phóng ít nhất {4} rồi thử lại. Phần tải dở vẫn được giữ."
+
+#: source/store/downloads.cpp
+msgid "This download is no longer in the list."
+msgstr "Lượt tải này không còn trong danh sách."
+
+#: source/store/downloads.cpp
+msgid "Removed from the queue."
+msgstr "Đã gỡ khỏi hàng chờ."
+
+#: source/store/downloads.cpp
+msgid "This is not a downloaded PKG file."
+msgstr "Đây không phải là tệp PKG đã tải."
+
+#: source/store/downloads.cpp
+msgid "Stop this download and wait for it to finish stopping before deleting its files."
+msgstr "Hãy dừng lượt tải này và chờ dừng hẳn trước khi xóa tệp của nó."
+
+#: source/store/downloads.cpp
+msgid "The installer is still using this PKG. Wait for installation to finish."
+msgstr "Trình cài đặt vẫn đang dùng PKG này. Hãy chờ cài xong."
+
+#: source/store/installer.cpp source/store/updater.cpp
+msgid "This app has an invalid title ID."
+msgstr "Ứng dụng này có ID tựa không hợp lệ."
+
+#: source/store/installer.cpp source/ui/screens/common.cpp source/ui/screens/settings.cpp
+#, c-format
+msgid "{1} min"
+msgstr "{1} phút"
+
+#: source/store/installer.cpp source/ui/screens/common.cpp
+#, c-format
+msgid "{1} s"
+msgstr "{1} giây"
+
+#: source/store/installer.cpp
+#, c-format
+msgid "{1}: copying finished, but the console has not registered this package after {2}."
+msgstr "{1}: đã chép xong, nhưng sau {2} máy vẫn chưa ghi nhận gói này."
+
+#: source/store/installer.cpp
+#, c-format
+msgid "{1}: copying finished, but the console has not registered version {2} after {3}."
+msgstr "{1}: đã chép xong, nhưng sau {3} máy vẫn chưa ghi nhận phiên bản {2}."
+
+#: source/store/installer.cpp
+#, c-format
+msgid "{1}: the console has not reported on this install for {2}, so it cannot be confirmed."
+msgstr "{1}: máy chưa báo về lượt cài đặt này trong {2}, nên chưa thể xác nhận."
+
+#: source/store/installer.cpp
+#, c-format
+msgid "{1}: the console has not reported on this install for {2}, so it cannot be confirmed as version {3}."
+msgstr "{1}: máy chưa báo về lượt cài đặt này trong {2}, nên chưa thể xác nhận là phiên bản {3}."
+
+#: source/store/installer.cpp
+msgid "It is not marked as installed and the PKG is kept. Check Notifications > Downloads on the console, then choose Check again, or Stop waiting to release the task and retry Install."
+msgstr "Tựa chưa được đánh dấu là đã cài và PKG vẫn được giữ. Hãy xem Notifications > Downloads trên máy, rồi chọn Kiểm tra lại, hoặc chọn Ngừng chờ để giải phóng tác vụ và chọn Cài để thử lại."
+
+#: source/store/installer.cpp
+#, c-format
+msgid "{1}: the install copy finished, but the console has not released its install task."
+msgstr "{1}: đã chép xong để cài, nhưng máy chưa giải phóng tác vụ cài đặt."
+
+#: source/store/installer.cpp
+#, c-format
+msgid "{1} is installed and verified, but the console has not released its install task."
+msgstr "{1} đã được cài và xác minh, nhưng máy chưa giải phóng tác vụ cài đặt."
+
+#: source/store/installer.cpp
+msgid "The PKG is kept. Remove the finished entry from Notifications > Downloads, then choose Check again."
+msgstr "PKG vẫn được giữ. Hãy gỡ mục đã xong khỏi Notifications > Downloads, rồi chọn Kiểm tra lại."
+
+#: source/store/installer.cpp source/ui/screens/common.cpp
+msgid "Preparing installation..."
+msgstr "Đang chuẩn bị cài đặt..."
+
+#: source/store/installer.cpp
+#, c-format
+msgid "Download complete; installation failed. {1} Downloaded PKG kept. The console still holds the failed task."
+msgstr "Đã tải xong; cài đặt thất bại. {1} PKG đã tải vẫn được giữ. Máy vẫn còn giữ tác vụ bị lỗi."
+
+#: source/store/installer.cpp
+msgid "The install did not start."
+msgstr "Chưa bắt đầu cài đặt được."
+
+#: source/store/installer.cpp
+#, c-format
+msgid "Download complete; installation failed. {1} Downloaded PKG kept. Failed task cleared; retry Install."
+msgstr "Đã tải xong; cài đặt thất bại. {1} PKG đã tải vẫn được giữ. Đã xóa tác vụ lỗi; hãy chọn Cài để thử lại."
+
+#: source/store/installer.cpp
+#, c-format
+msgid "Download complete; installation failed. {1} Downloaded PKG kept."
+msgstr "Đã tải xong; cài đặt thất bại. {1} PKG đã tải vẫn được giữ."
+
+#: source/store/installer.cpp
+msgid "Finalizing installation..."
+msgstr "Đang hoàn tất cài đặt..."
+
+#: source/store/installer.cpp
+#, c-format
+msgid "{1}: install copy completed; version could not be verified. PKG kept."
+msgstr "{1}: đã chép xong để cài; không xác minh được phiên bản. PKG vẫn được giữ."
+
+#: source/store/installer.cpp
+#, c-format
+msgid "{1} installed. Downloaded PKG deleted."
+msgstr ""
+
+#: source/store/installer.cpp
+#, c-format
+msgid "{1} installed. Downloaded PKG kept."
+msgstr "Đã cài {1}. PKG đã tải vẫn được giữ."
+
+#: source/store/installer.cpp
+#, c-format
+msgid "{1} installed, but its PKG could not be deleted: {2}"
+msgstr ""
+
+#: source/store/installer.cpp
+msgid "No install is waiting on this PKG."
+msgstr "Không có tác vụ cài đặt nào đang chờ PKG này."
+
+#: source/store/installer.cpp
+msgid "The install task was released."
+msgstr "Đã giải phóng tác vụ cài đặt."
+
+#: source/store/installer.cpp
+msgid "Checking again. The PKG stays protected until the console confirms the install."
+msgstr "Đang kiểm tra lại. PKG vẫn được bảo vệ cho đến khi máy xác nhận đã cài."
+
+#: source/store/installer.cpp
+#, c-format
+msgid "{1} is still installing. Wait for it to finish."
+msgstr "{1} vẫn đang được cài. Hãy chờ cài xong."
+
+#: source/store/installer.cpp
+#, c-format
+msgid "{1}: {2} Remove its entry from Notifications > Downloads on the console and try again, or choose Forget install task once it is gone."
+msgstr "{1}: {2} Hãy gỡ mục của nó khỏi Notifications > Downloads trên máy rồi thử lại, hoặc chọn Bỏ theo dõi tác vụ cài khi mục đó đã không còn."
+
+#: source/store/installer.cpp
+msgid "Install task released."
+msgstr "Đã giải phóng tác vụ cài đặt."
+
+#: source/store/installer.cpp
+msgid "The console did not confirm releasing the task; it is no longer tracked."
+msgstr "Máy không xác nhận đã giải phóng tác vụ; tác vụ không còn được theo dõi."
+
+#: source/store/installer.cpp
+#, c-format
+msgid "{1} is installed. {2} Downloaded PKG kept."
+msgstr "{1} đã được cài. {2} PKG đã tải vẫn được giữ."
+
+#: source/store/installer.cpp
+#, c-format
+msgid "{1}: installation failed. {2} Downloaded PKG kept; retry Install."
+msgstr "{1}: cài đặt thất bại. {2} PKG đã tải vẫn được giữ; hãy chọn Cài để thử lại."
+
+#: source/store/installer.cpp
+#, c-format
+msgid "{1}: stopped waiting. The installation was not verified. {2} Downloaded PKG kept; retry Install."
+msgstr "{1}: đã ngừng chờ. Chưa xác minh được việc cài đặt. {2} PKG đã tải vẫn được giữ; hãy chọn Cài để thử lại."
+
+#: source/store/installer.cpp
+msgid "This PKG is already being installed."
+msgstr "PKG này đang được cài."
+
+#: source/store/installer.cpp
+msgid "This download is incomplete or is not a package. Delete its download files and download it again."
+msgstr "Lượt tải này chưa hoàn tất hoặc không phải là gói. Hãy xóa tệp tải xuống của nó rồi tải lại."
+
+#: source/store/list_fetch.cpp
+#, c-format
+msgid "{1}: not refreshed ({2})"
+msgstr "{1}: chưa làm mới ({2})"
+
+#: source/store/list_fetch.cpp
+#, c-format
+msgid "{1} list"
+msgstr "Danh sách {1}"
+
+#: source/store/list_fetch.cpp
+msgid "not enough memory"
+msgstr "không đủ bộ nhớ"
+
+#: source/store/list_fetch.cpp
+#, c-format
+msgid "{1}: unchanged"
+msgstr "{1}: không đổi"
+
+#: source/store/list_fetch.cpp
+#, c-format
+msgid "{1}: {2} new, {3} changed, {4} removed"
+msgstr "{1}: {2} mới, {3} thay đổi, {4} bị gỡ"
+
+#: source/store/list_fetch.cpp
+#, c-format
+msgid "{1}: downloaded"
+msgstr "{1}: đã tải"
+
+#: source/store/list_parse.cpp
+msgid "too large for a JSON list"
+msgstr "quá lớn cho danh sách JSON"
+
+#: source/store/metadata.cpp
+msgid "That game is no longer listed on the PlayStation Store."
+msgstr "Trò chơi đó không còn trên PlayStation Store."
+
+#: source/store/metadata.cpp
+msgid "The PlayStation Store is refusing requests for now. Try again in a few minutes."
+msgstr "PlayStation Store đang tạm từ chối yêu cầu. Hãy thử lại sau vài phút."
+
+#: source/store/metadata.cpp source/store/updater.cpp
+msgid "PlayStation Store: an answer ZLuncher could not read. Try again later."
+msgstr "PlayStation Store: ZLuncher không đọc được phản hồi. Hãy thử lại sau."
+
+#: source/store/metadata.cpp
+msgid "Not found on the PlayStation Store. Use Options > Find game info to search by name."
+msgstr "Không tìm thấy trên PlayStation Store. Hãy dùng Tùy chọn > Tìm thông tin để tìm theo tên."
+
+#: source/store/metadata.cpp
+msgid "No PlayStation Store matches. Try another game name."
+msgstr "Không có kết quả trên PlayStation Store. Hãy thử tên trò chơi khác."
+
+#: source/store/metadata.cpp
+msgid "That PlayStation Store entry could not be read."
+msgstr "Không đọc được mục PlayStation Store đó."
+
+#: source/store/metadata.cpp
+msgid "Invalid PlayStation Store content ID."
+msgstr "ID nội dung PlayStation Store không hợp lệ."
+
+#: source/store/prefetch.cpp
+msgid "Waiting for free memory (leave a page with large pictures)."
+msgstr "Đang chờ bộ nhớ trống (hãy rời trang có ảnh lớn)."
+
+#: source/store/prefetch.cpp
+#, c-format
+msgid "The PlayStation Store asked to slow down: waiting {1} min."
+msgstr "PlayStation Store yêu cầu giảm tần suất: đang chờ {1} phút."
+
+#: source/store/prefetch.cpp
+msgid "Stopped: less than 1 GB free on the hard disk."
+msgstr "Đã dừng: ổ cứng còn trống dưới 1 GB."
+
+#: source/store/prefetch.cpp
+msgid "Stopped. Start it again to continue."
+msgstr "Đã dừng. Hãy bắt đầu lại để tiếp tục."
+
+#: source/store/prefetch.cpp
+msgid "Finished."
+msgstr "Đã xong."
+
+#: source/store/ratings.cpp
+msgid "Action"
+msgstr "Hành động"
+
+#: source/store/ratings.cpp
+msgid "Adventure"
+msgstr "Phiêu lưu"
+
+#: source/store/ratings.cpp
+msgid "Shooter"
+msgstr "Bắn súng"
+
+#: source/store/ratings.cpp
+msgid "RPG"
+msgstr "RPG"
+
+#: source/store/ratings.cpp
+msgid "Racing"
+msgstr "Đua xe"
+
+#: source/store/ratings.cpp
+msgid "Sports"
+msgstr "Thể thao"
+
+#: source/store/ratings.cpp
+msgid "Fighting"
+msgstr "Đối kháng"
+
+#: source/store/ratings.cpp
+msgid "Platformer"
+msgstr "Đi cảnh"
+
+#: source/store/ratings.cpp
+msgid "Puzzle"
+msgstr "Giải đố"
+
+#: source/store/ratings.cpp
+msgid "Strategy"
+msgstr "Chiến thuật"
+
+#: source/store/ratings.cpp
+msgid "Simulation"
+msgstr "Mô phỏng"
+
+#: source/store/ratings.cpp
+msgid "Party"
+msgstr "Party"
+
+#: source/store/ratings.cpp
+msgid "Horror"
+msgstr "Kinh dị"
+
+#: source/store/updater.cpp
+msgid "Could not reach GitHub."
+msgstr "Không kết nối được GitHub."
+
+#: source/store/updater.cpp
+msgid "GitHub did not answer the update check."
+msgstr "GitHub không phản hồi khi kiểm tra cập nhật."
+
+#: source/store/updater.cpp
+msgid "The release could not be read."
+msgstr "Không đọc được bản phát hành."
+
+#: source/store/updater.cpp
+msgid "The new release has no package to download."
+msgstr "Bản phát hành mới không có gói để tải."
+
+#: source/store/updater.cpp
+msgid "The download is the wrong size."
+msgstr "Tệp tải về sai dung lượng."
+
+#: source/store/updater.cpp
+msgid "The download did not match its checksum."
+msgstr "Tệp tải về không khớp checksum."
+
+#: source/store/updater.cpp
+msgid "Could not save the package."
+msgstr "Không thể lưu gói."
+
+#: source/store/updater.cpp
+msgid "Could not start."
+msgstr "Không thể bắt đầu."
+
+#: source/ui/diagnostics.cpp
+msgid "Compact"
+msgstr "Gọn"
+
+#: source/ui/diagnostics.cpp
+msgid "Full"
+msgstr "Đầy đủ"
+
+#: source/ui/diagnostics.cpp
+msgid "Wired"
+msgstr "Có dây"
+
+#: source/ui/diagnostics.cpp
+msgid "Not connected"
+msgstr "Chưa kết nối"
+
+#: source/ui/diagnostics.cpp
+msgid "Frame"
+msgstr "Khung hình"
+
+#: source/ui/diagnostics.cpp
+msgid "Draw load"
+msgstr "Tải vẽ"
+
+#: source/ui/diagnostics.cpp
+msgid "Fan"
+msgstr "Quạt"
+
+#: source/ui/diagnostics.cpp
+msgid "Free memory"
+msgstr "Bộ nhớ trống"
+
+#: source/ui/diagnostics.cpp
+msgid "Download speed"
+msgstr "Tốc độ tải"
+
+#: source/ui/overlays.cpp source/ui/screens/store_grid.cpp
+msgid "Cancel"
+msgstr "Hủy"
+
+#: source/ui/overlays.cpp source/ui/screens/options.cpp
+msgid "Done"
+msgstr "Xong"
+
+#: source/ui/overlays.cpp
+msgid "Letters / symbols"
+msgstr "Chữ / ký hiệu"
+
+#: source/ui/overlays.cpp
+msgid "Cursor"
+msgstr "Con trỏ"
+
+#: source/ui/overlays.cpp
+msgid "Caps"
+msgstr "Chữ hoa"
+
+#: source/ui/overlays.cpp source/ui/screens/downloads_screen.cpp source/ui/screens/install_flow.cpp
+msgid "Delete"
+msgstr "Xóa"
+
+#: source/ui/overlays.cpp source/ui/screens/details.cpp source/ui/screens/settings.cpp
+msgid "Select"
+msgstr "Chọn"
+
+#: source/ui/overlays.cpp
+msgid "Shift"
+msgstr "Shift"
+
+#: source/ui/overlays.cpp
+msgid "Symbols"
+msgstr "Ký hiệu"
+
+#: source/ui/overlays.cpp
+msgid "Space"
+msgstr "Dấu cách"
+
+#: source/ui/overlays.cpp source/ui/screens/common.cpp source/ui/screens/update_ready.cpp
+msgid "Close"
+msgstr "Đóng"
+
+#: source/ui/overlays.cpp source/ui/screens/settings.cpp
+msgid "Change"
+msgstr "Đổi"
+
+#: source/ui/overlays.cpp source/ui/screens/downloads_screen.cpp
+msgid "Continue"
+msgstr "Tiếp tục"
+
+#: source/ui/overlays.cpp source/ui/screens/common.cpp
+msgid "Update available"
+msgstr "Có bản cập nhật"
+
+#: source/ui/overlays.cpp source/ui/screens/details.cpp source/ui/screens/store_grid.cpp
+msgid "Download"
+msgstr "Tải xuống"
+
+#: source/ui/overlays.cpp
+msgid "Not now"
+msgstr "Để sau"
+
+#: source/ui/overlays.cpp
+#, c-format
+msgid "It is saved to {1} and checked. Then close ZLuncher and install it from {2}. ZLuncher does not install its own updates."
+msgstr "Bản cập nhật sẽ được lưu vào {1} và kiểm tra. Sau đó hãy đóng ZLuncher và cài từ {2}. ZLuncher không tự cài bản cập nhật của chính nó."
+
+#: source/ui/theme.cpp
+msgid "Obsidian"
+msgstr "Hắc diện thạch"
+
+#: source/ui/theme.cpp
+msgid "Ember"
+msgstr "Than hồng"
+
+#: source/ui/theme.cpp
+msgid "Tide"
+msgstr "Thủy triều"
+
+#: source/ui/theme.cpp
+msgid "Retro Grey"
+msgstr "Xám cổ điển"
+
+#: source/ui/theme.cpp
+msgid "Black Tower"
+msgstr "Tháp đen"
+
+#: source/ui/theme.cpp
+msgid "Wave"
+msgstr "Sóng"
+
+#: source/ui/theme.cpp
+msgid "Handheld"
+msgstr "Máy cầm tay"
+
+#: source/ui/theme.cpp
+msgid "Graphite"
+msgstr "Than chì"
+
+#: source/ui/theme.cpp
+msgid "Midnight"
+msgstr "Nửa đêm"
+
+#: source/ui/theme.cpp
+msgid "Ash"
+msgstr "Tro"
+
+#: source/ui/theme.cpp
+msgid "Amber"
+msgstr "Hổ phách"
+
+#: source/ui/theme.cpp
+msgid "Crimson"
+msgstr "Đỏ thẫm"
+
+#: source/ui/theme.cpp
+msgid "Copper"
+msgstr "Đồng"
+
+#: source/ui/theme.cpp
+msgid "Sea glass"
+msgstr "Thủy tinh biển"
+
+#: source/ui/theme.cpp
+msgid "Lagoon"
+msgstr "Đầm phá"
+
+#: source/ui/theme.cpp
+msgid "Moss"
+msgstr "Rêu"
+
+#: source/ui/theme.cpp
+msgid "Console grey"
+msgstr "Xám console"
+
+#: source/ui/theme.cpp
+msgid "Boot screen"
+msgstr "Màn hình khởi động"
+
+#: source/ui/theme.cpp
+msgid "Controller"
+msgstr "Tay cầm"
+
+#: source/ui/theme.cpp
+msgid "Deep blue"
+msgstr "Xanh thẳm"
+
+#: source/ui/theme.cpp
+msgid "Black"
+msgstr "Đen"
+
+#: source/ui/theme.cpp
+msgid "Deep silver"
+msgstr "Bạc sẫm"
+
+#: source/ui/theme.cpp
+msgid "Blue"
+msgstr "Xanh lam"
+
+#: source/ui/theme.cpp
+msgid "Gold"
+msgstr "Vàng"
+
+#: source/ui/theme.cpp
+msgid "Green"
+msgstr "Xanh lục"
+
+#: source/ui/theme.cpp
+msgid "Red"
+msgstr "Đỏ"
+
+#: source/ui/theme.cpp
+msgid "Glass blue"
+msgstr "Kính lam"
+
+#: source/ui/theme.cpp
+msgid "Glass orange"
+msgstr "Kính cam"
+
+#: source/ui/theme.cpp
+msgid "Glass green"
+msgstr "Kính lục"
+
+#: source/ui/theme.cpp
+msgid "Custom"
+msgstr "Tùy chỉnh"
+
+#: source/ui/screens/about.cpp source/ui/screens/update_ready.cpp
+#, c-format
+msgid "What's new in {1}"
+msgstr "Có gì mới trong {1}"
+
+#: source/ui/screens/about.cpp source/ui/screens/settings.cpp
+msgid "About ZLuncher"
+msgstr "Giới thiệu ZLuncher"
+
+#: source/ui/screens/about.cpp
+msgid "Credits"
+msgstr "Ghi công"
+
+#: source/ui/screens/about.cpp source/ui/screens/details.cpp source/ui/screens/downloads_screen.cpp source/ui/screens/settings.cpp
+msgid "Back"
+msgstr "Quay lại"
+
+#: source/ui/screens/about.cpp
+msgid "Page"
+msgstr "Trang"
+
+#: source/ui/screens/about.cpp source/ui/screens/details.cpp source/ui/screens/update_ready.cpp
+msgid "Scroll"
+msgstr "Cuộn"
+
+#: source/ui/screens/about.cpp source/ui/screens/details.cpp source/ui/screens/downloads_screen.cpp
+#, c-format
+msgid "{1} of {2}"
+msgstr "{1}/{2}"
+
+#: source/ui/screens/common.cpp source/ui/screens/downloads_screen.cpp
+#, c-format
+msgid "Could not queue {1}. Check its download destination."
+msgstr "Không thể đưa {1} vào hàng chờ. Hãy kiểm tra nơi lưu tải xuống."
+
+#: source/ui/screens/common.cpp
+#, c-format
+msgid "Queued {1}"
+msgstr "Đã thêm {1} vào hàng chờ"
+
+#: source/ui/screens/common.cpp source/ui/screens/update_ready.cpp
+#, c-format
+msgid "Downloading {1}"
+msgstr "Đang tải {1}"
+
+#: source/ui/screens/common.cpp source/ui/screens/downloads_screen.cpp
+#, c-format
+msgid "{1} free"
+msgstr "còn trống {1}"
+
+#: source/ui/screens/common.cpp
+msgid "Already downloading in the XMB"
+msgstr "Đang được tải trong XMB"
+
+#: source/ui/screens/common.cpp
+msgid "The XMB's Download Manager is downloading it in the background. Download it here as well?"
+msgstr "Download Manager của XMB đang tải mục này trong nền. Vẫn tải cả ở đây?"
+
+#: source/ui/screens/common.cpp
+msgid "Download here too"
+msgstr "Tải cả ở đây"
+
+#: source/ui/screens/common.cpp
+#, c-format
+msgid "{1} title"
+msgid_plural "{1} titles"
+msgstr[0] "{1} tựa"
+
+#: source/ui/screens/common.cpp
+#, c-format
+msgid "{1} h {2} min"
+msgstr "{1} giờ {2} phút"
+
+#: source/ui/screens/common.cpp
+#, c-format
+msgid "{1} left"
+msgstr "còn {1}"
+
+#: source/ui/screens/common.cpp
+msgid "Real PS3"
+msgstr "PS3 thật"
+
+#: source/ui/screens/common.cpp source/ui/screens/downloads_screen.cpp source/ui/screens/options.cpp
+msgid "Installed"
+msgstr "Đã cài"
+
+#: source/ui/screens/common.cpp source/ui/screens/downloads_screen.cpp
+msgid "Installing"
+msgstr "Đang cài"
+
+#: source/ui/screens/common.cpp
+msgid "Install needs attention"
+msgstr "Cài đặt cần xử lý"
+
+#: source/ui/screens/common.cpp source/ui/screens/downloads_screen.cpp
+msgid "Downloaded"
+msgstr "Đã tải"
+
+#: source/ui/screens/common.cpp
+msgid "Install from the XMB"
+msgstr "Cài từ XMB"
+
+#: source/ui/screens/common.cpp
+msgid "Downloading in the XMB"
+msgstr "Đang tải trong XMB"
+
+#: source/ui/screens/common.cpp source/ui/screens/downloads_screen.cpp
+msgid "Partly downloaded"
+msgstr "Tải dở"
+
+#: source/ui/screens/common.cpp
+msgid "Queued"
+msgstr "Đang chờ"
+
+#: source/ui/screens/common.cpp
+msgid "Downloading"
+msgstr "Đang tải"
+
+#: source/ui/screens/common.cpp source/ui/screens/downloads_screen.cpp
+msgid "Paused"
+msgstr "Tạm dừng"
+
+#: source/ui/screens/common.cpp source/ui/screens/downloads_screen.cpp
+msgid "Downloaded - installation not verified; PKG kept"
+msgstr "Đã tải - chưa xác minh cài đặt; giữ PKG"
+
+#: source/ui/screens/common.cpp
+msgid "Installed - install task not released; PKG kept"
+msgstr "Đã cài - chưa giải phóng tác vụ; giữ PKG"
+
+#: source/ui/screens/common.cpp
+msgid "Downloaded - installation failed; task not released; PKG kept"
+msgstr "Đã tải - cài thất bại; chưa giải phóng tác vụ; giữ PKG"
+
+#: source/ui/screens/common.cpp
+msgid "Checking installation..."
+msgstr "Đang kiểm tra cài đặt..."
+
+#: source/ui/screens/common.cpp
+#, c-format
+msgid "Installing {1}%"
+msgstr "Đang cài {1}%"
+
+#: source/ui/screens/common.cpp
+#, c-format
+msgid "Installing {1}% - {2} of {3}"
+msgstr "Đang cài {1}% - {2}/{3}"
+
+#: source/ui/screens/common.cpp source/ui/screens/details.cpp
+#, c-format
+msgid "Users {1}"
+msgstr "Người chơi {1}"
+
+#: source/ui/screens/details.cpp
+#, c-format
+msgid "{1} critic"
+msgid_plural "{1} critics"
+msgstr[0] "{1} nhà phê bình"
+
+#: source/ui/screens/details.cpp
+msgid "Metacritic, another platform"
+msgstr "Metacritic, nền tảng khác"
+
+#: source/ui/screens/details.cpp
+msgid "must-play"
+msgstr "phải chơi"
+
+#: source/ui/screens/details.cpp
+#, c-format
+msgid "{1} rating"
+msgid_plural "{1} ratings"
+msgstr[0] "{1} lượt đánh giá"
+
+#: source/ui/screens/details.cpp
+#, c-format
+msgid "PS Store {1} stars"
+msgstr "PS Store {1} sao"
+
+#: source/ui/screens/details.cpp
+msgid "another platform"
+msgstr "nền tảng khác"
+
+#: source/ui/screens/details.cpp
+#, c-format
+msgid "Screenshot {1} of {2}"
+msgstr "Ảnh chụp {1}/{2}"
+
+#: source/ui/screens/details.cpp
+msgid "XMB background, from the package"
+msgstr "Nền XMB, lấy từ gói"
+
+#: source/ui/screens/details.cpp
+msgid "Artwork"
+msgstr "Hình ảnh"
+
+#: source/ui/screens/details.cpp
+msgid "Browse"
+msgstr "Duyệt"
+
+#: source/ui/screens/details.cpp
+msgid "No pictures for this title."
+msgstr "Tựa này không có ảnh."
+
+#: source/ui/screens/details.cpp
+msgid "This picture could not be loaded."
+msgstr "Không tải được ảnh này."
+
+#: source/ui/screens/details.cpp
+msgid "Options"
+msgstr "Tùy chọn"
+
+#: source/ui/screens/details.cpp
+msgid "Looking up game information..."
+msgstr "Đang tìm thông tin trò chơi..."
+
+#: source/ui/screens/details.cpp
+msgid "Needs a real PS3: it changes the console's system software or uses its hardware, which RPCS3 does not emulate. You can still download it."
+msgstr "Cần PS3 thật: ứng dụng thay đổi phần mềm hệ thống của máy hoặc dùng phần cứng mà RPCS3 không giả lập. Bạn vẫn có thể tải xuống."
+
+#: source/ui/screens/details.cpp
+msgid "Select Resolve installation."
+msgstr "Hãy chọn Xử lý cài đặt."
+
+#: source/ui/screens/details.cpp
+msgid "Downloaded successfully. Installation failed. The PKG is kept; select Install to retry."
+msgstr "Đã tải xong. Cài đặt thất bại. PKG vẫn được giữ; chọn Cài để thử lại."
+
+#: source/ui/screens/details.cpp
+msgid "Downloaded successfully. The installation could not be verified, so it is not marked as installed. The PKG is kept; select Install to retry."
+msgstr "Đã tải xong. Không xác minh được việc cài đặt nên chưa đánh dấu là đã cài. PKG vẫn được giữ; chọn Cài để thử lại."
+
+#: source/ui/screens/details.cpp source/ui/screens/downloads_screen.cpp
+#, c-format
+msgid "Download failed: {1}"
+msgstr "Tải thất bại: {1}"
+
+#: source/ui/screens/details.cpp
+msgid "No overview supplied for this title."
+msgstr "Tựa này không có phần giới thiệu."
+
+#: source/ui/screens/details.cpp
+msgid "Less"
+msgstr "Ẩn bớt"
+
+#: source/ui/screens/details.cpp
+msgid "More"
+msgstr "Thêm"
+
+#: source/ui/screens/details.cpp
+msgid "About"
+msgstr "Giới thiệu"
+
+#: source/ui/screens/details.cpp
+msgid "Package"
+msgstr "Gói"
+
+#: source/ui/screens/details.cpp
+msgid "Category"
+msgstr "Danh mục"
+
+#: source/ui/screens/details.cpp
+msgid "Version"
+msgstr "Phiên bản"
+
+#: source/ui/screens/details.cpp
+msgid "Unknown"
+msgstr "Không rõ"
+
+#: source/ui/screens/details.cpp
+msgid "Installed version"
+msgstr "Phiên bản đã cài"
+
+#: source/ui/screens/details.cpp
+msgid "Latest release"
+msgstr "Bản mới nhất"
+
+#: source/ui/screens/details.cpp
+msgid "Required firmware"
+msgstr "Firmware yêu cầu"
+
+#: source/ui/screens/details.cpp
+msgid "Size"
+msgstr "Dung lượng"
+
+#: source/ui/screens/details.cpp
+msgid "Not supplied"
+msgstr "Không có"
+
+#: source/ui/screens/details.cpp
+msgid "Project"
+msgstr "Dự án"
+
+#: source/ui/screens/details.cpp source/ui/screens/options.cpp
+msgid "Title ID"
+msgstr "ID tựa"
+
+#: source/ui/screens/details.cpp
+msgid "File"
+msgstr "Tệp"
+
+#: source/ui/screens/details.cpp
+msgid "Screenshots: libretro-thumbnails"
+msgstr "Ảnh chụp màn hình: libretro-thumbnails"
+
+#: source/ui/screens/details.cpp
+msgid "Release date"
+msgstr "Ngày phát hành"
+
+#: source/ui/screens/details.cpp source/ui/screens/options.cpp
+msgid "Genre"
+msgstr "Thể loại"
+
+#: source/ui/screens/details.cpp
+msgid "Players"
+msgstr "Số người chơi"
+
+#: source/ui/screens/details.cpp
+msgid "Age rating"
+msgstr "Độ tuổi"
+
+#: source/ui/screens/details.cpp
+msgid "Publisher"
+msgstr "Nhà phát hành"
+
+#: source/ui/screens/details.cpp
+msgid "Developer"
+msgstr "Nhà phát triển"
+
+#: source/ui/screens/details.cpp
+msgid "Languages"
+msgstr "Ngôn ngữ"
+
+#: source/ui/screens/details.cpp
+msgid "Critic score"
+msgstr "Điểm báo chí"
+
+#: source/ui/screens/details.cpp
+msgid "User score"
+msgstr "Điểm người chơi"
+
+#: source/ui/screens/details.cpp
+msgid "Popularity"
+msgstr "Độ phổ biến"
+
+#: source/ui/screens/details.cpp
+msgid "Information"
+msgstr "Thông tin"
+
+#: source/ui/screens/details.cpp
+msgid "Licence"
+msgstr "Giấy phép"
+
+#: source/ui/screens/details.cpp
+msgid "Source"
+msgstr "Nguồn"
+
+#: source/ui/screens/details.cpp
+msgid "Pictures"
+msgstr "Ảnh"
+
+#: source/ui/screens/details.cpp source/ui/screens/install_flow.cpp source/ui/screens/update_ready.cpp
+msgid "OK"
+msgstr "OK"
+
+#: source/ui/screens/details.cpp
+msgid "Find game info"
+msgstr "Tìm thông tin"
+
+#: source/ui/screens/details.cpp source/ui/screens/settings.cpp
+msgid "Checking…"
+msgstr "Đang kiểm tra…"
+
+#: source/ui/screens/details.cpp
+msgid "Check for update"
+msgstr "Kiểm tra cập nhật"
+
+#: source/ui/screens/details.cpp
+msgid "Download again"
+msgstr "Tải lại"
+
+#: source/ui/screens/details.cpp
+msgid "Delete PKG waiting in the XMB"
+msgstr "Xóa PKG đang chờ trong XMB"
+
+#: source/ui/screens/details.cpp
+msgid "Delete the waiting PKG?"
+msgstr "Xóa PKG đang chờ?"
+
+#: source/ui/screens/details.cpp
+#, c-format
+msgid "The PKG waiting in the XMB ({1}) is deleted. Anything already installed is kept."
+msgstr "PKG đang chờ trong XMB ({1}) sẽ bị xóa. Những gì đã cài vẫn được giữ."
+
+#: source/ui/screens/details.cpp
+msgid "Delete PKG"
+msgstr "Xóa PKG"
+
+#: source/ui/screens/details.cpp
+msgid "Remove from the XMB's downloads"
+msgstr "Gỡ khỏi mục tải xuống của XMB"
+
+#: source/ui/screens/details.cpp
+msgid "Stop the background download?"
+msgstr "Dừng lượt tải nền?"
+
+#: source/ui/screens/details.cpp
+msgid "The XMB stops downloading it and its partial package is deleted."
+msgstr "XMB sẽ ngừng tải và gói tải dở sẽ bị xóa."
+
+#: source/ui/screens/details.cpp
+msgid "Remove"
+msgstr "Gỡ"
+
+#: source/ui/screens/details.cpp
+msgid "Delete downloaded PKG"
+msgstr "Xóa PKG đã tải"
+
+#: source/ui/screens/details.cpp
+msgid "Delete partial download"
+msgstr "Xóa phần tải dở"
+
+#: source/ui/screens/details.cpp
+msgid "Delete download files?"
+msgstr "Xóa tệp tải xuống?"
+
+#: source/ui/screens/details.cpp
+msgid "Partial files and resume data are also deleted. The installed game or app is kept."
+msgstr "Tệp tải dở và dữ liệu tải tiếp cũng bị xóa. Trò chơi hoặc ứng dụng đã cài vẫn được giữ."
+
+#: source/ui/screens/details.cpp
+msgid "Delete download"
+msgstr "Xóa lượt tải"
+
+#: source/ui/screens/details.cpp source/ui/screens/downloads_screen.cpp source/ui/screens/install_flow.cpp
+msgid "Download files deleted."
+msgstr "Đã xóa tệp tải xuống."
+
+#: source/ui/screens/details.cpp
+#, c-format
+msgid "Sony lists no update for {1}."
+msgstr "Sony không có bản cập nhật cho {1}."
+
+#: source/ui/screens/details.cpp source/ui/screens/settings.cpp
+#, c-format
+msgid "Up to date ({1})"
+msgstr "Đã mới nhất ({1})"
+
+#: source/ui/screens/details.cpp
+#, c-format
+msgid "Update {1}"
+msgstr "Cập nhật {1}"
+
+#: source/ui/screens/details.cpp
+msgid "Updates from Sony"
+msgstr "Bản cập nhật từ Sony"
+
+#: source/ui/screens/details.cpp
+#, c-format
+msgid "For {1}. Install them in order, oldest first. Installed version: {2}."
+msgstr "Cho {1}. Cài theo thứ tự, bản cũ nhất trước. Phiên bản đã cài: {2}."
+
+#: source/ui/screens/details.cpp
+msgid "Could not save game information."
+msgstr "Không thể lưu thông tin trò chơi."
+
+#: source/ui/screens/details.cpp
+msgid "Game information saved from the PlayStation Store."
+msgstr "Đã lưu thông tin trò chơi từ PlayStation Store."
+
+#: source/ui/screens/details.cpp
+msgid "Find this game on the PlayStation Store"
+msgstr "Tìm trò chơi này trên PlayStation Store"
+
+#: source/ui/screens/details.cpp
+msgid "Choose the matching game"
+msgstr "Chọn trò chơi phù hợp"
+
+#: source/ui/screens/details.cpp
+msgid "Check the name, console and title ID before selecting."
+msgstr "Hãy kiểm tra tên, hệ máy và ID tựa trước khi chọn."
+
+#: source/ui/screens/details.cpp
+msgid "Installing..."
+msgstr "Đang cài..."
+
+#: source/ui/screens/details.cpp source/ui/screens/install_flow.cpp
+msgid "Resolve installation"
+msgstr "Xử lý cài đặt"
+
+#: source/ui/screens/details.cpp
+msgid "How to start"
+msgstr ""
+
+#: source/ui/screens/details.cpp
+#, c-format
+msgid "Start {1} from the XMB: open {2} and select it."
+msgstr "Khởi động {1} từ XMB: mở {2} rồi chọn nó."
+
+#: source/ui/screens/details.cpp source/ui/screens/downloads_screen.cpp
+msgid "Pause"
+msgstr "Tạm dừng"
+
+#: source/ui/screens/details.cpp
+#, c-format
+msgid "Paused {1}"
+msgstr "Đã tạm dừng {1}"
+
+#: source/ui/screens/details.cpp source/ui/screens/downloads_screen.cpp source/ui/screens/settings.cpp
+msgid "Stop"
+msgstr "Dừng"
+
+#: source/ui/screens/details.cpp
+msgid "Stopped. The file is kept to continue later."
+msgstr "Đã dừng. Tệp được giữ để tải tiếp sau."
+
+#: source/ui/screens/details.cpp source/ui/screens/downloads_screen.cpp source/ui/screens/store_grid.cpp
+msgid "Resume"
+msgstr "Tiếp tục"
+
+#: source/ui/screens/details.cpp source/ui/screens/store_grid.cpp
+#, c-format
+msgid "Resuming {1}"
+msgstr "Đang tải tiếp {1}"
+
+#: source/ui/screens/details.cpp source/ui/screens/downloads_screen.cpp
+msgid "How to install"
+msgstr "Cách cài"
+
+#: source/ui/screens/details.cpp
+msgid "Where is it?"
+msgstr "Nằm ở đâu?"
+
+#: source/ui/screens/details.cpp
+#, c-format
+msgid "{1} is in the XMB's downloads. Restart the PS3 to start it; once downloaded it is listed to install in {2}."
+msgstr "{1} đang ở mục tải xuống của XMB. Hãy khởi động lại PS3 để bắt đầu tải; tải xong, gói sẽ hiện để cài trong {2}."
+
+#: source/ui/screens/details.cpp source/ui/screens/store_grid.cpp
+msgid "Continue download"
+msgstr "Tải tiếp"
+
+#: source/ui/screens/details.cpp source/ui/screens/store_grid.cpp
+msgid "Download update"
+msgstr "Tải bản cập nhật"
+
+#: source/ui/screens/details.cpp
+msgid "Adding..."
+msgstr "Đang thêm..."
+
+#: source/ui/screens/details.cpp
+msgid "Download in background"
+msgstr "Tải trong nền"
+
+#: source/ui/screens/details.cpp
+msgid "Download in background?"
+msgstr "Tải trong nền?"
+
+#: source/ui/screens/details.cpp
+#, c-format
+msgid "The PS3's own Download Manager downloads {1}. It only starts after you restart the console: add it now, then restart the PS3 when it suits you."
+msgstr "Download Manager của chính PS3 sẽ tải {1}. Việc tải chỉ bắt đầu sau khi khởi động lại máy: hãy thêm ngay bây giờ, rồi khởi động lại PS3 khi tiện."
+
+#: source/ui/screens/details.cpp
+msgid "Add to downloads"
+msgstr "Thêm vào tải xuống"
+
+#: source/ui/screens/details.cpp
+#, c-format
+msgid "Adding {1} to the XMB's downloads..."
+msgstr "Đang thêm {1} vào mục tải xuống của XMB..."
+
+#: source/ui/screens/details.cpp
+msgid "Restart the PS3 to start the download"
+msgstr "Khởi động lại PS3 để bắt đầu tải"
+
+#: source/ui/screens/details.cpp
+#, c-format
+msgid "Pictures ({1})"
+msgstr "Ảnh ({1})"
+
+#: source/ui/screens/details.cpp
+#, c-format
+msgid "Versions ({1})"
+msgstr "Phiên bản ({1})"
+
+#: source/ui/screens/details.cpp
+msgid "Versions"
+msgstr "Phiên bản"
+
+#: source/ui/screens/details.cpp
+msgid "The same game, listed more than once. The first is shown in the store."
+msgstr "Cùng một trò chơi, có trong danh sách nhiều lần. Cửa hàng hiển thị bản đầu tiên."
+
+#: source/ui/screens/details.cpp
+#, c-format
+msgid "Updates & add-ons ({1})"
+msgstr "Cập nhật & DLC ({1})"
+
+#: source/ui/screens/details.cpp
+msgid "Updates & add-ons"
+msgstr "Cập nhật & DLC"
+
+#: source/ui/screens/details.cpp
+#, c-format
+msgid "For {1}. Install the game first, then its update, then add-ons. Official updates from Sony cannot be installed over this kind of package."
+msgstr "Dành cho {1}. Hãy cài trò chơi trước, rồi đến bản cập nhật, sau đó là DLC. Không thể cài bản cập nhật chính thức của Sony đè lên loại gói này."
+
+#: source/ui/screens/downloads_screen.cpp
+msgid "Top"
+msgstr "Lên đầu"
+
+#: source/ui/screens/downloads_screen.cpp
+msgid "Clear finished"
+msgstr "Xóa mục đã xong"
+
+#: source/ui/screens/downloads_screen.cpp
+msgid "Install all"
+msgstr "Cài đặt tất cả"
+
+#: source/ui/screens/downloads_screen.cpp
+msgid "Delete file"
+msgstr "Xóa tệp"
+
+#: source/ui/screens/downloads_screen.cpp
+msgid "Move down"
+msgstr "Xuống"
+
+#: source/ui/screens/downloads_screen.cpp
+msgid "Move up"
+msgstr "Lên"
+
+#: source/ui/screens/downloads_screen.cpp
+msgid "Resolve"
+msgstr "Xử lý"
+
+#: source/ui/screens/downloads_screen.cpp
+msgid "Retry"
+msgstr "Thử lại"
+
+#: source/ui/screens/downloads_screen.cpp
+msgid "Delete this file?"
+msgstr "Xóa tệp này?"
+
+#: source/ui/screens/downloads_screen.cpp
+msgid "Downloads"
+msgstr "Tải xuống"
+
+#: source/ui/screens/downloads_screen.cpp source/ui/screens/options.cpp source/ui/screens/settings.cpp
+msgid "USB drive"
+msgstr "Ổ USB"
+
+#: source/ui/screens/downloads_screen.cpp
+#, c-format
+msgid "Saving to: {1}"
+msgstr "Lưu vào: {1}"
+
+#: source/ui/screens/downloads_screen.cpp
+msgid "Nothing downloaded yet"
+msgstr "Chưa có lượt tải nào"
+
+#: source/ui/screens/downloads_screen.cpp
+msgid "Open a title and choose Download. Downloads can be paused, resumed and stopped, and they continue where they stopped."
+msgstr "Mở một tựa và chọn Tải xuống. Có thể tạm dừng, tiếp tục và dừng lượt tải, và lượt tải sẽ tiếp tục từ chỗ đã dừng."
+
+#: source/ui/screens/downloads_screen.cpp
+msgid "Waiting in XMB - Package Manager > PlayStation Network Content"
+msgstr "Đang chờ trong XMB - Package Manager > PlayStation Network Content"
+
+#: source/ui/screens/downloads_screen.cpp
+#, c-format
+msgid "Retry {1} of {2} in {3}"
+msgstr "Thử lại lần {1}/{2} sau {3}"
+
+#: source/ui/screens/downloads_screen.cpp
+#, c-format
+msgid "Waiting · #{1}"
+msgstr "Đang chờ · #{1}"
+
+#: source/ui/screens/downloads_screen.cpp
+msgid "Waiting · next"
+msgstr "Đang chờ · tiếp theo"
+
+#: source/ui/screens/downloads_screen.cpp
+msgid "Downloaded - installation failed; PKG kept"
+msgstr "Đã tải - cài thất bại; giữ PKG"
+
+#: source/ui/screens/downloads_screen.cpp source/ui/screens/settings.cpp
+msgid "Ready to install"
+msgstr "Sẵn sàng cài"
+
+#: source/ui/screens/downloads_screen.cpp
+msgid "(not in your content lists, cannot continue)"
+msgstr "(không có trong danh sách nội dung của bạn, không thể tiếp tục)"
+
+#: source/ui/screens/downloads_screen.cpp
+msgid "licence missing from list"
+msgstr "danh sách thiếu giấy phép"
+
+#: source/ui/screens/downloads_screen.cpp
+#, c-format
+msgid "Packages sent to the installer: {1}"
+msgstr "Gói đã gửi tới trình cài đặt: {1}"
+
+#: source/ui/screens/downloads_screen.cpp source/ui/screens/options.cpp source/ui/screens/settings.cpp
+#, c-format
+msgid "{1} is not connected"
+msgstr "{1} chưa được kết nối"
+
+#: source/ui/screens/downloads_screen.cpp
+msgid "free space not reported"
+msgstr "không rõ dung lượng trống"
+
+#: source/ui/screens/downloads_screen.cpp
+#, c-format
+msgid "console {1} free"
+msgstr "máy còn trống {1}"
+
+#: source/ui/screens/install_flow.cpp
+msgid "Install update"
+msgstr "Cài cập nhật"
+
+#: source/ui/screens/install_flow.cpp
+msgid "Reinstall"
+msgstr "Cài lại"
+
+#: source/ui/screens/install_flow.cpp
+msgid "Install"
+msgstr "Cài"
+
+#: source/ui/screens/install_flow.cpp
+msgid "After installing, select the theme in Settings > Theme Settings."
+msgstr "Sau khi cài, hãy chọn chủ đề trong Settings > Theme Settings."
+
+#: source/ui/screens/install_flow.cpp
+msgid "Finish installing it there before trying to use it."
+msgstr "Hãy cài xong ở đó trước khi dùng."
+
+#: source/ui/screens/install_flow.cpp
+#, c-format
+msgid "On a PS3, it is under {1}."
+msgstr "Trên PS3, nó nằm ở {1}."
+
+#: source/ui/screens/install_flow.cpp
+#, c-format
+msgid "On the XMB go to {1}, select the package and press X."
+msgstr "Trên XMB, vào {1}, chọn gói rồi nhấn X."
+
+#: source/ui/screens/install_flow.cpp source/ui/screens/update_ready.cpp
+#, c-format
+msgid "How to install {1}"
+msgstr "Cách cài {1}"
+
+#: source/ui/screens/install_flow.cpp
+#, c-format
+msgid "{1} is already being copied to the console."
+msgstr "{1} đang được chép vào máy."
+
+#: source/ui/screens/install_flow.cpp
+#, c-format
+msgid "Could not read {1}."
+msgstr "Không đọc được {1}."
+
+#: source/ui/screens/install_flow.cpp
+#, c-format
+msgid "Not enough free space on the console to copy {1}: it needs {2}, {3} is free."
+msgstr "Máy không đủ dung lượng trống để chép {1}: cần {2}, còn trống {3}."
+
+#: source/ui/screens/install_flow.cpp
+#, c-format
+msgid "Copying {1} ({2}) to the console for the XMB..."
+msgstr "Đang chép {1} ({2}) vào máy cho XMB..."
+
+#: source/ui/screens/install_flow.cpp
+msgid "the PKG on the USB drive could not be opened"
+msgstr "không mở được PKG trên ổ USB"
+
+#: source/ui/screens/install_flow.cpp
+msgid "the console's packages folder could not be written"
+msgstr "không ghi được vào thư mục packages của máy"
+
+#: source/ui/screens/install_flow.cpp
+msgid "writing to the console failed"
+msgstr "ghi vào máy thất bại"
+
+#: source/ui/screens/install_flow.cpp
+#, c-format
+msgid "Copying {1} to the console: {2}%"
+msgstr "Đang chép {1} vào máy: {2}%"
+
+#: source/ui/screens/install_flow.cpp
+msgid "reading the USB drive failed"
+msgstr "đọc ổ USB thất bại"
+
+#: source/ui/screens/install_flow.cpp
+msgid "the copy could not be renamed"
+msgstr "không đổi tên được bản sao"
+
+#: source/ui/screens/install_flow.cpp
+#, c-format
+msgid "Could not copy {1} to the console: {2}."
+msgstr "Không thể chép {1} vào máy: {2}."
+
+#: source/ui/screens/install_flow.cpp
+#, c-format
+msgid "Showing {1} in its folder."
+msgstr "Đang hiện {1} trong thư mục."
+
+#: source/ui/screens/install_flow.cpp
+msgid "Try releasing the task again"
+msgstr "Thử giải phóng lại tác vụ"
+
+#: source/ui/screens/install_flow.cpp
+msgid "Check again"
+msgstr "Kiểm tra lại"
+
+#: source/ui/screens/install_flow.cpp
+msgid "Stop waiting"
+msgstr "Ngừng chờ"
+
+#: source/ui/screens/install_flow.cpp
+#, c-format
+msgid "Stop waiting for {1}?"
+msgstr "Ngừng chờ {1}?"
+
+#: source/ui/screens/install_flow.cpp
+msgid "ZLuncher asks the console to release this install task. The title is not marked as installed and the PKG is kept, so Install can be tried again."
+msgstr "ZLuncher sẽ yêu cầu máy giải phóng tác vụ cài đặt này. Tựa không được đánh dấu là đã cài và PKG vẫn được giữ, nên có thể chọn Cài để thử lại."
+
+#: source/ui/screens/install_flow.cpp
+msgid "Forget install task"
+msgstr "Bỏ theo dõi tác vụ cài"
+
+#: source/ui/screens/install_flow.cpp
+#, c-format
+msgid "Forget the install task for {1}?"
+msgstr "Bỏ theo dõi tác vụ cài của {1}?"
+
+#: source/ui/screens/install_flow.cpp
+msgid "Only after its entry is gone from Notifications > Downloads on the console (removed, or finished there). ZLuncher stops tracking the task and protecting the PKG. The PKG itself is kept."
+msgstr "Chỉ thực hiện khi mục này đã không còn trong Notifications > Downloads trên máy (đã gỡ, hoặc đã xong ở đó). ZLuncher sẽ ngừng theo dõi tác vụ và ngừng bảo vệ PKG. Bản thân PKG vẫn được giữ."
+
+#: source/ui/screens/install_flow.cpp
+msgid "Forget task"
+msgstr "Bỏ theo dõi"
+
+#: source/ui/screens/install_flow.cpp
+msgid "Delete USB copy?"
+msgstr "Xóa bản sao USB?"
+
+#: source/ui/screens/install_flow.cpp
+#, c-format
+msgid "Installed: {1}. The downloaded PKG is still on the USB drive and is no longer needed."
+msgstr "Đã cài đặt: {1}. PKG đã tải vẫn còn trên ổ USB và không còn cần nữa."
+
+#: source/ui/screens/options.cpp
+msgid "Most popular"
+msgstr "Phổ biến nhất"
+
+#: source/ui/screens/options.cpp
+msgid "Highest critic score"
+msgstr "Điểm báo chí cao nhất"
+
+#: source/ui/screens/options.cpp
+msgid "Highest user score"
+msgstr "Điểm người chơi cao nhất"
+
+#: source/ui/screens/options.cpp
+msgid "Newest"
+msgstr "Mới nhất"
+
+#: source/ui/screens/options.cpp
+msgid "Oldest"
+msgstr "Cũ nhất"
+
+#: source/ui/screens/options.cpp
+msgid "Name A–Z"
+msgstr "Tên A–Z"
+
+#: source/ui/screens/options.cpp
+msgid "Name Z–A"
+msgstr "Tên Z–A"
+
+#: source/ui/screens/options.cpp
+msgid "Largest"
+msgstr "Lớn nhất"
+
+#: source/ui/screens/options.cpp
+msgid "Smallest"
+msgstr "Nhỏ nhất"
+
+#: source/ui/screens/options.cpp
+msgid "Region"
+msgstr "Khu vực"
+
+#: source/ui/screens/options.cpp
+msgid "Sort by"
+msgstr "Sắp xếp theo"
+
+#: source/ui/screens/options.cpp
+msgid "None"
+msgstr "Không"
+
+#: source/ui/screens/options.cpp source/ui/screens/settings.cpp
+msgid "On"
+msgstr "Bật"
+
+#: source/ui/screens/options.cpp
+msgid "Regions"
+msgstr "Khu vực"
+
+#: source/ui/screens/options.cpp
+msgid "Titles from the regions turned on are shown."
+msgstr "Hiển thị các tựa thuộc khu vực đang bật."
+
+#: source/ui/screens/options.cpp source/ui/screens/settings.cpp
+msgid "Language"
+msgstr "Ngôn ngữ"
+
+#: source/ui/screens/options.cpp
+msgid "Gamepad box"
+msgstr "Hộp tay cầm"
+
+#: source/ui/screens/options.cpp
+msgid "Gear"
+msgstr "Bánh răng"
+
+#: source/ui/screens/options.cpp
+msgid "Box"
+msgstr "Hộp"
+
+#: source/ui/screens/options.cpp
+msgid "Refreshing the lists…"
+msgstr "Đang làm mới danh sách…"
+
+#: source/ui/screens/options.cpp
+msgid "Not enough memory to update the lists. The current lists stay."
+msgstr "Không đủ bộ nhớ để cập nhật danh sách. Danh sách hiện tại được giữ nguyên."
+
+#: source/ui/screens/options.cpp
+msgid "Some lists were left out: not enough memory."
+msgstr "Đã bỏ qua một số danh sách: không đủ bộ nhớ."
+
+#: source/ui/screens/options.cpp
+msgid "Not installed"
+msgstr "Chưa cài"
+
+#: source/ui/screens/options.cpp
+msgid "Any"
+msgstr "Bất kỳ"
+
+#: source/ui/screens/options.cpp
+msgid "Has a score"
+msgstr "Có điểm"
+
+#: source/ui/screens/options.cpp
+msgid "Homebrew categories"
+msgstr "Các loại homebrew"
+
+#: source/ui/screens/options.cpp
+msgid "Choose the type of homebrew to browse."
+msgstr "Chọn loại homebrew muốn duyệt."
+
+#: source/ui/screens/options.cpp
+msgid "Sort"
+msgstr "Sắp xếp"
+
+#: source/ui/screens/options.cpp
+msgid "Filter"
+msgstr "Lọc"
+
+#: source/ui/screens/options.cpp
+msgid "Homebrew category"
+msgstr "Loại homebrew"
+
+#: source/ui/screens/options.cpp
+msgid "Score"
+msgstr "Điểm"
+
+#: source/ui/screens/options.cpp
+msgid "Install status"
+msgstr "Trạng thái cài đặt"
+
+#: source/ui/screens/options.cpp
+msgid "Clear filters"
+msgstr "Xóa bộ lọc"
+
+#: source/ui/screens/options.cpp source/ui/screens/settings.cpp
+msgid "Content"
+msgstr "Nội dung"
+
+#: source/ui/screens/options.cpp source/ui/screens/settings.cpp
+msgid "Update lists now"
+msgstr "Cập nhật danh sách ngay"
+
+#: source/ui/screens/options.cpp source/ui/screens/store_grid.cpp
+msgid "Sort & filter"
+msgstr "Sắp xếp & lọc"
+
+#: source/ui/screens/options.cpp source/ui/screens/settings.cpp
+#, c-format
+msgid "Downloads will be saved to: {1}"
+msgstr "Các lượt tải sẽ được lưu vào: {1}"
+
+#: source/ui/screens/options.cpp
+msgid "USB selected. Connect a USB drive before downloading."
+msgstr "Đã chọn USB. Hãy cắm ổ USB trước khi tải."
+
+#: source/ui/screens/options.cpp
+msgid "Choose a USB drive"
+msgstr "Chọn ổ USB"
+
+#: source/ui/screens/options.cpp
+msgid "More than one USB drive is connected."
+msgstr "Có nhiều ổ USB đang được cắm."
+
+#: source/ui/screens/options.cpp
+msgid "In use"
+msgstr "Đang dùng"
+
+#: source/ui/screens/options.cpp source/ui/screens/settings.cpp
+msgid "Console"
+msgstr "Máy"
+
+#: source/ui/screens/options.cpp source/ui/screens/settings.cpp
+msgid "Download destination"
+msgstr "Nơi lưu tải xuống"
+
+#: source/ui/screens/options.cpp
+msgid "One USB drive is selected automatically; choose a drive when several are connected."
+msgstr "Nếu chỉ có một ổ USB thì ổ đó được chọn tự động; hãy chọn ổ khi cắm nhiều ổ."
+
+#: source/ui/screens/settings.cpp
+#, c-format
+msgid "{1}: {2}"
+msgstr "{1}: {2}"
+
+#: source/ui/screens/settings.cpp
+#, c-format
+msgid "{1} list addresses imported from {2}."
+msgstr "Đã nhập {1} địa chỉ danh sách từ {2}."
+
+#: source/ui/screens/settings.cpp
+#, c-format
+msgid "No {1} at the root of a USB drive."
+msgstr "Không tìm thấy {1} ở thư mục gốc của ổ USB."
+
+#: source/ui/screens/settings.cpp
+#, c-format
+msgid "{1} content list URL (empty: local files)"
+msgstr "URL danh sách nội dung {1} (để trống: tệp cục bộ)"
+
+#: source/ui/screens/settings.cpp
+msgid "Enter an http:// or https:// URL."
+msgstr "Hãy nhập URL http:// hoặc https://."
+
+#: source/ui/screens/settings.cpp
+msgid "Import from USB"
+msgstr "Nhập từ USB"
+
+#: source/ui/screens/settings.cpp
+msgid "Local files"
+msgstr "Tệp cục bộ"
+
+#: source/ui/screens/settings.cpp
+msgid "Built-in catalog"
+msgstr "Danh mục tích hợp"
+
+#: source/ui/screens/settings.cpp
+msgid "Web source"
+msgstr "Nguồn web"
+
+#: source/ui/screens/settings.cpp
+msgid "Use the built-in homebrew catalog"
+msgstr "Dùng danh mục homebrew tích hợp"
+
+#: source/ui/screens/settings.cpp
+msgid "Reload content lists"
+msgstr "Tải lại danh sách"
+
+#: source/ui/screens/settings.cpp
+msgid "Reloading…"
+msgstr "Đang tải lại…"
+
+#: source/ui/screens/settings.cpp
+msgid "Content sources"
+msgstr "Nguồn nội dung"
+
+#: source/ui/screens/settings.cpp
+msgid "Use your own content lists. The Homebrew tab starts with the built-in homebrew catalog: apps from their authors' own releases, checked against a SHA-256 checksum when there is one."
+msgstr "Dùng danh sách nội dung của riêng bạn. Tab Homebrew bắt đầu với danh mục homebrew tích hợp: ứng dụng từ bản phát hành của chính tác giả, được kiểm tra bằng checksum SHA-256 nếu có."
+
+#: source/ui/screens/settings.cpp
+msgid "Sections"
+msgstr "Mục"
+
+#: source/ui/screens/settings.cpp
+msgid "Settings"
+msgstr "Cài đặt"
+
+#: source/ui/screens/settings.cpp
+msgid "General"
+msgstr "Chung"
+
+#: source/ui/screens/settings.cpp
+msgid "Start on"
+msgstr "Mở ở thẻ"
+
+#: source/ui/screens/settings.cpp
+msgid "Download folder"
+msgstr "Thư mục tải xuống"
+
+#: source/ui/screens/settings.cpp
+msgid "Send to XMB when downloaded"
+msgstr ""
+
+#: source/ui/screens/settings.cpp
+msgid "Delete PKG after install"
+msgstr ""
+
+#: source/ui/screens/settings.cpp
+msgid "Refreshing…"
+msgstr "Đang làm mới…"
+
+#: source/ui/screens/settings.cpp
+msgid "Look & sound"
+msgstr "Giao diện & âm thanh"
+
+#: source/ui/screens/settings.cpp
+msgid "Theme"
+msgstr "Chủ đề"
+
+#: source/ui/screens/settings.cpp
+msgid "Colours"
+msgstr "Màu sắc"
+
+#: source/ui/screens/settings.cpp
+msgid "The XMB shows the new icon after you quit ZLuncher."
+msgstr "XMB sẽ hiện biểu tượng mới sau khi bạn thoát ZLuncher."
+
+#: source/ui/screens/settings.cpp
+msgid "App icon"
+msgstr "Biểu tượng ứng dụng"
+
+#: source/ui/screens/settings.cpp
+msgid "Icon colour"
+msgstr "Màu biểu tượng"
+
+#: source/ui/screens/settings.cpp
+msgid "Colour"
+msgstr "Có màu"
+
+#: source/ui/screens/settings.cpp
+msgid "Grey"
+msgstr "Xám"
+
+#: source/ui/screens/settings.cpp
+msgid "Grid size"
+msgstr "Cỡ lưới"
+
+#: source/ui/screens/settings.cpp
+#, c-format
+msgid "{1} a row"
+msgstr "{1} mỗi hàng"
+
+#: source/ui/screens/settings.cpp
+msgid "Scores on covers"
+msgstr "Điểm trên ảnh bìa"
+
+#: source/ui/screens/settings.cpp
+msgid "Resolution"
+msgstr "Độ phân giải"
+
+#: source/ui/screens/settings.cpp
+msgid "1080p (sharper)"
+msgstr "1080p (nét hơn)"
+
+#: source/ui/screens/settings.cpp
+msgid "720p (smoother)"
+msgstr "720p (mượt hơn)"
+
+#: source/ui/screens/settings.cpp
+msgid "Restart ZLuncher to use the new resolution."
+msgstr "Hãy khởi động lại ZLuncher để dùng độ phân giải mới."
+
+#: source/ui/screens/settings.cpp
+msgid "Dim when idle"
+msgstr "Làm tối khi không dùng"
+
+#: source/ui/screens/settings.cpp
+msgid "Sound effects"
+msgstr "Hiệu ứng âm thanh"
+
+#: source/ui/screens/settings.cpp
+msgid "Music volume"
+msgstr "Âm lượng nhạc"
+
+#: source/ui/screens/settings.cpp
+msgid "System"
+msgstr "Hệ thống"
+
+#: source/ui/screens/settings.cpp
+msgid "Software update"
+msgstr "Cập nhật phần mềm"
+
+#: source/ui/screens/settings.cpp
+msgid "Diagnostics"
+msgstr "Chẩn đoán"
+
+#: source/ui/screens/settings.cpp
+msgid "Debug logging"
+msgstr "Nhật ký gỡ lỗi"
+
+#: source/ui/screens/settings.cpp
+msgid "Check now"
+msgstr "Kiểm tra ngay"
+
+#: source/ui/screens/settings.cpp
+#, c-format
+msgid "{1} available"
+msgstr "Đã có {1}"
+
+#: source/ui/screens/settings.cpp
+msgid "Failed: select to try again"
+msgstr "Lỗi: chọn để thử lại"
+
+#: source/ui/screens/settings.cpp
+msgid "Stop the download?"
+msgstr "Dừng lượt tải?"
+
+#: source/ui/screens/settings.cpp
+msgid "Keep downloading"
+msgstr "Tiếp tục tải"
+
+#: source/ui/screens/store_grid.cpp
+msgid "Open · needs a real PS3"
+msgstr "Mở · cần PS3 thật"
+
+#: source/ui/screens/store_grid.cpp
+msgid "Open · installed, launch it"
+msgstr "Mở · đã cài, có thể chạy"
+
+#: source/ui/screens/store_grid.cpp
+msgid "Open · update available"
+msgstr "Mở · có bản cập nhật"
+
+#: source/ui/screens/store_grid.cpp
+msgid "Open · installation in progress"
+msgstr "Mở · đang cài"
+
+#: source/ui/screens/store_grid.cpp
+msgid "Open · resolve installation"
+msgstr "Mở · xử lý cài đặt"
+
+#: source/ui/screens/store_grid.cpp
+msgid "Open · ready to install"
+msgstr "Mở · sẵn sàng cài"
+
+#: source/ui/screens/store_grid.cpp
+msgid "Open · downloaded"
+msgstr "Mở · đã tải"
+
+#: source/ui/screens/store_grid.cpp
+msgid "Open · install it from the XMB"
+msgstr "Mở · cài từ XMB"
+
+#: source/ui/screens/store_grid.cpp
+msgid "Open · downloading in the XMB"
+msgstr "Mở · đang tải trong XMB"
+
+#: source/ui/screens/store_grid.cpp
+msgid "Open · continue download"
+msgstr "Mở · tải tiếp"
+
+#: source/ui/screens/store_grid.cpp
+msgid "Open · downloading"
+msgstr "Mở · đang tải"
+
+#: source/ui/screens/store_grid.cpp
+msgid "Open · paused"
+msgstr "Mở · tạm dừng"
+
+#: source/ui/screens/store_grid.cpp
+#, c-format
+msgid "Open · download ({1})"
+msgstr "Mở · tải xuống ({1})"
+
+#: source/ui/screens/store_grid.cpp
+msgid "Open · download"
+msgstr "Mở · tải xuống"
+
+#: source/ui/screens/store_grid.cpp
+msgid "Search"
+msgstr "Tìm"
+
+#: source/ui/screens/store_grid.cpp
+msgid "Open"
+msgstr "Mở"
+
+#: source/ui/screens/store_grid.cpp
+#, c-format
+msgid "{1} ({2}%) is downloading."
+msgstr "Đang tải {1} ({2}%)."
+
+#: source/ui/screens/store_grid.cpp
+#, c-format
+msgid "{1} is downloading."
+msgstr "Đang tải {1}."
+
+#: source/ui/screens/store_grid.cpp
+#, c-format
+msgid "{1} more waiting."
+msgid_plural "{1} more waiting."
+msgstr[0] "Còn {1} mục đang chờ."
+
+#: source/ui/screens/store_grid.cpp
+#, c-format
+msgid "{1} download is waiting."
+msgid_plural "{1} downloads are waiting."
+msgstr[0] "{1} lượt tải đang chờ."
+
+#: source/ui/screens/store_grid.cpp
+msgid "It continues from where it stopped the next time you open ZLuncher. Installs the console has started carry on."
+msgstr "Lượt tải sẽ tiếp tục từ chỗ đã dừng vào lần mở ZLuncher sau. Các lượt cài đặt mà máy đã bắt đầu vẫn tiếp tục."
+
+#: source/ui/screens/store_grid.cpp
+msgid "Stay"
+msgstr "Ở lại"
+
+#: source/ui/screens/store_grid.cpp
+msgid "Or hand them to the PS3's Download Manager: it downloads them while ZLuncher is closed, from the start, after you restart the console."
+msgstr "Hoặc chuyển chúng cho Download Manager của PS3: nó sẽ tải lại từ đầu trong lúc ZLuncher đóng, sau khi bạn khởi động lại máy."
+
+#: source/ui/screens/store_grid.cpp
+#, c-format
+msgid "{1} of them cannot be handed over and stays in ZLuncher's downloads."
+msgid_plural "{1} of them cannot be handed over and stay in ZLuncher's downloads."
+msgstr[0] "{1} lượt trong số đó không chuyển giao được và vẫn nằm trong mục tải xuống của ZLuncher."
+
+#: source/ui/screens/store_grid.cpp
+#, c-format
+msgid "Hand {1} download to the PS3 and quit"
+msgid_plural "Hand {1} downloads to the PS3 and quit"
+msgstr[0] "Chuyển {1} lượt tải cho PS3 rồi thoát"
+
+#: source/ui/screens/store_grid.cpp source/ui/screens/update_ready.cpp
+msgid "Quit"
+msgstr "Thoát"
+
+#: source/ui/screens/store_grid.cpp
+msgid "Quit ZLuncher?"
+msgstr "Thoát ZLuncher?"
+
+#: source/ui/screens/store_grid.cpp
+msgid "Clear search"
+msgstr "Xóa tìm kiếm"
+
+#: source/ui/screens/store_grid.cpp
+msgid "I'm feeling lucky"
+msgstr "Thử vận may"
+
+#: source/ui/screens/store_grid.cpp
+msgid "Search by name or title ID"
+msgstr "Tìm theo tên hoặc ID tựa"
+
+#: source/ui/screens/store_grid.cpp
+#, c-format
+msgid "{1} is already installed."
+msgstr "{1} đã được cài."
+
+#: source/ui/screens/store_grid.cpp
+msgid "Reading your content lists…"
+msgstr "Đang đọc danh sách nội dung…"
+
+#: source/ui/screens/store_grid.cpp
+#, c-format
+msgid "Add content list URLs in Settings > Content sources, or place GAMES.json and other category files in {1}."
+msgstr "Hãy thêm URL danh sách nội dung trong Cài đặt > Nguồn nội dung, hoặc đặt GAMES.json và các tệp danh mục khác vào {1}."
+
+#: source/ui/screens/store_grid.cpp
+msgid "No content yet"
+msgstr "Chưa có nội dung"
+
+#: source/ui/screens/store_grid.cpp
+#, c-format
+msgid "Search: {1}"
+msgstr "Tìm: {1}"
+
+#: source/ui/screens/store_grid.cpp
+msgid "Clear"
+msgstr "Xóa"
+
+#: source/ui/screens/store_grid.cpp
+#, c-format
+msgid "No title's name contains \"{1}\", and no title ID starts with it."
+msgstr "Không có tựa nào có tên chứa \"{1}\" hay ID tựa bắt đầu bằng chuỗi đó."
+
+#: source/ui/screens/store_grid.cpp
+#, c-format
+msgid "Titles match \"{1}\" only in regions turned off in Sort & filter."
+msgstr "Các tựa khớp \"{1}\" chỉ thuộc những khu vực đã tắt trong Sắp xếp & lọc."
+
+#: source/ui/screens/store_grid.cpp
+msgid "No title here passes the score filters in Sort & filter."
+msgstr "Không có tựa nào ở đây qua được bộ lọc điểm trong Sắp xếp & lọc."
+
+#: source/ui/screens/store_grid.cpp
+msgid "Nothing here is installed. Installed is chosen in Sort & filter."
+msgstr "Không có gì ở đây đã được cài. Đã chọn Đã cài trong Sắp xếp & lọc."
+
+#: source/ui/screens/store_grid.cpp
+msgid "Everything here is installed. Not installed is chosen in Sort & filter."
+msgstr "Mọi thứ ở đây đều đã cài. Đã chọn Chưa cài trong Sắp xếp & lọc."
+
+#: source/ui/screens/store_grid.cpp
+msgid "No titles here in the regions chosen in Sort & filter."
+msgstr "Không có tựa nào thuộc các khu vực đã chọn trong Sắp xếp & lọc."
+
+#: source/ui/screens/store_grid.cpp
+msgid "Nothing matches"
+msgstr "Không có kết quả"
+
+#: source/ui/screens/store_grid.cpp
+#, c-format
+msgid "Handing {1} download to the PS3..."
+msgid_plural "Handing {1} downloads to the PS3..."
+msgstr[0] "Đang chuyển {1} lượt tải cho PS3..."
+
+#: source/ui/screens/store_grid.cpp
+msgid "Not every download was handed over"
+msgstr "Không chuyển được hết các lượt tải"
+
+#: source/ui/screens/store_grid.cpp
+msgid "Those stay in ZLuncher's downloads and continue the next time you open it."
+msgstr "Các lượt đó vẫn nằm trong mục tải xuống của ZLuncher và sẽ tiếp tục vào lần mở sau."
+
+#: source/ui/screens/store_grid.cpp
+msgid "Show all titles"
+msgstr "Hiện tất cả tựa game"
+
+#: source/ui/screens/store_grid.cpp
+#, c-format
+msgid "{1} random title"
+msgid_plural "{1} random titles"
+msgstr[0] "{1} tựa ngẫu nhiên"
+
+#: source/ui/screens/tabs.cpp
+msgid "Store"
+msgstr "Cửa hàng"
+
+#: source/ui/screens/update_ready.cpp
+msgid "Update ready"
+msgstr "Sẵn sàng cập nhật"
+
+#: source/ui/screens/update_ready.cpp
+#, c-format
+msgid "ZLuncher {1} is saved to {2}. Close ZLuncher, then install it from {3}."
+msgstr "Đã lưu ZLuncher {1} vào {2}. Hãy đóng ZLuncher rồi cài từ {3}."

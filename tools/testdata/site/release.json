@@ -1,0 +1,17 @@
+{
+  "html_url": "https://github.com/z330/zluncher/releases/tag/v0.1.1",
+  "tag_name": "v0.1.1",
+  "name": "ZLuncher v0.1.1",
+  "prerelease": false,
+  "published_at": "2026-12-03T05:55:29Z",
+  "body": "### Misc\n\n* Each release now has just the package to download (`ZLuncher-<version>.pkg`); test builds, with `EBOOT.BIN`, are in the nightly pre-release\n\n### Install\n\n- **PS3:** copy `ZLuncher-0.1.1.pkg` to a USB drive (or `/dev_hdd0/packages`) and install it from the XMB: Game > Package Manager > Install Package Files. Once installed, later versions are offered in Settings > System > Software update.\n- **RPCS3:** File > Install Packages/Raps/Edats, then choose `ZLuncher-0.1.1.pkg`. The same package works in the emulator.\n\n",
+  "assets": [
+    {
+      "name": "ZLuncher-0.1.1.pkg",
+      "content_type": "application/x-xar",
+      "size": 10537904,
+      "digest": "sha256:c916b53ec948e8f46a897ceb653020836a06bda3b7f8e1c77c513f13acda98ae",
+      "browser_download_url": "https://github.com/z330/zluncher/releases/download/v0.1.1/ZLuncher-0.1.1.pkg"
+    }
+  ]
+}

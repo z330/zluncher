@@ -1,0 +1,14 @@
+# Build output
+/build/
+/dist/
+/releases/
+*.pkg
+*.o
+*.self
+*.elf
+
+# Personal / local-only
+HANDOVER.md
+*.wav
+*.s16be
+.claude/

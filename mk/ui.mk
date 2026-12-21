@@ -1,0 +1,1 @@
+UI_SOURCES := $(wildcard source/ui/*.cpp) $(addprefix source/ui/screens/,about.cpp backdrop.cpp common.cpp launcher_grid.cpp options.cpp settings.cpp tabs.cpp webman_screen.cpp) $(wildcard source/ui/tab_glyphs/*.cpp)

@@ -1,0 +1,2783 @@
+# Czech translation of ZLuncher's interface.
+# A machine draft: not reviewed by a native speaker yet. Corrections welcome:
+# see docs/DEVELOPMENT.md (Translations).
+msgid ""
+msgstr ""
+"Project-Id-Version: ZLuncher\n"
+"Language: cs\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
+"X-Draft: machine, needs native review\n"
+
+#: source/content/desktop/backend_desktop.cpp
+#, c-format
+msgid "ZLuncher {1} on this computer - a catalogue and downloader for your own PS3 content lists. No games or PKGs are included: add your content sources in Settings."
+msgstr "ZLuncher {1} na tomto počítači – katalog a nástroj pro stahování z vašich vlastních seznamů obsahu PS3. Neobsahuje žádné hry ani PKG: zdroje obsahu přidejte v Nastavení."
+
+#: source/content/desktop/backend_desktop.cpp
+#, c-format
+msgid "Packages are saved to {1}. Nothing is installed here: copy a PKG to a PS3 (a USB drive's packages folder, or /dev_hdd0/packages) and install it there."
+msgstr "Balíčky se ukládají do {1}. Zde se nic neinstaluje: zkopírujte PKG do PS3 (do složky packages na USB disku nebo do /dev_hdd0/packages) a nainstalujte ho tam."
+
+#: source/content/desktop/backend_desktop.cpp
+msgid "Free software under the GNU GPL v3; see the licenses folder beside the program."
+msgstr "Svobodný software pod licencí GNU GPL v3; viz složka licenses vedle programu."
+
+#: source/content/desktop/backend_desktop.cpp source/content/ps3/backend_ps3.cpp
+msgid "Cover art from GameTDB. Game details from the PlayStation Store. Screenshots and box art from libretro-thumbnails - https://github.com/libretro-thumbnails."
+msgstr "Obaly z GameTDB. Podrobnosti o hrách z PlayStation Store. Snímky obrazovky a obrázky krabic z libretro-thumbnails – https://github.com/libretro-thumbnails."
+
+#: source/content/desktop/backend_desktop.cpp
+msgid "Built with SDL2 and libcurl."
+msgstr "Vytvořeno pomocí SDL2 a libcurl."
+
+#: source/content/desktop/backend_desktop.cpp
+msgid "Show in folder"
+msgstr "Zobrazit ve složce"
+
+#: source/content/host/backend_host.cpp source/content/ps3/backend_ps3.cpp
+#, c-format
+msgid "ZLuncher {1} for PS3 - a catalogue and downloader for your own content lists. No games or PKGs are included: add your content sources in Settings."
+msgstr "ZLuncher {1} pro PS3 – katalog a nástroj pro stahování z vašich vlastních seznamů obsahu. Neobsahuje žádné hry ani PKG: zdroje obsahu přidejte v Nastavení."
+
+#: source/content/host/backend_host.cpp source/content/ps3/backend_ps3.cpp
+msgid "Free software under the GNU GPL v3; see USRDIR/licenses in the package."
+msgstr "Svobodný software pod licencí GNU GPL v3; viz USRDIR/licenses v balíčku."
+
+#: source/content/host/backend_host.cpp source/content/ps3/backend_ps3.cpp
+msgid "Built with PSL1GHT."
+msgstr "Vytvořeno pomocí PSL1GHT."
+
+#: source/content/host/backend_host.cpp source/content/ps3/installer_ps3.cpp
+msgid "This file is not a PS3 package."
+msgstr "Tento soubor není balíček PS3."
+
+#: source/content/host/backend_host.cpp source/content/ps3/installer_ps3.cpp
+#, c-format
+msgid "Deleted {1}."
+msgstr "Odstraněno: {1}."
+
+#: source/content/host/backend_host.cpp source/content/ps3/installer_ps3.cpp source/store/downloads.cpp
+#, c-format
+msgid "Could not delete {1}."
+msgstr "{1} nelze smazat."
+
+#: source/content/host/backend_host.cpp source/content/ps3/backend_ps3.cpp
+msgid "Send to XMB"
+msgstr "Poslat do XMB"
+
+#: source/content/ps3/backend_ps3.cpp
+#, c-format
+msgid "Packages are saved to /dev_hdd0/packages (or a USB drive). Send to XMB hands one to the console's own installer: install it from the XMB, {1}."
+msgstr "Balíčky se ukládají do /dev_hdd0/packages (nebo na USB disk). Funkce Poslat do XMB předá balíček vestavěnému instalátoru konzole: nainstalujte ho z XMB, {1}."
+
+#: source/content/ps3/backend_ps3.cpp
+#, c-format
+msgid "Its settings, content lists and metadata live in {1}."
+msgstr "Nastavení, seznamy obsahu a metadata aplikace jsou uloženy v {1}."
+
+#: source/content/ps3/backend_ps3.cpp source/ui/screens/options.cpp
+msgid "Could not change the app icon."
+msgstr "Ikonu aplikace se nepodařilo změnit."
+
+#: source/content/ps3/backend_ps3.cpp
+msgid "In RPCS3: quit ZLuncher, choose File > Boot VSH/XMB and press the PS button once. In the Game column, select ★ Install with this title and press X, then leave with Emulation > Stop."
+msgstr "V RPCS3: ukončete ZLuncher, zvolte File > Boot VSH/XMB a jednou stiskněte tlačítko PS. Ve sloupci Game vyberte ★ Install s tímto titulem a stiskněte X, potom odejděte přes Emulation > Stop."
+
+#: source/content/ps3/backend_ps3.cpp
+msgid "Waiting in XMB - in RPCS3: File > Boot VSH/XMB, then Game > ★ Install"
+msgstr "Čeká v XMB – v RPCS3: File > Boot VSH/XMB, potom Game > ★ Install"
+
+#: source/content/ps3/installer_ps3.cpp
+#, c-format
+msgid "{1}: the package's content ID ({2}) is not valid."
+msgstr "{1}: ID obsahu balíčku ({2}) není platné."
+
+#: source/content/ps3/installer_ps3.cpp
+msgid "The package's content ID differs from its list's licence."
+msgstr "ID obsahu balíčku neodpovídá licenci v jeho seznamu."
+
+#: source/content/ps3/installer_ps3.cpp
+#, c-format
+msgid "{1} is on the USB drive. On the XMB go to Game > Package Manager > Install Package Files > Standard, select it and press X. It installs straight from the USB drive."
+msgstr ""
+
+#: source/content/ps3/installer_ps3.cpp
+#, c-format
+msgid "Could not queue {1} for installing: {2}"
+msgstr "{1} nelze zařadit k instalaci: {2}"
+
+#: source/content/ps3/installer_ps3.cpp
+#, c-format
+msgid "{1} is ready to install from the XMB: {2}."
+msgstr "Titul {1} je připraven k instalaci z XMB: {2}."
+
+#: source/content/ps3/installer_ps3.cpp
+#, c-format
+msgid "No PKG of {1} is waiting in the XMB."
+msgstr "V XMB nečeká žádný PKG titulu {1}."
+
+#: source/content/ps3/installer_ps3.cpp
+#, c-format
+msgid "Deleted the PKG of {1} waiting in the XMB."
+msgstr "PKG titulu {1} čekající v XMB byl smazán."
+
+#: source/content/ps3/installer_ps3.cpp
+msgid "Could not delete all of the PKG waiting in the XMB."
+msgstr "PKG čekající v XMB se nepodařilo smazat úplně."
+
+#: source/content/ps3/installer_ps3.cpp
+msgid "its list gives no content ID, which the XMB needs to name the package."
+msgstr "jeho seznam neuvádí ID obsahu, které XMB potřebuje k pojmenování balíčku."
+
+#: source/content/ps3/installer_ps3.cpp
+msgid "the XMB's Download Manager only takes http:// links."
+msgstr "Download Manager v XMB přijímá pouze odkazy http://."
+
+#: source/content/ps3/installer_ps3.cpp
+msgid "config.json gives custom HTTP headers for its server, which the XMB's Download Manager cannot send."
+msgstr "config.json uvádí vlastní HTTP hlavičky pro svůj server, které Download Manager v XMB neumí odeslat."
+
+#: source/content/ps3/installer_ps3.cpp
+#, c-format
+msgid "{1} cannot be downloaded in the background: {2}"
+msgstr "{1} nelze stáhnout na pozadí: {2}"
+
+#: source/content/ps3/installer_ps3.cpp
+#, c-format
+msgid "{1} is already in the XMB's downloads."
+msgstr "{1} už je ve stahování XMB."
+
+#: source/content/ps3/installer_ps3.cpp
+#, c-format
+msgid "Could not reach the server for {1}. Check the network and try again."
+msgstr "Nelze se spojit se serverem pro {1}. Zkontrolujte síť a zkuste to znovu."
+
+#: source/content/ps3/installer_ps3.cpp source/ui/screens/common.cpp
+#, c-format
+msgid "Not enough free space for {1}: it needs {2}, {3} is free."
+msgstr "Pro {1} není dost volného místa: je potřeba {2}, volno je {3}."
+
+#: source/content/ps3/installer_ps3.cpp
+#, c-format
+msgid "Could not add {1} to the XMB's downloads: {2}"
+msgstr "{1} nelze přidat do stahování XMB: {2}"
+
+#: source/content/ps3/installer_ps3.cpp
+#, c-format
+msgid "{1} was added to the XMB's downloads. Restart the PS3 to start it (the console only picks up new background downloads when it starts); once downloaded it is listed to install in {2}."
+msgstr "{1}: přidáno do stahování XMB. Stahování spustíte restartem PS3 (konzole načítá nová stahování na pozadí jen při spuštění); po stažení bude připraveno k instalaci v {2}."
+
+#: source/content/ps3/installer_ps3.cpp
+#, c-format
+msgid "{1} is not in the XMB's downloads."
+msgstr "{1} není ve stahování XMB."
+
+#: source/content/ps3/installer_ps3.cpp
+#, c-format
+msgid "Removed {1} from the XMB's downloads."
+msgstr "Odebráno ze stahování XMB: {1}."
+
+#: source/content/ps3/installer_ps3.cpp
+#, c-format
+msgid "Could not remove all of {1} from the XMB's downloads."
+msgstr "{1} se nepodařilo ze stahování XMB odebrat úplně."
+
+#: source/content/ps3/installer_ps3.cpp
+msgid "The install was handed to the XMB."
+msgstr "Instalace byla předána XMB."
+
+#: source/content/ps3/installer_ps3.h
+msgid "Game > ★ Package Manager > ★ PlayStation™Network Content"
+msgstr "Game > ★ Package Manager > ★ PlayStation™Network Content"
+
+#: source/content/ps3/ps3_install_task.cpp
+msgid "The package is missing or empty."
+msgstr "Balíček chybí nebo je prázdný."
+
+#: source/content/ps3/ps3_install_task.cpp
+msgid "This is not a PS3 package (no content ID in its header)."
+msgstr "Toto není balíček PS3 (v hlavičce chybí ID obsahu)."
+
+#: source/content/ps3/ps3_install_task.cpp
+#, c-format
+msgid "Could not create {1}."
+msgstr "{1} nelze vytvořit."
+
+#: source/content/ps3/ps3_install_task.cpp
+#, c-format
+msgid "Could not prepare the install task in {1}."
+msgstr "Úlohu instalace v {1} nelze připravit."
+
+#: source/content/ps3/ps3_install_task.cpp
+msgid "The list gives no content ID for it."
+msgstr "Seznam pro něj neuvádí ID obsahu."
+
+#: source/content/ps3/ps3_install_task.cpp
+msgid "Its size is not known."
+msgstr "Jeho velikost není známa."
+
+#: source/content/ps3/ps3_install_task.cpp
+msgid "Its link is not a web address."
+msgstr "Jeho odkaz není webová adresa."
+
+#: source/content/ps3/ps3_install_task.cpp
+#, c-format
+msgid "Could not prepare the download task in {1} (is there {2} free?)."
+msgstr "Úlohu stahování v {1} nelze připravit (je volných alespoň {2}?)."
+
+#: source/content/ps3/ps3_keys.cpp
+msgid "Keys file: not found. Licences and package icons and backgrounds use ZLuncher's built-in keys. Avatar and theme pictures need the keys file. See the README, Keys file."
+msgstr ""
+
+#: source/content/ps3/ps3_keys.cpp
+msgid "Keys file: not found. This build has no built-in keys, so licences, avatar and theme pictures, and package icons and backgrounds are off. See the README, Keys file."
+msgstr ""
+
+#: source/content/ps3/ps3_keys.cpp
+#, c-format
+msgid "Keys file: found, {1} of {2} keys loaded."
+msgstr "Soubor s klíči: nalezen, načteno {1} z {2} klíčů."
+
+#: source/content/ps3/ps3_keys.cpp
+msgid "Some keys are missing or wrong, so the features that need them are off; the log names them."
+msgstr "Některé klíče chybí nebo jsou chybné, takže funkce, které je potřebují, jsou vypnuté; jejich názvy jsou v protokolu."
+
+#: source/content/ps3/ps3_license.cpp
+msgid "The licence found does not match this content."
+msgstr "Nalezená licence neodpovídá tomuto obsahu."
+
+#: source/content/ps3/ps3_license.cpp
+msgid "A licence needs a valid content ID."
+msgstr "Licence vyžaduje platné ID obsahu."
+
+#: source/content/ps3/ps3_license.cpp
+msgid "Console or USB drive"
+msgstr "Konzole nebo USB disk"
+
+#: source/content/ps3/ps3_license.cpp
+msgid "Backup file"
+msgstr "Záložní soubor"
+
+#: source/content/ps3/ps3_license.cpp
+msgid "User profile"
+msgstr "Uživatelský profil"
+
+#: source/content/ps3/ps3_license.cpp
+msgid "List link"
+msgstr "Odkaz ze seznamu"
+
+#: source/content/ps3/ps3_license.cpp
+msgid "The list's licence link could not be used."
+msgstr "Odkaz na licenci ze seznamu nelze použít."
+
+#: source/content/ps3/ps3_license.cpp
+msgid "Invalid content ID."
+msgstr "Neplatné ID obsahu."
+
+#: source/content/ps3/ps3_license.cpp
+msgid "The console's account could not be read; the licence was not finished."
+msgstr "Účet konzole nelze přečíst; licence nebyla dokončena."
+
+#: source/content/ps3/ps3_license.cpp
+msgid "The console could not be identified; the licence was not finished."
+msgstr "Konzoli nelze rozpoznat; licence nebyla dokončena."
+
+#: source/content/ps3/ps3_license.cpp
+msgid "The licence needs the keys file; see the developer guide."
+msgstr "Licence potřebuje soubor s klíči; viz příručku pro vývojáře."
+
+#: source/content/ps3/ps3_license.cpp
+msgid "The licence could not be finished."
+msgstr "Licenci nelze dokončit."
+
+#: source/content/ps3/ps3_license.cpp
+#, c-format
+msgid "Licence found: {1}."
+msgstr "Licence nalezena: {1}."
+
+#: source/content/ps3/ps3_license.cpp
+msgid "The licence note could not be saved."
+msgstr "Poznámku k licenci nelze uložit."
+
+#: source/content/ps3/ps3_license.cpp
+msgid "No licence was found. The package is kept, but it may not start without one."
+msgstr "Žádná licence nebyla nalezena. Balíček zůstane, ale bez licence se nemusí spustit."
+
+#: source/content/ps3/ps3_license.cpp
+msgid "The list's licence is not valid."
+msgstr "Licence v seznamu je neplatná."
+
+#: source/content/ps3/ps3_license.cpp
+msgid "The list's licence does not match a content ID."
+msgstr "Licence v seznamu neodpovídá žádnému ID obsahu."
+
+#: source/content/ps3/ps3_license.cpp
+msgid "Could not create the licence folder."
+msgstr "Složku licencí nelze vytvořit."
+
+#: source/content/ps3/ps3_license.cpp
+msgid "No activated account on the console; the licence was not finished."
+msgstr "V konzoli není aktivovaný účet; licence nebyla dokončena."
+
+#: source/content/ps3/ps3_license.cpp
+msgid "Licence saved"
+msgstr "Licence uložena"
+
+#: source/content/ps3/ps3_license.cpp
+msgid "Existing licence kept"
+msgstr "Stávající licence ponechána"
+
+#: source/content/ps3/ps3_license.cpp
+#, c-format
+msgid "{1} of {2} accounts"
+msgstr "{1} z {2} účtů"
+
+#: source/content/ps3/ps3_psn_art.cpp
+msgid "Avatar and theme pictures need the keys file; see the README."
+msgstr "Obrázky avatarů a motivů potřebují soubor s klíči; viz README."
+
+#: source/content/ps3/rules_ps3.cpp
+msgid "Missing from list - package only"
+msgstr "Chybí v seznamu - jen balíček"
+
+#: source/content/ps3/rules_ps3.cpp
+msgid "Not required by list"
+msgstr "Seznam nevyžaduje"
+
+#: source/content/ps3/rules_ps3.cpp
+msgid "Not supplied by list"
+msgstr "Seznam neuvádí"
+
+#: source/content/ps3/rules_ps3.cpp
+msgid "Supplied by list"
+msgstr "Ze seznamu"
+
+#: source/content/ps3/rules_ps3.cpp
+msgid "Invalid in list"
+msgstr "Neplatná v seznamu"
+
+#: source/content/ps3/rules_ps3.cpp source/ui/diagnostics.cpp
+msgid "Network"
+msgstr "Síť"
+
+#: source/content/ps3/rules_ps3.cpp
+msgid "Video"
+msgstr "Video"
+
+#: source/content/ps3/rules_ps3.cpp source/store/ratings.cpp source/ui/screens/settings.cpp
+msgid "Music"
+msgstr "Hudba"
+
+#: source/content/ps3/rules_ps3.cpp
+msgid "Photo"
+msgstr "Foto"
+
+#: source/content/ps3/rules_ps3.cpp
+msgid "TV"
+msgstr "TV"
+
+#: source/content/ps3/rules_ps3.cpp
+msgid "Game"
+msgstr "Hra"
+
+#: source/content/ps3/rules_ps3.cpp
+msgid "This title cannot be removed from ZLuncher."
+msgstr "Tento titul nelze odebrat z aplikace ZLuncher."
+
+#: source/content/ps3/rules_ps3.cpp
+msgid "Select the installed game itself to remove it."
+msgstr "Pro odebrání vyberte samotnou nainstalovanou hru."
+
+#: source/content/ps3/rules_ps3.cpp
+msgid "This title is not installed."
+msgstr "Tento titul není nainstalován."
+
+#: source/core/audio.cpp source/ui/diagnostics.cpp source/ui/screens/options.cpp source/ui/screens/settings.cpp
+msgid "Off"
+msgstr "Vypnuto"
+
+#: source/core/audio.cpp
+msgid "Fantasy"
+msgstr "Fantasy"
+
+#: source/core/audio.cpp source/ui/theme.cpp
+msgid "Crystal"
+msgstr "Krystal"
+
+#: source/core/audio.cpp
+msgid "Music box"
+msgstr "Hrací skříňka"
+
+#: source/core/audio.cpp
+msgid "Lo-fi"
+msgstr "Lo-fi"
+
+#: source/core/audio.cpp
+msgid "Night drive"
+msgstr "Noční jízda"
+
+#: source/core/audio.cpp
+msgid "Pixel quest"
+msgstr "Pixelová výprava"
+
+#: source/core/audio.cpp
+msgid "Ambient"
+msgstr "Ambient"
+
+#: source/core/audio.cpp
+msgid "Chiptune"
+msgstr "Chiptune"
+
+#: source/net/http.cpp
+msgid "The address is not a valid http:// or https:// URL."
+msgstr "Toto není platná adresa URL http:// ani https://."
+
+#: source/net/http.cpp
+msgid "Too many redirects."
+msgstr "Příliš mnoho přesměrování."
+
+#: source/net/http.cpp
+msgid "The server sent an invalid resume range. The partial file was kept."
+msgstr "Server poslal neplatný rozsah pro navázání stahování. Částečně stažený soubor byl ponechán."
+
+#: source/net/http.cpp
+msgid "The file on the server keeps changing. Try again later."
+msgstr "Soubor na serveru se stále mění. Zkuste to později."
+
+#: source/net/http.cpp
+msgid "Not enough free space for this download."
+msgstr "Nedostatek volného místa pro toto stahování."
+
+#: source/net/http.cpp
+msgid "Could not write the file (is the storage full?)."
+msgstr "Soubor nelze zapsat (není úložiště plné?)."
+
+#: source/net/http.cpp
+msgid "The download ended early."
+msgstr "Stahování skončilo předčasně."
+
+#: source/net/http.cpp
+msgid "No response from the server."
+msgstr "Server neodpovídá."
+
+#: source/net/http.cpp
+msgid "Could not start a download worker. The partial download was kept; try again."
+msgstr "Nelze spustit proces stahování. Částečně stažená data byla ponechána; zkuste to znovu."
+
+#: source/net/http.cpp
+msgid "The file changed on the server during the download."
+msgstr "Soubor se na serveru během stahování změnil."
+
+#: source/net/http.cpp
+#, c-format
+msgid "No answer from {1} (the secure connection stalled; this console's TLS may not support the server)."
+msgstr "{1} neodpovídá (zabezpečené spojení se zaseklo; TLS této konzole možná server nepodporuje)."
+
+#: source/net/http.cpp
+#, c-format
+msgid "No answer from {1}: {2}."
+msgstr "{1} neodpovídá: {2}."
+
+#: source/net/http.cpp
+#, c-format
+msgid "No answer from {1} ({2})."
+msgstr "{1} neodpovídá ({2})."
+
+#: source/net/http.cpp
+#, c-format
+msgid "No answer from {1}."
+msgstr "{1} neodpovídá."
+
+#: source/net/http.cpp
+#, c-format
+msgid "A secure connection to {1} failed: {2}."
+msgstr "Zabezpečené spojení s {1} selhalo: {2}."
+
+#: source/net/http.cpp
+#, c-format
+msgid "A secure connection to {1} could not be made ({2})."
+msgstr "Zabezpečené spojení s {1} nelze navázat ({2})."
+
+#: source/net/http.cpp
+#, c-format
+msgid "The request to {1} failed: {2}."
+msgstr "Požadavek na {1} selhal: {2}."
+
+#: source/net/http.cpp
+#, c-format
+msgid "Could not find the server {1}."
+msgstr "Server {1} nebyl nalezen."
+
+#: source/net/http.cpp
+#, c-format
+msgid "Could not connect to {1}."
+msgstr "Nelze se připojit k {1}."
+
+#: source/net/http.cpp
+#, c-format
+msgid "Could not send the request to {1}."
+msgstr "Požadavek na {1} nelze odeslat."
+
+#: source/net/http.cpp
+#, c-format
+msgid "The connection to {1} stalled and was closed."
+msgstr "Spojení s {1} se zaseklo a bylo ukončeno."
+
+#: source/net/http.cpp
+#, c-format
+msgid "Could not create the request ({1})."
+msgstr "Požadavek nelze vytvořit ({1})."
+
+#: source/net/http.cpp
+msgid "Cancelled."
+msgstr "Zrušeno."
+
+#: source/net/http.cpp
+msgid "The connection closed early."
+msgstr "Spojení bylo předčasně ukončeno."
+
+#: source/net/http.cpp
+msgid "The network library could not start."
+msgstr "Síťovou knihovnu nelze spustit."
+
+#: source/net/http.cpp
+msgid "Could not start a connection."
+msgstr "Spojení nelze zahájit."
+
+#: source/net/http.cpp
+msgid "Could not start a secure connection."
+msgstr "Zabezpečené spojení nelze zahájit."
+
+#: source/net/http.cpp
+msgid "Could not open a connection."
+msgstr "Spojení nelze otevřít."
+
+#: source/net/http.cpp
+msgid "Could not send the request."
+msgstr "Požadavek nelze odeslat."
+
+#: source/net/http.cpp
+msgid "The server did not answer with HTTP."
+msgstr "Server neodpověděl protokolem HTTP."
+
+#: source/net/http.cpp
+msgid "The network is not available."
+msgstr "Síť není dostupná."
+
+#: source/net/http.cpp
+msgid "Invalid address."
+msgstr "Neplatná adresa."
+
+#: source/net/http.cpp
+msgid "ZLuncher is closing."
+msgstr "ZLuncher se zavírá."
+
+#: source/net/http.cpp
+msgid "HTTPS is not available in the host build."
+msgstr "HTTPS není ve verzi pro počítač k dispozici."
+
+#: source/net/http.cpp
+msgid "The server asked for a sign-in, or rejected the one in config.json's HTTP headers (401)."
+msgstr "Server vyžaduje přihlášení nebo odmítl přihlašovací údaje z HTTP hlaviček v config.json (401)."
+
+#: source/net/http.cpp
+msgid "The server refused access (403). Check the account's permissions."
+msgstr "Server odepřel přístup (403). Zkontrolujte oprávnění účtu."
+
+#: source/net/http.cpp
+msgid "The server has no such page (404)."
+msgstr "Server takovou stránku nemá (404)."
+
+#: source/net/http.cpp
+#, c-format
+msgid "The server had an internal error ({1})."
+msgstr "Na serveru došlo k interní chybě ({1})."
+
+#: source/net/http.cpp
+#, c-format
+msgid "The server answered with status {1}."
+msgstr "Server odpověděl stavovým kódem {1}."
+
+#: source/net/http.cpp
+msgid "No response from the server. Check the address and the network connection."
+msgstr "Server neodpovídá. Zkontrolujte adresu a připojení k síti."
+
+#: source/store/catalog.cpp
+msgid "Games"
+msgstr "Hry"
+
+#: source/store/catalog.cpp
+msgid "Apps"
+msgstr "Aplikace"
+
+#: source/store/catalog.cpp
+msgid "Updates"
+msgstr "Aktualizace"
+
+#: source/store/catalog.cpp
+msgid "Demos"
+msgstr "Dema"
+
+#: source/store/catalog.cpp
+msgid "Emulators"
+msgstr "Emulátory"
+
+#: source/store/catalog.cpp
+msgid "Themes"
+msgstr "Motivy"
+
+#: source/store/catalog.cpp
+msgid "Avatars"
+msgstr "Avatary"
+
+#: source/store/catalog.cpp
+msgid "Tools"
+msgstr "Nástroje"
+
+#: source/store/catalog.cpp source/store/catalog.h
+msgid "Other"
+msgstr "Ostatní"
+
+#: source/store/catalog.cpp source/store/catalog.h
+msgid "All"
+msgstr "Vše"
+
+#: source/store/catalog.cpp
+msgid "Utilities"
+msgstr "Nástroje"
+
+#: source/store/catalog.cpp
+msgid "Media"
+msgstr "Média"
+
+#: source/store/catalog.cpp
+msgid "Not enough memory to load the lists"
+msgstr "Nedostatek paměti k načtení seznamů"
+
+#: source/store/catalog.h source/store/metadata.cpp source/ui/screens/options.cpp
+msgid "Asia"
+msgstr "Asie"
+
+#: source/store/catalog.h source/store/metadata.cpp source/ui/screens/options.cpp
+msgid "Europe"
+msgstr "Evropa"
+
+#: source/store/catalog.h source/store/metadata.cpp source/ui/screens/options.cpp
+msgid "Japan"
+msgstr "Japonsko"
+
+#: source/store/catalog.h source/store/metadata.cpp source/ui/screens/options.cpp
+msgid "USA"
+msgstr "USA"
+
+#: source/store/config.cpp source/store/list_parse.cpp
+msgid "not valid JSON"
+msgstr "neplatný JSON"
+
+#: source/store/config.cpp
+msgid "no http:// or https:// list addresses"
+msgstr "žádné adresy seznamů http:// ani https://"
+
+#: source/store/downloads.cpp
+msgid "Interrupted when ZLuncher closed. Resume to continue from where it stopped."
+msgstr "Přerušeno při zavření aplikace ZLuncher. Zvolte Pokračovat a stahování naváže tam, kde skončilo."
+
+#: source/store/downloads.cpp
+#, c-format
+msgid "{1} is not connected. Reconnect it, then resume: this download stays on that drive."
+msgstr "{1} není připojen. Připojte ho znovu a zvolte Pokračovat: toto stahování zůstává na tomto disku."
+
+#: source/store/downloads.cpp
+#, c-format
+msgid "{1} is {2}: a FAT32 USB drive cannot hold a file of 4 GB or more. Download it to the console, or to an exFAT or NTFS drive."
+msgstr "{1} má {2}: USB disk s FAT32 nepojme soubor o velikosti 4 GB a více. Stahujte do konzole nebo na disk exFAT či NTFS."
+
+#: source/store/downloads.cpp
+msgid "Stopped. Downloading it again continues from here."
+msgstr "Zastaveno. Při dalším stahování se bude pokračovat odsud."
+
+#: source/store/downloads.cpp
+msgid "Paused."
+msgstr "Pozastaveno."
+
+#: source/store/downloads.cpp
+msgid "The download could not be read back from its drive, so it was kept. Try again."
+msgstr "Stažený soubor se nepodařilo znovu načíst z disku, proto byl ponechán. Zkuste to znovu."
+
+#: source/store/downloads.cpp
+msgid "The server did not send a PS3 package (the file was removed)."
+msgstr "Server neposlal balíček PS3 (soubor byl odstraněn)."
+
+#: source/store/downloads.cpp
+#, c-format
+msgid "The file is {1} but the list says {2}: it may be damaged, or the list out of date. The file was kept."
+msgstr "Soubor má {1}, ale seznam uvádí {2}: soubor může být poškozený, nebo je seznam zastaralý. Soubor byl ponechán."
+
+#: source/store/downloads.cpp
+msgid "The file does not match the list's SHA-256 checksum: it is damaged or was altered, so it was deleted."
+msgstr "Soubor neodpovídá kontrolnímu součtu SHA-256 ze seznamu: je poškozený nebo upravený, proto byl smazán."
+
+#: source/store/downloads.cpp
+#, c-format
+msgid "Downloaded to {1}"
+msgstr "Staženo do {1}"
+
+#: source/store/downloads.cpp
+msgid "(the file had changed on the server, so it was downloaded again from the start)"
+msgstr "(soubor se na serveru změnil, proto byl stažen znovu od začátku)"
+
+#: source/store/downloads.cpp
+#, c-format
+msgid "USB drive {1}"
+msgstr "USB disk {1}"
+
+#: source/store/downloads.cpp
+msgid "read-only"
+msgstr "jen pro čtení"
+
+#: source/store/downloads.cpp
+#, c-format
+msgid "Not enough free space on {1}: {2} still to download, {3} free. Free at least {4}, then retry. The partial download is kept."
+msgstr "{1}: nedostatek volného místa – zbývá stáhnout {2}, volno je {3}. Uvolněte alespoň {4} a zkuste to znovu. Částečně stažená data zůstávají."
+
+#: source/store/downloads.cpp
+msgid "This download is no longer in the list."
+msgstr "Toto stahování už v seznamu není."
+
+#: source/store/downloads.cpp
+msgid "Removed from the queue."
+msgstr "Odebráno z fronty."
+
+#: source/store/downloads.cpp
+msgid "This is not a downloaded PKG file."
+msgstr "Toto není stažený soubor PKG."
+
+#: source/store/downloads.cpp
+msgid "Stop this download and wait for it to finish stopping before deleting its files."
+msgstr "Zastavte toto stahování a před smazáním jeho souborů počkejte, až se zastaví."
+
+#: source/store/downloads.cpp
+msgid "The installer is still using this PKG. Wait for installation to finish."
+msgstr "Instalátor tento PKG stále používá. Počkejte na dokončení instalace."
+
+#: source/store/installer.cpp source/store/updater.cpp
+msgid "This app has an invalid title ID."
+msgstr "Tato aplikace má neplatné ID titulu."
+
+#: source/store/installer.cpp source/ui/screens/common.cpp source/ui/screens/settings.cpp
+#, c-format
+msgid "{1} min"
+msgstr "{1} min"
+
+#: source/store/installer.cpp source/ui/screens/common.cpp
+#, c-format
+msgid "{1} s"
+msgstr "{1} s"
+
+#: source/store/installer.cpp
+#, c-format
+msgid "{1}: copying finished, but the console has not registered this package after {2}."
+msgstr "{1}: kopírování skončilo, ale konzole ani po {2} tento balíček nezaregistrovala."
+
+#: source/store/installer.cpp
+#, c-format
+msgid "{1}: copying finished, but the console has not registered version {2} after {3}."
+msgstr "{1}: kopírování skončilo, ale konzole ani po {3} nezaregistrovala verzi {2}."
+
+#: source/store/installer.cpp
+#, c-format
+msgid "{1}: the console has not reported on this install for {2}, so it cannot be confirmed."
+msgstr "{1}: konzole o této instalaci nic nehlásí už {2}, proto ji nelze potvrdit."
+
+#: source/store/installer.cpp
+#, c-format
+msgid "{1}: the console has not reported on this install for {2}, so it cannot be confirmed as version {3}."
+msgstr "{1}: konzole o této instalaci nic nehlásí už {2}, proto nelze potvrdit verzi {3}."
+
+#: source/store/installer.cpp
+msgid "It is not marked as installed and the PKG is kept. Check Notifications > Downloads on the console, then choose Check again, or Stop waiting to release the task and retry Install."
+msgstr "Titul není označen jako nainstalovaný a PKG zůstal zachován. Zkontrolujte v konzoli Notifications > Downloads a pak zvolte „Znovu ověřit“, nebo „Přestat čekat“, čímž úlohu uvolníte a můžete znovu zkusit „Instalovat“."
+
+#: source/store/installer.cpp
+#, c-format
+msgid "{1}: the install copy finished, but the console has not released its install task."
+msgstr "{1}: kopírování pro instalaci skončilo, ale konzole neuvolnila úlohu instalace."
+
+#: source/store/installer.cpp
+#, c-format
+msgid "{1} is installed and verified, but the console has not released its install task."
+msgstr "Titul {1} je nainstalován a ověřen, ale konzole neuvolnila jeho úlohu instalace."
+
+#: source/store/installer.cpp
+msgid "The PKG is kept. Remove the finished entry from Notifications > Downloads, then choose Check again."
+msgstr "PKG zůstal zachován. Odeberte dokončenou položku z Notifications > Downloads a pak zvolte „Znovu ověřit“."
+
+#: source/store/installer.cpp source/ui/screens/common.cpp
+msgid "Preparing installation..."
+msgstr "Příprava instalace..."
+
+#: source/store/installer.cpp
+#, c-format
+msgid "Download complete; installation failed. {1} Downloaded PKG kept. The console still holds the failed task."
+msgstr "Stažení dokončeno; instalace selhala. {1} Stažený PKG zůstal zachován. Konzole stále drží neúspěšnou úlohu."
+
+#: source/store/installer.cpp
+msgid "The install did not start."
+msgstr "Instalace se nespustila."
+
+#: source/store/installer.cpp
+#, c-format
+msgid "Download complete; installation failed. {1} Downloaded PKG kept. Failed task cleared; retry Install."
+msgstr "Stažení dokončeno; instalace selhala. {1} Stažený PKG zůstal zachován. Neúspěšná úloha byla vymazána; zkuste znovu „Instalovat“."
+
+#: source/store/installer.cpp
+#, c-format
+msgid "Download complete; installation failed. {1} Downloaded PKG kept."
+msgstr "Stažení dokončeno; instalace selhala. {1} Stažený PKG zůstal zachován."
+
+#: source/store/installer.cpp
+msgid "Finalizing installation..."
+msgstr "Dokončování instalace..."
+
+#: source/store/installer.cpp
+#, c-format
+msgid "{1}: install copy completed; version could not be verified. PKG kept."
+msgstr "{1}: kopírování pro instalaci dokončeno; verzi nelze ověřit. PKG zůstal zachován."
+
+#: source/store/installer.cpp
+#, c-format
+msgid "{1} installed. Downloaded PKG deleted."
+msgstr ""
+
+#: source/store/installer.cpp
+#, c-format
+msgid "{1} installed. Downloaded PKG kept."
+msgstr "Titul {1} je nainstalován. Stažený PKG zůstal zachován."
+
+#: source/store/installer.cpp
+#, c-format
+msgid "{1} installed, but its PKG could not be deleted: {2}"
+msgstr ""
+
+#: source/store/installer.cpp
+msgid "No install is waiting on this PKG."
+msgstr "Na tento PKG nečeká žádná instalace."
+
+#: source/store/installer.cpp
+msgid "The install task was released."
+msgstr "Úloha instalace byla uvolněna."
+
+#: source/store/installer.cpp
+msgid "Checking again. The PKG stays protected until the console confirms the install."
+msgstr "Probíhá nová kontrola. PKG zůstane chráněn, dokud konzole instalaci nepotvrdí."
+
+#: source/store/installer.cpp
+#, c-format
+msgid "{1} is still installing. Wait for it to finish."
+msgstr "{1}: instalace stále probíhá. Počkejte na její dokončení."
+
+#: source/store/installer.cpp
+#, c-format
+msgid "{1}: {2} Remove its entry from Notifications > Downloads on the console and try again, or choose Forget install task once it is gone."
+msgstr "{1}: {2} Odeberte příslušnou položku z Notifications > Downloads v konzoli a zkuste to znovu, nebo po jejím zmizení zvolte „Zapomenout úlohu“."
+
+#: source/store/installer.cpp
+msgid "Install task released."
+msgstr "Úloha instalace byla uvolněna."
+
+#: source/store/installer.cpp
+msgid "The console did not confirm releasing the task; it is no longer tracked."
+msgstr "Konzole uvolnění úlohy nepotvrdila; úloha se už nesleduje."
+
+#: source/store/installer.cpp
+#, c-format
+msgid "{1} is installed. {2} Downloaded PKG kept."
+msgstr "Titul {1} je nainstalován. {2} Stažený PKG zůstal zachován."
+
+#: source/store/installer.cpp
+#, c-format
+msgid "{1}: installation failed. {2} Downloaded PKG kept; retry Install."
+msgstr "{1}: instalace selhala. {2} Stažený PKG zůstal zachován; zkuste znovu „Instalovat“."
+
+#: source/store/installer.cpp
+#, c-format
+msgid "{1}: stopped waiting. The installation was not verified. {2} Downloaded PKG kept; retry Install."
+msgstr "{1}: čekání ukončeno. Instalace nebyla ověřena. {2} Stažený PKG zůstal zachován; zkuste znovu „Instalovat“."
+
+#: source/store/installer.cpp
+msgid "This PKG is already being installed."
+msgstr "Tento PKG se už instaluje."
+
+#: source/store/installer.cpp
+msgid "This download is incomplete or is not a package. Delete its download files and download it again."
+msgstr "Toto stažení není úplné nebo nejde o balíček. Smažte stažené soubory a stáhněte ho znovu."
+
+#: source/store/list_fetch.cpp
+#, c-format
+msgid "{1}: not refreshed ({2})"
+msgstr "{1}: neobnoveno ({2})"
+
+#: source/store/list_fetch.cpp
+#, c-format
+msgid "{1} list"
+msgstr "Seznam {1}"
+
+#: source/store/list_fetch.cpp
+msgid "not enough memory"
+msgstr "nedostatek paměti"
+
+#: source/store/list_fetch.cpp
+#, c-format
+msgid "{1}: unchanged"
+msgstr "{1}: beze změn"
+
+#: source/store/list_fetch.cpp
+#, c-format
+msgid "{1}: {2} new, {3} changed, {4} removed"
+msgstr "{1}: nové {2}, změněné {3}, odebrané {4}"
+
+#: source/store/list_fetch.cpp
+#, c-format
+msgid "{1}: downloaded"
+msgstr "{1}: staženo"
+
+#: source/store/list_parse.cpp
+msgid "too large for a JSON list"
+msgstr "příliš velký pro seznam JSON"
+
+#: source/store/metadata.cpp
+msgid "That game is no longer listed on the PlayStation Store."
+msgstr "Tato hra už v PlayStation Store není."
+
+#: source/store/metadata.cpp
+msgid "The PlayStation Store is refusing requests for now. Try again in a few minutes."
+msgstr "PlayStation Store momentálně odmítá požadavky. Zkuste to znovu za několik minut."
+
+#: source/store/metadata.cpp source/store/updater.cpp
+msgid "PlayStation Store: an answer ZLuncher could not read. Try again later."
+msgstr "PlayStation Store vrátil odpověď, kterou nelze přečíst. Zkuste to později."
+
+#: source/store/metadata.cpp
+msgid "Not found on the PlayStation Store. Use Options > Find game info to search by name."
+msgstr "V PlayStation Store nenalezeno. K hledání podle názvu použijte Možnosti > Najít info o hře."
+
+#: source/store/metadata.cpp
+msgid "No PlayStation Store matches. Try another game name."
+msgstr "Žádné shody v PlayStation Store. Zkuste jiný název hry."
+
+#: source/store/metadata.cpp
+msgid "That PlayStation Store entry could not be read."
+msgstr "Tuto položku PlayStation Store nelze přečíst."
+
+#: source/store/metadata.cpp
+msgid "Invalid PlayStation Store content ID."
+msgstr "Neplatné ID obsahu PlayStation Store."
+
+#: source/store/prefetch.cpp
+msgid "Waiting for free memory (leave a page with large pictures)."
+msgstr "Čekání na volnou paměť (opusťte stránku s velkými obrázky)."
+
+#: source/store/prefetch.cpp
+#, c-format
+msgid "The PlayStation Store asked to slow down: waiting {1} min."
+msgstr "PlayStation Store žádá o zpomalení: čeká se {1} min."
+
+#: source/store/prefetch.cpp
+msgid "Stopped: less than 1 GB free on the hard disk."
+msgstr "Zastaveno: na pevném disku je volné méně než 1 GB."
+
+#: source/store/prefetch.cpp
+msgid "Stopped. Start it again to continue."
+msgstr "Zastaveno. Dalším spuštěním budete pokračovat."
+
+#: source/store/prefetch.cpp
+msgid "Finished."
+msgstr "Hotovo."
+
+#: source/store/ratings.cpp
+msgid "Action"
+msgstr "Akční"
+
+#: source/store/ratings.cpp
+msgid "Adventure"
+msgstr "Adventura"
+
+#: source/store/ratings.cpp
+msgid "Shooter"
+msgstr "Střílečka"
+
+#: source/store/ratings.cpp
+msgid "RPG"
+msgstr "RPG"
+
+#: source/store/ratings.cpp
+msgid "Racing"
+msgstr "Závody"
+
+#: source/store/ratings.cpp
+msgid "Sports"
+msgstr "Sport"
+
+#: source/store/ratings.cpp
+msgid "Fighting"
+msgstr "Bojovka"
+
+#: source/store/ratings.cpp
+msgid "Platformer"
+msgstr "Plošinovka"
+
+#: source/store/ratings.cpp
+msgid "Puzzle"
+msgstr "Logická"
+
+#: source/store/ratings.cpp
+msgid "Strategy"
+msgstr "Strategie"
+
+#: source/store/ratings.cpp
+msgid "Simulation"
+msgstr "Simulace"
+
+#: source/store/ratings.cpp
+msgid "Party"
+msgstr "Party"
+
+#: source/store/ratings.cpp
+msgid "Horror"
+msgstr "Horor"
+
+#: source/store/updater.cpp
+msgid "Could not reach GitHub."
+msgstr "Nelze se spojit se serverem GitHub."
+
+#: source/store/updater.cpp
+msgid "GitHub did not answer the update check."
+msgstr "GitHub neodpověděl na kontrolu aktualizací."
+
+#: source/store/updater.cpp
+msgid "The release could not be read."
+msgstr "Vydání nelze přečíst."
+
+#: source/store/updater.cpp
+msgid "The new release has no package to download."
+msgstr "Nové vydání nemá balíček ke stažení."
+
+#: source/store/updater.cpp
+msgid "The download is the wrong size."
+msgstr "Stažený soubor má nesprávnou velikost."
+
+#: source/store/updater.cpp
+msgid "The download did not match its checksum."
+msgstr "Stažený soubor neodpovídá kontrolnímu součtu."
+
+#: source/store/updater.cpp
+msgid "Could not save the package."
+msgstr "Balíček nelze uložit."
+
+#: source/store/updater.cpp
+msgid "Could not start."
+msgstr "Nelze spustit."
+
+#: source/ui/diagnostics.cpp
+msgid "Compact"
+msgstr "Kompaktní"
+
+#: source/ui/diagnostics.cpp
+msgid "Full"
+msgstr "Plná"
+
+#: source/ui/diagnostics.cpp
+msgid "Wired"
+msgstr "Kabel"
+
+#: source/ui/diagnostics.cpp
+msgid "Not connected"
+msgstr "Nepřipojeno"
+
+#: source/ui/diagnostics.cpp
+msgid "Frame"
+msgstr "Snímek"
+
+#: source/ui/diagnostics.cpp
+msgid "Draw load"
+msgstr "Zátěž kreslení"
+
+#: source/ui/diagnostics.cpp
+msgid "Fan"
+msgstr "Ventilátor"
+
+#: source/ui/diagnostics.cpp
+msgid "Free memory"
+msgstr "Volná paměť"
+
+#: source/ui/diagnostics.cpp
+msgid "Download speed"
+msgstr "Rychlost stahování"
+
+#: source/ui/overlays.cpp source/ui/screens/store_grid.cpp
+msgid "Cancel"
+msgstr "Zrušit"
+
+#: source/ui/overlays.cpp source/ui/screens/options.cpp
+msgid "Done"
+msgstr "Hotovo"
+
+#: source/ui/overlays.cpp
+msgid "Letters / symbols"
+msgstr "Písmena / symboly"
+
+#: source/ui/overlays.cpp
+msgid "Cursor"
+msgstr "Kurzor"
+
+#: source/ui/overlays.cpp
+msgid "Caps"
+msgstr "Velká"
+
+#: source/ui/overlays.cpp source/ui/screens/downloads_screen.cpp source/ui/screens/install_flow.cpp
+msgid "Delete"
+msgstr "Smazat"
+
+#: source/ui/overlays.cpp source/ui/screens/details.cpp source/ui/screens/settings.cpp
+msgid "Select"
+msgstr "Vybrat"
+
+#: source/ui/overlays.cpp
+msgid "Shift"
+msgstr "Shift"
+
+#: source/ui/overlays.cpp
+msgid "Symbols"
+msgstr "Symboly"
+
+#: source/ui/overlays.cpp
+msgid "Space"
+msgstr "Mezera"
+
+#: source/ui/overlays.cpp source/ui/screens/common.cpp source/ui/screens/update_ready.cpp
+msgid "Close"
+msgstr "Zavřít"
+
+#: source/ui/overlays.cpp source/ui/screens/settings.cpp
+msgid "Change"
+msgstr "Změnit"
+
+#: source/ui/overlays.cpp source/ui/screens/downloads_screen.cpp
+msgid "Continue"
+msgstr "Pokračovat"
+
+#: source/ui/overlays.cpp source/ui/screens/common.cpp
+msgid "Update available"
+msgstr "Je dostupná aktualizace"
+
+#: source/ui/overlays.cpp source/ui/screens/details.cpp source/ui/screens/store_grid.cpp
+msgid "Download"
+msgstr "Stáhnout"
+
+#: source/ui/overlays.cpp
+msgid "Not now"
+msgstr "Teď ne"
+
+#: source/ui/overlays.cpp
+#, c-format
+msgid "It is saved to {1} and checked. Then close ZLuncher and install it from {2}. ZLuncher does not install its own updates."
+msgstr "Aktualizace se uloží do {1} a ověří. Pak zavřete ZLuncher a nainstalujte ji z {2}. ZLuncher své aktualizace sám neinstaluje."
+
+#: source/ui/theme.cpp
+msgid "Obsidian"
+msgstr "Obsidián"
+
+#: source/ui/theme.cpp
+msgid "Ember"
+msgstr "Žár"
+
+#: source/ui/theme.cpp
+msgid "Tide"
+msgstr "Příliv"
+
+#: source/ui/theme.cpp
+msgid "Retro Grey"
+msgstr "Retro šedá"
+
+#: source/ui/theme.cpp
+msgid "Black Tower"
+msgstr "Černá věž"
+
+#: source/ui/theme.cpp
+msgid "Wave"
+msgstr "Vlna"
+
+#: source/ui/theme.cpp
+msgid "Handheld"
+msgstr "Kapesní"
+
+#: source/ui/theme.cpp
+msgid "Graphite"
+msgstr "Grafit"
+
+#: source/ui/theme.cpp
+msgid "Midnight"
+msgstr "Půlnoc"
+
+#: source/ui/theme.cpp
+msgid "Ash"
+msgstr "Popel"
+
+#: source/ui/theme.cpp
+msgid "Amber"
+msgstr "Jantar"
+
+#: source/ui/theme.cpp
+msgid "Crimson"
+msgstr "Karmín"
+
+#: source/ui/theme.cpp
+msgid "Copper"
+msgstr "Měď"
+
+#: source/ui/theme.cpp
+msgid "Sea glass"
+msgstr "Mořské sklo"
+
+#: source/ui/theme.cpp
+msgid "Lagoon"
+msgstr "Laguna"
+
+#: source/ui/theme.cpp
+msgid "Moss"
+msgstr "Mech"
+
+#: source/ui/theme.cpp
+msgid "Console grey"
+msgstr "Šedá konzole"
+
+#: source/ui/theme.cpp
+msgid "Boot screen"
+msgstr "Start"
+
+#: source/ui/theme.cpp
+msgid "Controller"
+msgstr "Ovladač"
+
+#: source/ui/theme.cpp
+msgid "Deep blue"
+msgstr "Tmavě modrá"
+
+#: source/ui/theme.cpp
+msgid "Black"
+msgstr "Černá"
+
+#: source/ui/theme.cpp
+msgid "Deep silver"
+msgstr "Tmavě stříbrná"
+
+#: source/ui/theme.cpp
+msgid "Blue"
+msgstr "Modrá"
+
+#: source/ui/theme.cpp
+msgid "Gold"
+msgstr "Zlatá"
+
+#: source/ui/theme.cpp
+msgid "Green"
+msgstr "Zelená"
+
+#: source/ui/theme.cpp
+msgid "Red"
+msgstr "Červená"
+
+#: source/ui/theme.cpp
+msgid "Glass blue"
+msgstr "Modré sklo"
+
+#: source/ui/theme.cpp
+msgid "Glass orange"
+msgstr "Oranžové sklo"
+
+#: source/ui/theme.cpp
+msgid "Glass green"
+msgstr "Zelené sklo"
+
+#: source/ui/theme.cpp
+msgid "Custom"
+msgstr "Vlastní"
+
+#: source/ui/screens/about.cpp source/ui/screens/update_ready.cpp
+#, c-format
+msgid "What's new in {1}"
+msgstr "Novinky ve verzi {1}"
+
+#: source/ui/screens/about.cpp source/ui/screens/settings.cpp
+msgid "About ZLuncher"
+msgstr "O aplikaci ZLuncher"
+
+#: source/ui/screens/about.cpp
+msgid "Credits"
+msgstr "Autoři"
+
+#: source/ui/screens/about.cpp source/ui/screens/details.cpp source/ui/screens/downloads_screen.cpp source/ui/screens/settings.cpp
+msgid "Back"
+msgstr "Zpět"
+
+#: source/ui/screens/about.cpp
+msgid "Page"
+msgstr "Strana"
+
+#: source/ui/screens/about.cpp source/ui/screens/details.cpp source/ui/screens/update_ready.cpp
+msgid "Scroll"
+msgstr "Posun"
+
+#: source/ui/screens/about.cpp source/ui/screens/details.cpp source/ui/screens/downloads_screen.cpp
+#, c-format
+msgid "{1} of {2}"
+msgstr "{1} z {2}"
+
+#: source/ui/screens/common.cpp source/ui/screens/downloads_screen.cpp
+#, c-format
+msgid "Could not queue {1}. Check its download destination."
+msgstr "{1} nelze zařadit do fronty. Zkontrolujte cíl stahování."
+
+#: source/ui/screens/common.cpp
+#, c-format
+msgid "Queued {1}"
+msgstr "Ve frontě: {1}"
+
+#: source/ui/screens/common.cpp source/ui/screens/update_ready.cpp
+#, c-format
+msgid "Downloading {1}"
+msgstr "Stahuje se {1}"
+
+#: source/ui/screens/common.cpp source/ui/screens/downloads_screen.cpp
+#, c-format
+msgid "{1} free"
+msgstr "volno {1}"
+
+#: source/ui/screens/common.cpp
+msgid "Already downloading in the XMB"
+msgstr "Už se stahuje v XMB"
+
+#: source/ui/screens/common.cpp
+msgid "The XMB's Download Manager is downloading it in the background. Download it here as well?"
+msgstr "Download Manager v XMB tuto položku už stahuje na pozadí. Stáhnout ji i sem?"
+
+#: source/ui/screens/common.cpp
+msgid "Download here too"
+msgstr "Stáhnout i sem"
+
+#: source/ui/screens/common.cpp
+#, c-format
+msgid "{1} title"
+msgid_plural "{1} titles"
+msgstr[0] "{1} titul"
+msgstr[1] "{1} tituly"
+msgstr[2] "{1} titulů"
+
+#: source/ui/screens/common.cpp
+#, c-format
+msgid "{1} h {2} min"
+msgstr "{1} h {2} min"
+
+#: source/ui/screens/common.cpp
+#, c-format
+msgid "{1} left"
+msgstr "zbývá {1}"
+
+#: source/ui/screens/common.cpp
+msgid "Real PS3"
+msgstr "Skutečná PS3"
+
+#: source/ui/screens/common.cpp source/ui/screens/downloads_screen.cpp source/ui/screens/options.cpp
+msgid "Installed"
+msgstr "Nainstalováno"
+
+#: source/ui/screens/common.cpp source/ui/screens/downloads_screen.cpp
+msgid "Installing"
+msgstr "Instaluje se"
+
+#: source/ui/screens/common.cpp
+msgid "Install needs attention"
+msgstr "Instalace vyžaduje pozornost"
+
+#: source/ui/screens/common.cpp source/ui/screens/downloads_screen.cpp
+msgid "Downloaded"
+msgstr "Staženo"
+
+#: source/ui/screens/common.cpp
+msgid "Install from the XMB"
+msgstr "Instalujte z XMB"
+
+#: source/ui/screens/common.cpp
+msgid "Downloading in the XMB"
+msgstr "Stahuje se v XMB"
+
+#: source/ui/screens/common.cpp source/ui/screens/downloads_screen.cpp
+msgid "Partly downloaded"
+msgstr "Staženo částečně"
+
+#: source/ui/screens/common.cpp
+msgid "Queued"
+msgstr "Ve frontě"
+
+#: source/ui/screens/common.cpp
+msgid "Downloading"
+msgstr "Stahuje se"
+
+#: source/ui/screens/common.cpp source/ui/screens/downloads_screen.cpp
+msgid "Paused"
+msgstr "Pozastaveno"
+
+#: source/ui/screens/common.cpp source/ui/screens/downloads_screen.cpp
+msgid "Downloaded - installation not verified; PKG kept"
+msgstr "Staženo - instalace neověřena; PKG ponechán"
+
+#: source/ui/screens/common.cpp
+msgid "Installed - install task not released; PKG kept"
+msgstr "Nainstalováno - úloha instalace neuvolněna; PKG ponechán"
+
+#: source/ui/screens/common.cpp
+msgid "Downloaded - installation failed; task not released; PKG kept"
+msgstr "Staženo - instalace selhala; úloha neuvolněna; PKG ponechán"
+
+#: source/ui/screens/common.cpp
+msgid "Checking installation..."
+msgstr "Kontrola instalace..."
+
+#: source/ui/screens/common.cpp
+#, c-format
+msgid "Installing {1}%"
+msgstr "Instaluje se {1} %"
+
+#: source/ui/screens/common.cpp
+#, c-format
+msgid "Installing {1}% - {2} of {3}"
+msgstr "Instaluje se {1} % - {2} z {3}"
+
+#: source/ui/screens/common.cpp source/ui/screens/details.cpp
+#, c-format
+msgid "Users {1}"
+msgstr "Hráči {1}"
+
+#: source/ui/screens/details.cpp
+#, c-format
+msgid "{1} critic"
+msgid_plural "{1} critics"
+msgstr[0] "{1} kritik"
+msgstr[1] "{1} kritici"
+msgstr[2] "{1} kritiků"
+
+#: source/ui/screens/details.cpp
+msgid "Metacritic, another platform"
+msgstr "Metacritic, jiná platforma"
+
+#: source/ui/screens/details.cpp
+msgid "must-play"
+msgstr "nutno zahrát"
+
+#: source/ui/screens/details.cpp
+#, c-format
+msgid "{1} rating"
+msgid_plural "{1} ratings"
+msgstr[0] "{1} hodnocení"
+msgstr[1] "{1} hodnocení"
+msgstr[2] "{1} hodnocení"
+
+#: source/ui/screens/details.cpp
+#, c-format
+msgid "PS Store {1} stars"
+msgstr "PS Store {1} z 5 hvězd"
+
+#: source/ui/screens/details.cpp
+msgid "another platform"
+msgstr "jiná platforma"
+
+#: source/ui/screens/details.cpp
+#, c-format
+msgid "Screenshot {1} of {2}"
+msgstr "Snímek {1} z {2}"
+
+#: source/ui/screens/details.cpp
+msgid "XMB background, from the package"
+msgstr "Pozadí XMB z balíčku"
+
+#: source/ui/screens/details.cpp
+msgid "Artwork"
+msgstr "Grafika"
+
+#: source/ui/screens/details.cpp
+msgid "Browse"
+msgstr "Procházet"
+
+#: source/ui/screens/details.cpp
+msgid "No pictures for this title."
+msgstr "Pro tento titul nejsou obrázky."
+
+#: source/ui/screens/details.cpp
+msgid "This picture could not be loaded."
+msgstr "Tento obrázek nelze načíst."
+
+#: source/ui/screens/details.cpp
+msgid "Options"
+msgstr "Možnosti"
+
+#: source/ui/screens/details.cpp
+msgid "Looking up game information..."
+msgstr "Hledání informací o hře..."
+
+#: source/ui/screens/details.cpp
+msgid "Needs a real PS3: it changes the console's system software or uses its hardware, which RPCS3 does not emulate. You can still download it."
+msgstr "Vyžaduje skutečnou PS3: mění systémový software konzole nebo používá její hardware, který RPCS3 neemuluje. Stáhnout ho můžete i tak."
+
+#: source/ui/screens/details.cpp
+msgid "Select Resolve installation."
+msgstr "Vyberte „Vyřešit instalaci“."
+
+#: source/ui/screens/details.cpp
+msgid "Downloaded successfully. Installation failed. The PKG is kept; select Install to retry."
+msgstr "Úspěšně staženo. Instalace selhala. PKG zůstal zachován; chcete-li to zkusit znovu, vyberte „Instalovat“."
+
+#: source/ui/screens/details.cpp
+msgid "Downloaded successfully. The installation could not be verified, so it is not marked as installed. The PKG is kept; select Install to retry."
+msgstr "Úspěšně staženo. Instalaci nelze ověřit, proto není označena jako dokončená. PKG zůstal zachován; chcete-li to zkusit znovu, vyberte „Instalovat“."
+
+#: source/ui/screens/details.cpp source/ui/screens/downloads_screen.cpp
+#, c-format
+msgid "Download failed: {1}"
+msgstr "Stahování selhalo: {1}"
+
+#: source/ui/screens/details.cpp
+msgid "No overview supplied for this title."
+msgstr "Tento titul nemá popis."
+
+#: source/ui/screens/details.cpp
+msgid "Less"
+msgstr "Méně"
+
+#: source/ui/screens/details.cpp
+msgid "More"
+msgstr "Více"
+
+#: source/ui/screens/details.cpp
+msgid "About"
+msgstr "Informace"
+
+#: source/ui/screens/details.cpp
+msgid "Package"
+msgstr "Balíček"
+
+#: source/ui/screens/details.cpp
+msgid "Category"
+msgstr "Kategorie"
+
+#: source/ui/screens/details.cpp
+msgid "Version"
+msgstr "Verze"
+
+#: source/ui/screens/details.cpp
+msgid "Unknown"
+msgstr "Neznámé"
+
+#: source/ui/screens/details.cpp
+msgid "Installed version"
+msgstr "Nainstalovaná verze"
+
+#: source/ui/screens/details.cpp
+msgid "Latest release"
+msgstr "Poslední vydání"
+
+#: source/ui/screens/details.cpp
+msgid "Required firmware"
+msgstr "Potřebný firmware"
+
+#: source/ui/screens/details.cpp
+msgid "Size"
+msgstr "Velikost"
+
+#: source/ui/screens/details.cpp
+msgid "Not supplied"
+msgstr "Neuvedeno"
+
+#: source/ui/screens/details.cpp
+msgid "Project"
+msgstr "Projekt"
+
+#: source/ui/screens/details.cpp source/ui/screens/options.cpp
+msgid "Title ID"
+msgstr "ID titulu"
+
+#: source/ui/screens/details.cpp
+msgid "File"
+msgstr "Soubor"
+
+#: source/ui/screens/details.cpp
+msgid "Screenshots: libretro-thumbnails"
+msgstr "Snímky obrazovky: libretro-thumbnails"
+
+#: source/ui/screens/details.cpp
+msgid "Release date"
+msgstr "Datum vydání"
+
+#: source/ui/screens/details.cpp source/ui/screens/options.cpp
+msgid "Genre"
+msgstr "Žánr"
+
+#: source/ui/screens/details.cpp
+msgid "Players"
+msgstr "Hráči"
+
+#: source/ui/screens/details.cpp
+msgid "Age rating"
+msgstr "Věková kat."
+
+#: source/ui/screens/details.cpp
+msgid "Publisher"
+msgstr "Vydavatel"
+
+#: source/ui/screens/details.cpp
+msgid "Developer"
+msgstr "Vývojář"
+
+#: source/ui/screens/details.cpp
+msgid "Languages"
+msgstr "Jazyky"
+
+#: source/ui/screens/details.cpp
+msgid "Critic score"
+msgstr "Skóre kritiků"
+
+#: source/ui/screens/details.cpp
+msgid "User score"
+msgstr "Skóre hráčů"
+
+#: source/ui/screens/details.cpp
+msgid "Popularity"
+msgstr "Popularita"
+
+#: source/ui/screens/details.cpp
+msgid "Information"
+msgstr "Informace"
+
+#: source/ui/screens/details.cpp
+msgid "Licence"
+msgstr "Licence"
+
+#: source/ui/screens/details.cpp
+msgid "Source"
+msgstr "Zdroj"
+
+#: source/ui/screens/details.cpp
+msgid "Pictures"
+msgstr "Obrázky"
+
+#: source/ui/screens/details.cpp source/ui/screens/install_flow.cpp source/ui/screens/update_ready.cpp
+msgid "OK"
+msgstr "OK"
+
+#: source/ui/screens/details.cpp
+msgid "Find game info"
+msgstr "Najít info o hře"
+
+#: source/ui/screens/details.cpp source/ui/screens/settings.cpp
+msgid "Checking…"
+msgstr "Ověřování…"
+
+#: source/ui/screens/details.cpp
+msgid "Check for update"
+msgstr "Zkontrolovat aktualizaci"
+
+#: source/ui/screens/details.cpp
+msgid "Download again"
+msgstr "Stáhnout znovu"
+
+#: source/ui/screens/details.cpp
+msgid "Delete PKG waiting in the XMB"
+msgstr "Smazat PKG čekající v XMB"
+
+#: source/ui/screens/details.cpp
+msgid "Delete the waiting PKG?"
+msgstr "Smazat čekající PKG?"
+
+#: source/ui/screens/details.cpp
+#, c-format
+msgid "The PKG waiting in the XMB ({1}) is deleted. Anything already installed is kept."
+msgstr "PKG čekající v XMB ({1}) bude smazán. Vše již nainstalované zůstane."
+
+#: source/ui/screens/details.cpp
+msgid "Delete PKG"
+msgstr "Smazat PKG"
+
+#: source/ui/screens/details.cpp
+msgid "Remove from the XMB's downloads"
+msgstr "Odebrat ze stahování XMB"
+
+#: source/ui/screens/details.cpp
+msgid "Stop the background download?"
+msgstr "Zastavit stahování na pozadí?"
+
+#: source/ui/screens/details.cpp
+msgid "The XMB stops downloading it and its partial package is deleted."
+msgstr "XMB stahování ukončí a částečně stažený balíček bude smazán."
+
+#: source/ui/screens/details.cpp
+msgid "Remove"
+msgstr "Odebrat"
+
+#: source/ui/screens/details.cpp
+msgid "Delete downloaded PKG"
+msgstr "Smazat stažený PKG"
+
+#: source/ui/screens/details.cpp
+msgid "Delete partial download"
+msgstr "Smazat částečné stažení"
+
+#: source/ui/screens/details.cpp
+msgid "Delete download files?"
+msgstr "Smazat stažené soubory?"
+
+#: source/ui/screens/details.cpp
+msgid "Partial files and resume data are also deleted. The installed game or app is kept."
+msgstr "Smažou se i částečně stažené soubory a data pro navázání. Nainstalovaná hra nebo aplikace zůstane."
+
+#: source/ui/screens/details.cpp
+msgid "Delete download"
+msgstr "Smazat stažení"
+
+#: source/ui/screens/details.cpp source/ui/screens/downloads_screen.cpp source/ui/screens/install_flow.cpp
+msgid "Download files deleted."
+msgstr "Stažené soubory smazány."
+
+#: source/ui/screens/details.cpp
+#, c-format
+msgid "Sony lists no update for {1}."
+msgstr "Sony pro {1} nenabízí žádnou aktualizaci."
+
+#: source/ui/screens/details.cpp source/ui/screens/settings.cpp
+#, c-format
+msgid "Up to date ({1})"
+msgstr "Aktuální ({1})"
+
+#: source/ui/screens/details.cpp
+#, c-format
+msgid "Update {1}"
+msgstr "Aktualizace {1}"
+
+#: source/ui/screens/details.cpp
+msgid "Updates from Sony"
+msgstr "Aktualizace od Sony"
+
+#: source/ui/screens/details.cpp
+#, c-format
+msgid "For {1}. Install them in order, oldest first. Installed version: {2}."
+msgstr "Pro {1}. Instalujte postupně, od nejstarší. Nainstalovaná verze: {2}."
+
+#: source/ui/screens/details.cpp
+msgid "Could not save game information."
+msgstr "Informace o hře nelze uložit."
+
+#: source/ui/screens/details.cpp
+msgid "Game information saved from the PlayStation Store."
+msgstr "Informace o hře z PlayStation Store byly uloženy."
+
+#: source/ui/screens/details.cpp
+msgid "Find this game on the PlayStation Store"
+msgstr "Najít tuto hru v PlayStation Store"
+
+#: source/ui/screens/details.cpp
+msgid "Choose the matching game"
+msgstr "Vyberte odpovídající hru"
+
+#: source/ui/screens/details.cpp
+msgid "Check the name, console and title ID before selecting."
+msgstr "Před výběrem zkontrolujte název, konzoli a ID titulu."
+
+#: source/ui/screens/details.cpp
+msgid "Installing..."
+msgstr "Instalace..."
+
+#: source/ui/screens/details.cpp source/ui/screens/install_flow.cpp
+msgid "Resolve installation"
+msgstr "Vyřešit instalaci"
+
+#: source/ui/screens/details.cpp
+msgid "How to start"
+msgstr ""
+
+#: source/ui/screens/details.cpp
+#, c-format
+msgid "Start {1} from the XMB: open {2} and select it."
+msgstr "Spusťte {1} z XMB: otevřete {2} a vyberte ji."
+
+#: source/ui/screens/details.cpp source/ui/screens/downloads_screen.cpp
+msgid "Pause"
+msgstr "Pozastavit"
+
+#: source/ui/screens/details.cpp
+#, c-format
+msgid "Paused {1}"
+msgstr "Pozastaveno: {1}"
+
+#: source/ui/screens/details.cpp source/ui/screens/downloads_screen.cpp source/ui/screens/settings.cpp
+msgid "Stop"
+msgstr "Zastavit"
+
+#: source/ui/screens/details.cpp
+msgid "Stopped. The file is kept to continue later."
+msgstr "Zastaveno. Soubor zůstává, abyste mohli později pokračovat."
+
+#: source/ui/screens/details.cpp source/ui/screens/downloads_screen.cpp source/ui/screens/store_grid.cpp
+msgid "Resume"
+msgstr "Pokračovat"
+
+#: source/ui/screens/details.cpp source/ui/screens/store_grid.cpp
+#, c-format
+msgid "Resuming {1}"
+msgstr "Pokračování: {1}"
+
+#: source/ui/screens/details.cpp source/ui/screens/downloads_screen.cpp
+msgid "How to install"
+msgstr "Jak instalovat"
+
+#: source/ui/screens/details.cpp
+msgid "Where is it?"
+msgstr "Kde to najdu?"
+
+#: source/ui/screens/details.cpp
+#, c-format
+msgid "{1} is in the XMB's downloads. Restart the PS3 to start it; once downloaded it is listed to install in {2}."
+msgstr "{1} je ve stahování XMB. Stahování spustíte restartem PS3; po stažení bude připraveno k instalaci v {2}."
+
+#: source/ui/screens/details.cpp source/ui/screens/store_grid.cpp
+msgid "Continue download"
+msgstr "Pokračovat ve stahování"
+
+#: source/ui/screens/details.cpp source/ui/screens/store_grid.cpp
+msgid "Download update"
+msgstr "Stáhnout aktualizaci"
+
+#: source/ui/screens/details.cpp
+msgid "Adding..."
+msgstr "Přidávání..."
+
+#: source/ui/screens/details.cpp
+msgid "Download in background"
+msgstr "Stáhnout na pozadí"
+
+#: source/ui/screens/details.cpp
+msgid "Download in background?"
+msgstr "Stáhnout na pozadí?"
+
+#: source/ui/screens/details.cpp
+#, c-format
+msgid "The PS3's own Download Manager downloads {1}. It only starts after you restart the console: add it now, then restart the PS3 when it suits you."
+msgstr "{1} stáhne vestavěný Download Manager PS3. Stahování se spustí až po restartu konzole: přidejte ho nyní a PS3 restartujte, až se vám to bude hodit."
+
+#: source/ui/screens/details.cpp
+msgid "Add to downloads"
+msgstr "Přidat ke stahování"
+
+#: source/ui/screens/details.cpp
+#, c-format
+msgid "Adding {1} to the XMB's downloads..."
+msgstr "Přidávání do stahování XMB: {1}..."
+
+#: source/ui/screens/details.cpp
+msgid "Restart the PS3 to start the download"
+msgstr "Stahování spustíte restartem PS3"
+
+#: source/ui/screens/details.cpp
+#, c-format
+msgid "Pictures ({1})"
+msgstr "Obrázky ({1})"
+
+#: source/ui/screens/details.cpp
+#, c-format
+msgid "Versions ({1})"
+msgstr "Verze ({1})"
+
+#: source/ui/screens/details.cpp
+msgid "Versions"
+msgstr "Verze"
+
+#: source/ui/screens/details.cpp
+msgid "The same game, listed more than once. The first is shown in the store."
+msgstr "Stejná hra uvedená vícekrát. V obchodě se zobrazuje první."
+
+#: source/ui/screens/details.cpp
+#, c-format
+msgid "Updates & add-ons ({1})"
+msgstr "Aktualizace a doplňky ({1})"
+
+#: source/ui/screens/details.cpp
+msgid "Updates & add-ons"
+msgstr "Aktualizace a doplňky"
+
+#: source/ui/screens/details.cpp
+#, c-format
+msgid "For {1}. Install the game first, then its update, then add-ons. Official updates from Sony cannot be installed over this kind of package."
+msgstr "Pro {1}. Nejprve nainstalujte hru, pak její aktualizaci a nakonec doplňky. Oficiální aktualizace od Sony nelze nainstalovat přes tento typ balíčku."
+
+#: source/ui/screens/downloads_screen.cpp
+msgid "Top"
+msgstr "Nahoru"
+
+#: source/ui/screens/downloads_screen.cpp
+msgid "Clear finished"
+msgstr "Odebrat hotové"
+
+#: source/ui/screens/downloads_screen.cpp
+msgid "Install all"
+msgstr "Nainstalovat vše"
+
+#: source/ui/screens/downloads_screen.cpp
+msgid "Delete file"
+msgstr "Smazat soubor"
+
+#: source/ui/screens/downloads_screen.cpp
+msgid "Move down"
+msgstr "Níž"
+
+#: source/ui/screens/downloads_screen.cpp
+msgid "Move up"
+msgstr "Výš"
+
+#: source/ui/screens/downloads_screen.cpp
+msgid "Resolve"
+msgstr "Vyřešit"
+
+#: source/ui/screens/downloads_screen.cpp
+msgid "Retry"
+msgstr "Opakovat"
+
+#: source/ui/screens/downloads_screen.cpp
+msgid "Delete this file?"
+msgstr "Smazat tento soubor?"
+
+#: source/ui/screens/downloads_screen.cpp
+msgid "Downloads"
+msgstr "Stahování"
+
+#: source/ui/screens/downloads_screen.cpp source/ui/screens/options.cpp source/ui/screens/settings.cpp
+msgid "USB drive"
+msgstr "USB disk"
+
+#: source/ui/screens/downloads_screen.cpp
+#, c-format
+msgid "Saving to: {1}"
+msgstr "Ukládání do: {1}"
+
+#: source/ui/screens/downloads_screen.cpp
+msgid "Nothing downloaded yet"
+msgstr "Zatím nic nestaženo"
+
+#: source/ui/screens/downloads_screen.cpp
+msgid "Open a title and choose Download. Downloads can be paused, resumed and stopped, and they continue where they stopped."
+msgstr "Otevřete titul a zvolte „Stáhnout“. Stahování lze pozastavit, obnovit i zastavit a vždy naváže tam, kde skončilo."
+
+#: source/ui/screens/downloads_screen.cpp
+msgid "Waiting in XMB - Package Manager > PlayStation Network Content"
+msgstr "Čeká v XMB - Package Manager > PlayStation Network Content"
+
+#: source/ui/screens/downloads_screen.cpp
+#, c-format
+msgid "Retry {1} of {2} in {3}"
+msgstr "Pokus {1} z {2} za {3}"
+
+#: source/ui/screens/downloads_screen.cpp
+#, c-format
+msgid "Waiting · #{1}"
+msgstr "Čeká · #{1}"
+
+#: source/ui/screens/downloads_screen.cpp
+msgid "Waiting · next"
+msgstr "Čeká · další"
+
+#: source/ui/screens/downloads_screen.cpp
+msgid "Downloaded - installation failed; PKG kept"
+msgstr "Staženo - instalace selhala; PKG ponechán"
+
+#: source/ui/screens/downloads_screen.cpp source/ui/screens/settings.cpp
+msgid "Ready to install"
+msgstr "Připraveno k instalaci"
+
+#: source/ui/screens/downloads_screen.cpp
+msgid "(not in your content lists, cannot continue)"
+msgstr "(není ve vašich seznamech obsahu, nelze pokračovat)"
+
+#: source/ui/screens/downloads_screen.cpp
+msgid "licence missing from list"
+msgstr "licence chybí v seznamu"
+
+#: source/ui/screens/downloads_screen.cpp
+#, c-format
+msgid "Packages sent to the installer: {1}"
+msgstr "Balíčky odeslané k instalaci: {1}"
+
+#: source/ui/screens/downloads_screen.cpp source/ui/screens/options.cpp source/ui/screens/settings.cpp
+#, c-format
+msgid "{1} is not connected"
+msgstr "{1} není připojen"
+
+#: source/ui/screens/downloads_screen.cpp
+msgid "free space not reported"
+msgstr "volné místo neuvedeno"
+
+#: source/ui/screens/downloads_screen.cpp
+#, c-format
+msgid "console {1} free"
+msgstr "konzole: volno {1}"
+
+#: source/ui/screens/install_flow.cpp
+msgid "Install update"
+msgstr "Instalovat aktualizaci"
+
+#: source/ui/screens/install_flow.cpp
+msgid "Reinstall"
+msgstr "Přeinstalovat"
+
+#: source/ui/screens/install_flow.cpp
+msgid "Install"
+msgstr "Instalovat"
+
+#: source/ui/screens/install_flow.cpp
+msgid "After installing, select the theme in Settings > Theme Settings."
+msgstr "Po instalaci vyberte motiv v Settings > Theme Settings."
+
+#: source/ui/screens/install_flow.cpp
+msgid "Finish installing it there before trying to use it."
+msgstr "Před použitím tam instalaci dokončete."
+
+#: source/ui/screens/install_flow.cpp
+#, c-format
+msgid "On a PS3, it is under {1}."
+msgstr "Na PS3 je to v {1}."
+
+#: source/ui/screens/install_flow.cpp
+#, c-format
+msgid "On the XMB go to {1}, select the package and press X."
+msgstr "V XMB přejděte do {1}, vyberte balíček a stiskněte tlačítko X."
+
+#: source/ui/screens/install_flow.cpp source/ui/screens/update_ready.cpp
+#, c-format
+msgid "How to install {1}"
+msgstr "Jak nainstalovat {1}"
+
+#: source/ui/screens/install_flow.cpp
+#, c-format
+msgid "{1} is already being copied to the console."
+msgstr "{1} se už kopíruje do konzole."
+
+#: source/ui/screens/install_flow.cpp
+#, c-format
+msgid "Could not read {1}."
+msgstr "{1} nelze přečíst."
+
+#: source/ui/screens/install_flow.cpp
+#, c-format
+msgid "Not enough free space on the console to copy {1}: it needs {2}, {3} is free."
+msgstr "V konzoli není dost volného místa ke zkopírování {1}: je potřeba {2}, volno je {3}."
+
+#: source/ui/screens/install_flow.cpp
+#, c-format
+msgid "Copying {1} ({2}) to the console for the XMB..."
+msgstr "Kopírování {1} ({2}) do konzole pro XMB..."
+
+#: source/ui/screens/install_flow.cpp
+msgid "the PKG on the USB drive could not be opened"
+msgstr "PKG na USB disku nelze otevřít"
+
+#: source/ui/screens/install_flow.cpp
+msgid "the console's packages folder could not be written"
+msgstr "do složky packages v konzoli nelze zapisovat"
+
+#: source/ui/screens/install_flow.cpp
+msgid "writing to the console failed"
+msgstr "zápis do konzole selhal"
+
+#: source/ui/screens/install_flow.cpp
+#, c-format
+msgid "Copying {1} to the console: {2}%"
+msgstr "Kopírování {1} do konzole: {2} %"
+
+#: source/ui/screens/install_flow.cpp
+msgid "reading the USB drive failed"
+msgstr "čtení USB disku selhalo"
+
+#: source/ui/screens/install_flow.cpp
+msgid "the copy could not be renamed"
+msgstr "kopii nelze přejmenovat"
+
+#: source/ui/screens/install_flow.cpp
+#, c-format
+msgid "Could not copy {1} to the console: {2}."
+msgstr "{1} nelze zkopírovat do konzole: {2}."
+
+#: source/ui/screens/install_flow.cpp
+#, c-format
+msgid "Showing {1} in its folder."
+msgstr "Soubor {1} je zobrazen ve složce."
+
+#: source/ui/screens/install_flow.cpp
+msgid "Try releasing the task again"
+msgstr "Znovu zkusit uvolnit úlohu"
+
+#: source/ui/screens/install_flow.cpp
+msgid "Check again"
+msgstr "Znovu ověřit"
+
+#: source/ui/screens/install_flow.cpp
+msgid "Stop waiting"
+msgstr "Přestat čekat"
+
+#: source/ui/screens/install_flow.cpp
+#, c-format
+msgid "Stop waiting for {1}?"
+msgstr "Přestat čekat na {1}?"
+
+#: source/ui/screens/install_flow.cpp
+msgid "ZLuncher asks the console to release this install task. The title is not marked as installed and the PKG is kept, so Install can be tried again."
+msgstr "ZLuncher požádá konzoli o uvolnění této úlohy instalace. Titul nebude označen jako nainstalovaný a PKG zůstane, takže „Instalovat“ lze zkusit znovu."
+
+#: source/ui/screens/install_flow.cpp
+msgid "Forget install task"
+msgstr "Zapomenout úlohu"
+
+#: source/ui/screens/install_flow.cpp
+#, c-format
+msgid "Forget the install task for {1}?"
+msgstr "Zapomenout úlohu instalace pro {1}?"
+
+#: source/ui/screens/install_flow.cpp
+msgid "Only after its entry is gone from Notifications > Downloads on the console (removed, or finished there). ZLuncher stops tracking the task and protecting the PKG. The PKG itself is kept."
+msgstr "Až poté, co její položka zmizí z Notifications > Downloads v konzoli (byla odebrána nebo tam dokončena). ZLuncher přestane úlohu sledovat a PKG chránit. Samotný PKG zůstane."
+
+#: source/ui/screens/install_flow.cpp
+msgid "Forget task"
+msgstr "Zapomenout"
+
+#: source/ui/screens/install_flow.cpp
+msgid "Delete USB copy?"
+msgstr "Smazat kopii na USB?"
+
+#: source/ui/screens/install_flow.cpp
+#, c-format
+msgid "Installed: {1}. The downloaded PKG is still on the USB drive and is no longer needed."
+msgstr "Nainstalováno: {1}. Stažený PKG je stále na USB disku a už není potřeba."
+
+#: source/ui/screens/options.cpp
+msgid "Most popular"
+msgstr "Nejoblíbenější"
+
+#: source/ui/screens/options.cpp
+msgid "Highest critic score"
+msgstr "Nejlepší skóre kritiků"
+
+#: source/ui/screens/options.cpp
+msgid "Highest user score"
+msgstr "Nejlepší skóre hráčů"
+
+#: source/ui/screens/options.cpp
+msgid "Newest"
+msgstr "Nejnovější"
+
+#: source/ui/screens/options.cpp
+msgid "Oldest"
+msgstr "Nejstarší"
+
+#: source/ui/screens/options.cpp
+msgid "Name A–Z"
+msgstr "Název A–Z"
+
+#: source/ui/screens/options.cpp
+msgid "Name Z–A"
+msgstr "Název Z–A"
+
+#: source/ui/screens/options.cpp
+msgid "Largest"
+msgstr "Největší"
+
+#: source/ui/screens/options.cpp
+msgid "Smallest"
+msgstr "Nejmenší"
+
+#: source/ui/screens/options.cpp
+msgid "Region"
+msgstr "Region"
+
+#: source/ui/screens/options.cpp
+msgid "Sort by"
+msgstr "Řadit podle"
+
+#: source/ui/screens/options.cpp
+msgid "None"
+msgstr "Žádné"
+
+#: source/ui/screens/options.cpp source/ui/screens/settings.cpp
+msgid "On"
+msgstr "Zapnuto"
+
+#: source/ui/screens/options.cpp
+msgid "Regions"
+msgstr "Regiony"
+
+#: source/ui/screens/options.cpp
+msgid "Titles from the regions turned on are shown."
+msgstr "Zobrazují se tituly ze zapnutých regionů."
+
+#: source/ui/screens/options.cpp source/ui/screens/settings.cpp
+msgid "Language"
+msgstr "Jazyk"
+
+#: source/ui/screens/options.cpp
+msgid "Gamepad box"
+msgstr "Krabice s ovladačem"
+
+#: source/ui/screens/options.cpp
+msgid "Gear"
+msgstr "Ozubené kolo"
+
+#: source/ui/screens/options.cpp
+msgid "Box"
+msgstr "Krabice"
+
+#: source/ui/screens/options.cpp
+msgid "Refreshing the lists…"
+msgstr "Obnovování seznamů…"
+
+#: source/ui/screens/options.cpp
+msgid "Not enough memory to update the lists. The current lists stay."
+msgstr "Nedostatek paměti k aktualizaci seznamů. Současné seznamy zůstávají."
+
+#: source/ui/screens/options.cpp
+msgid "Some lists were left out: not enough memory."
+msgstr "Některé seznamy byly vynechány: nedostatek paměti."
+
+#: source/ui/screens/options.cpp
+msgid "Not installed"
+msgstr "Nenainstalováno"
+
+#: source/ui/screens/options.cpp
+msgid "Any"
+msgstr "Vše"
+
+#: source/ui/screens/options.cpp
+msgid "Has a score"
+msgstr "Má skóre"
+
+#: source/ui/screens/options.cpp
+msgid "Homebrew categories"
+msgstr "Kategorie homebrew"
+
+#: source/ui/screens/options.cpp
+msgid "Choose the type of homebrew to browse."
+msgstr "Vyberte, jaký typ homebrew chcete procházet."
+
+#: source/ui/screens/options.cpp
+msgid "Sort"
+msgstr "Řazení"
+
+#: source/ui/screens/options.cpp
+msgid "Filter"
+msgstr "Filtr"
+
+#: source/ui/screens/options.cpp
+msgid "Homebrew category"
+msgstr "Kategorie homebrew"
+
+#: source/ui/screens/options.cpp
+msgid "Score"
+msgstr "Skóre"
+
+#: source/ui/screens/options.cpp
+msgid "Install status"
+msgstr "Stav instalace"
+
+#: source/ui/screens/options.cpp
+msgid "Clear filters"
+msgstr "Zrušit filtry"
+
+#: source/ui/screens/options.cpp source/ui/screens/settings.cpp
+msgid "Content"
+msgstr "Obsah"
+
+#: source/ui/screens/options.cpp source/ui/screens/settings.cpp
+msgid "Update lists now"
+msgstr "Aktualizovat seznamy teď"
+
+#: source/ui/screens/options.cpp source/ui/screens/store_grid.cpp
+msgid "Sort & filter"
+msgstr "Řazení a filtr"
+
+#: source/ui/screens/options.cpp source/ui/screens/settings.cpp
+#, c-format
+msgid "Downloads will be saved to: {1}"
+msgstr "Stahování se uloží do: {1}"
+
+#: source/ui/screens/options.cpp
+msgid "USB selected. Connect a USB drive before downloading."
+msgstr "Vybrán USB disk. Před stahováním ho připojte."
+
+#: source/ui/screens/options.cpp
+msgid "Choose a USB drive"
+msgstr "Vyberte USB disk"
+
+#: source/ui/screens/options.cpp
+msgid "More than one USB drive is connected."
+msgstr "Je připojeno více USB disků."
+
+#: source/ui/screens/options.cpp
+msgid "In use"
+msgstr "Používá se"
+
+#: source/ui/screens/options.cpp source/ui/screens/settings.cpp
+msgid "Console"
+msgstr "Konzole"
+
+#: source/ui/screens/options.cpp source/ui/screens/settings.cpp
+msgid "Download destination"
+msgstr "Cíl stahování"
+
+#: source/ui/screens/options.cpp
+msgid "One USB drive is selected automatically; choose a drive when several are connected."
+msgstr "Jediný připojený USB disk se vybere automaticky; je-li jich připojeno více, vyberte jeden."
+
+#: source/ui/screens/settings.cpp
+#, c-format
+msgid "{1}: {2}"
+msgstr "{1}: {2}"
+
+#: source/ui/screens/settings.cpp
+#, c-format
+msgid "{1} list addresses imported from {2}."
+msgstr "Importováno adres seznamů: {1} ({2})."
+
+#: source/ui/screens/settings.cpp
+#, c-format
+msgid "No {1} at the root of a USB drive."
+msgstr "V kořeni USB disku není {1}."
+
+#: source/ui/screens/settings.cpp
+#, c-format
+msgid "{1} content list URL (empty: local files)"
+msgstr "URL seznamu obsahu {1} (prázdné: místní soubory)"
+
+#: source/ui/screens/settings.cpp
+msgid "Enter an http:// or https:// URL."
+msgstr "Zadejte URL http:// nebo https://."
+
+#: source/ui/screens/settings.cpp
+msgid "Import from USB"
+msgstr "Import z USB"
+
+#: source/ui/screens/settings.cpp
+msgid "Local files"
+msgstr "Místní soubory"
+
+#: source/ui/screens/settings.cpp
+msgid "Built-in catalog"
+msgstr "Vestavěný katalog"
+
+#: source/ui/screens/settings.cpp
+msgid "Web source"
+msgstr "Webový zdroj"
+
+#: source/ui/screens/settings.cpp
+msgid "Use the built-in homebrew catalog"
+msgstr "Použít vestavěný katalog homebrew"
+
+#: source/ui/screens/settings.cpp
+msgid "Reload content lists"
+msgstr "Znovu načíst seznamy"
+
+#: source/ui/screens/settings.cpp
+msgid "Reloading…"
+msgstr "Načítání…"
+
+#: source/ui/screens/settings.cpp
+msgid "Content sources"
+msgstr "Zdroje obsahu"
+
+#: source/ui/screens/settings.cpp
+msgid "Use your own content lists. The Homebrew tab starts with the built-in homebrew catalog: apps from their authors' own releases, checked against a SHA-256 checksum when there is one."
+msgstr "Používejte vlastní seznamy obsahu. Karta Homebrew začíná vestavěným katalogem homebrew: aplikace z vydání jejich autorů, ověřené kontrolním součtem SHA-256, pokud ho mají."
+
+#: source/ui/screens/settings.cpp
+msgid "Sections"
+msgstr "Sekce"
+
+#: source/ui/screens/settings.cpp
+msgid "Settings"
+msgstr "Nastavení"
+
+#: source/ui/screens/settings.cpp
+msgid "General"
+msgstr "Obecné"
+
+#: source/ui/screens/settings.cpp
+msgid "Start on"
+msgstr "Úvodní karta"
+
+#: source/ui/screens/settings.cpp
+msgid "Download folder"
+msgstr "Složka stahování"
+
+#: source/ui/screens/settings.cpp
+msgid "Send to XMB when downloaded"
+msgstr ""
+
+#: source/ui/screens/settings.cpp
+msgid "Delete PKG after install"
+msgstr ""
+
+#: source/ui/screens/settings.cpp
+msgid "Refreshing…"
+msgstr "Obnovování…"
+
+#: source/ui/screens/settings.cpp
+msgid "Look & sound"
+msgstr "Vzhled a zvuk"
+
+#: source/ui/screens/settings.cpp
+msgid "Theme"
+msgstr "Motiv"
+
+#: source/ui/screens/settings.cpp
+msgid "Colours"
+msgstr "Barvy"
+
+#: source/ui/screens/settings.cpp
+msgid "The XMB shows the new icon after you quit ZLuncher."
+msgstr "XMB zobrazí novou ikonu po ukončení ZLuncher."
+
+#: source/ui/screens/settings.cpp
+msgid "App icon"
+msgstr "Ikona aplikace"
+
+#: source/ui/screens/settings.cpp
+msgid "Icon colour"
+msgstr "Barva ikony"
+
+#: source/ui/screens/settings.cpp
+msgid "Colour"
+msgstr "Barevná"
+
+#: source/ui/screens/settings.cpp
+msgid "Grey"
+msgstr "Šedá"
+
+#: source/ui/screens/settings.cpp
+msgid "Grid size"
+msgstr "Mřížka"
+
+#: source/ui/screens/settings.cpp
+#, c-format
+msgid "{1} a row"
+msgstr "{1} v řadě"
+
+#: source/ui/screens/settings.cpp
+msgid "Scores on covers"
+msgstr "Skóre na obalech"
+
+#: source/ui/screens/settings.cpp
+msgid "Resolution"
+msgstr "Rozlišení"
+
+#: source/ui/screens/settings.cpp
+msgid "1080p (sharper)"
+msgstr "1080p (ostřejší)"
+
+#: source/ui/screens/settings.cpp
+msgid "720p (smoother)"
+msgstr "720p (plynulejší)"
+
+#: source/ui/screens/settings.cpp
+msgid "Restart ZLuncher to use the new resolution."
+msgstr "Pro použití nového rozlišení restartujte ZLuncher."
+
+#: source/ui/screens/settings.cpp
+msgid "Dim when idle"
+msgstr "Ztmavit při nečinnosti"
+
+#: source/ui/screens/settings.cpp
+msgid "Sound effects"
+msgstr "Zvukové efekty"
+
+#: source/ui/screens/settings.cpp
+msgid "Music volume"
+msgstr "Hlasitost hudby"
+
+#: source/ui/screens/settings.cpp
+msgid "System"
+msgstr "Systém"
+
+#: source/ui/screens/settings.cpp
+msgid "Software update"
+msgstr "Aktualizace"
+
+#: source/ui/screens/settings.cpp
+msgid "Diagnostics"
+msgstr "Diagnostika"
+
+#: source/ui/screens/settings.cpp
+msgid "Debug logging"
+msgstr "Ladicí protokol"
+
+#: source/ui/screens/settings.cpp
+msgid "Check now"
+msgstr "Ověřit"
+
+#: source/ui/screens/settings.cpp
+#, c-format
+msgid "{1} available"
+msgstr "K dispozici {1}"
+
+#: source/ui/screens/settings.cpp
+msgid "Failed: select to try again"
+msgstr "Chyba: vyberte a zkuste znovu"
+
+#: source/ui/screens/settings.cpp
+msgid "Stop the download?"
+msgstr "Zastavit stahování?"
+
+#: source/ui/screens/settings.cpp
+msgid "Keep downloading"
+msgstr "Stahovat dál"
+
+#: source/ui/screens/store_grid.cpp
+msgid "Open · needs a real PS3"
+msgstr "Otevřít · vyžaduje skutečnou PS3"
+
+#: source/ui/screens/store_grid.cpp
+msgid "Open · installed, launch it"
+msgstr "Otevřít · nainstalováno, lze spustit"
+
+#: source/ui/screens/store_grid.cpp
+msgid "Open · update available"
+msgstr "Otevřít · je dostupná aktualizace"
+
+#: source/ui/screens/store_grid.cpp
+msgid "Open · installation in progress"
+msgstr "Otevřít · probíhá instalace"
+
+#: source/ui/screens/store_grid.cpp
+msgid "Open · resolve installation"
+msgstr "Otevřít · vyřešit instalaci"
+
+#: source/ui/screens/store_grid.cpp
+msgid "Open · ready to install"
+msgstr "Otevřít · připraveno k instalaci"
+
+#: source/ui/screens/store_grid.cpp
+msgid "Open · downloaded"
+msgstr "Otevřít · staženo"
+
+#: source/ui/screens/store_grid.cpp
+msgid "Open · install it from the XMB"
+msgstr "Otevřít · instalujte z XMB"
+
+#: source/ui/screens/store_grid.cpp
+msgid "Open · downloading in the XMB"
+msgstr "Otevřít · stahuje se v XMB"
+
+#: source/ui/screens/store_grid.cpp
+msgid "Open · continue download"
+msgstr "Otevřít · pokračovat ve stahování"
+
+#: source/ui/screens/store_grid.cpp
+msgid "Open · downloading"
+msgstr "Otevřít · stahuje se"
+
+#: source/ui/screens/store_grid.cpp
+msgid "Open · paused"
+msgstr "Otevřít · pozastaveno"
+
+#: source/ui/screens/store_grid.cpp
+#, c-format
+msgid "Open · download ({1})"
+msgstr "Otevřít · stáhnout ({1})"
+
+#: source/ui/screens/store_grid.cpp
+msgid "Open · download"
+msgstr "Otevřít · stáhnout"
+
+#: source/ui/screens/store_grid.cpp
+msgid "Search"
+msgstr "Hledat"
+
+#: source/ui/screens/store_grid.cpp
+msgid "Open"
+msgstr "Otevřít"
+
+#: source/ui/screens/store_grid.cpp
+#, c-format
+msgid "{1} ({2}%) is downloading."
+msgstr "Stahuje se {1} ({2} %)."
+
+#: source/ui/screens/store_grid.cpp
+#, c-format
+msgid "{1} is downloading."
+msgstr "Stahuje se {1}."
+
+#: source/ui/screens/store_grid.cpp
+#, c-format
+msgid "{1} more waiting."
+msgid_plural "{1} more waiting."
+msgstr[0] "Čeká ještě {1}."
+msgstr[1] "Čekají ještě {1}."
+msgstr[2] "Čeká ještě {1}."
+
+#: source/ui/screens/store_grid.cpp
+#, c-format
+msgid "{1} download is waiting."
+msgid_plural "{1} downloads are waiting."
+msgstr[0] "Čeká {1} stahování."
+msgstr[1] "Čekají {1} stahování."
+msgstr[2] "Čeká {1} stahování."
+
+#: source/ui/screens/store_grid.cpp
+msgid "It continues from where it stopped the next time you open ZLuncher. Installs the console has started carry on."
+msgstr "Při příštím otevření aplikace ZLuncher bude stahování pokračovat tam, kde skončilo. Instalace, které konzole už zahájila, proběhnou dál."
+
+#: source/ui/screens/store_grid.cpp
+msgid "Stay"
+msgstr "Zůstat"
+
+#: source/ui/screens/store_grid.cpp
+msgid "Or hand them to the PS3's Download Manager: it downloads them while ZLuncher is closed, from the start, after you restart the console."
+msgstr "Nebo je předejte do Download Manager v PS3: po restartu konzole je stáhne od začátku, zatímco bude ZLuncher zavřený."
+
+#: source/ui/screens/store_grid.cpp
+#, c-format
+msgid "{1} of them cannot be handed over and stays in ZLuncher's downloads."
+msgid_plural "{1} of them cannot be handed over and stay in ZLuncher's downloads."
+msgstr[0] "{1} z nich nelze předat a zůstává ve stahování aplikace ZLuncher."
+msgstr[1] "{1} z nich nelze předat a zůstávají ve stahování aplikace ZLuncher."
+msgstr[2] "{1} z nich nelze předat a zůstává ve stahování aplikace ZLuncher."
+
+#: source/ui/screens/store_grid.cpp
+#, c-format
+msgid "Hand {1} download to the PS3 and quit"
+msgid_plural "Hand {1} downloads to the PS3 and quit"
+msgstr[0] "Předat {1} stahování do PS3 a ukončit"
+msgstr[1] "Předat {1} stahování do PS3 a ukončit"
+msgstr[2] "Předat {1} stahování do PS3 a ukončit"
+
+#: source/ui/screens/store_grid.cpp source/ui/screens/update_ready.cpp
+msgid "Quit"
+msgstr "Ukončit"
+
+#: source/ui/screens/store_grid.cpp
+msgid "Quit ZLuncher?"
+msgstr "Ukončit ZLuncher?"
+
+#: source/ui/screens/store_grid.cpp
+msgid "Clear search"
+msgstr "Zrušit hledání"
+
+#: source/ui/screens/store_grid.cpp
+msgid "I'm feeling lucky"
+msgstr "Zkusím štěstí"
+
+#: source/ui/screens/store_grid.cpp
+msgid "Search by name or title ID"
+msgstr "Hledat podle názvu či ID titulu"
+
+#: source/ui/screens/store_grid.cpp
+#, c-format
+msgid "{1} is already installed."
+msgstr "Titul {1} už je nainstalován."
+
+#: source/ui/screens/store_grid.cpp
+msgid "Reading your content lists…"
+msgstr "Načítání vašich seznamů obsahu…"
+
+#: source/ui/screens/store_grid.cpp
+#, c-format
+msgid "Add content list URLs in Settings > Content sources, or place GAMES.json and other category files in {1}."
+msgstr "Přidejte URL seznamů obsahu v Nastavení > Zdroje obsahu, nebo vložte GAMES.json a další soubory kategorií do {1}."
+
+#: source/ui/screens/store_grid.cpp
+msgid "No content yet"
+msgstr "Zatím žádný obsah"
+
+#: source/ui/screens/store_grid.cpp
+#, c-format
+msgid "Search: {1}"
+msgstr "Hledat: {1}"
+
+#: source/ui/screens/store_grid.cpp
+msgid "Clear"
+msgstr "Zrušit"
+
+#: source/ui/screens/store_grid.cpp
+#, c-format
+msgid "No title's name contains \"{1}\", and no title ID starts with it."
+msgstr "Žádný název neobsahuje „{1}“ a žádné ID titulu tím nezačíná."
+
+#: source/ui/screens/store_grid.cpp
+#, c-format
+msgid "Titles match \"{1}\" only in regions turned off in Sort & filter."
+msgstr "Hledání „{1}“ odpovídají jen tituly z regionů vypnutých v nabídce „Řazení a filtr“."
+
+#: source/ui/screens/store_grid.cpp
+msgid "No title here passes the score filters in Sort & filter."
+msgstr "Žádný titul zde neprojde filtry skóre v nabídce „Řazení a filtr“."
+
+#: source/ui/screens/store_grid.cpp
+msgid "Nothing here is installed. Installed is chosen in Sort & filter."
+msgstr "Nic z tohoto není nainstalováno. V nabídce Řazení a filtr je zvoleno Nainstalováno."
+
+#: source/ui/screens/store_grid.cpp
+msgid "Everything here is installed. Not installed is chosen in Sort & filter."
+msgstr "Vše zde je nainstalováno. V nabídce Řazení a filtr je zvoleno Nenainstalováno."
+
+#: source/ui/screens/store_grid.cpp
+msgid "No titles here in the regions chosen in Sort & filter."
+msgstr "Zde nejsou žádné tituly z regionů zvolených v nabídce „Řazení a filtr“."
+
+#: source/ui/screens/store_grid.cpp
+msgid "Nothing matches"
+msgstr "Nic nenalezeno"
+
+#: source/ui/screens/store_grid.cpp
+#, c-format
+msgid "Handing {1} download to the PS3..."
+msgid_plural "Handing {1} downloads to the PS3..."
+msgstr[0] "Předávání {1} stahování do PS3..."
+msgstr[1] "Předávání {1} stahování do PS3..."
+msgstr[2] "Předávání {1} stahování do PS3..."
+
+#: source/ui/screens/store_grid.cpp
+msgid "Not every download was handed over"
+msgstr "Ne všechna stahování byla předána"
+
+#: source/ui/screens/store_grid.cpp
+msgid "Those stay in ZLuncher's downloads and continue the next time you open it."
+msgstr "Ta zůstanou ve stahování aplikace ZLuncher a budou pokračovat při jejím příštím otevření."
+
+#: source/ui/screens/store_grid.cpp
+msgid "Show all titles"
+msgstr "Zobrazit všechny tituly"
+
+#: source/ui/screens/store_grid.cpp
+#, c-format
+msgid "{1} random title"
+msgid_plural "{1} random titles"
+msgstr[0] "{1} náhodný titul"
+msgstr[1] "{1} náhodné tituly"
+msgstr[2] "{1} náhodných titulů"
+
+#: source/ui/screens/tabs.cpp
+msgid "Store"
+msgstr "Obchod"
+
+#: source/ui/screens/update_ready.cpp
+msgid "Update ready"
+msgstr "Aktualizace připravena"
+
+#: source/ui/screens/update_ready.cpp
+#, c-format
+msgid "ZLuncher {1} is saved to {2}. Close ZLuncher, then install it from {3}."
+msgstr "ZLuncher {1} je uložen v {2}. Zavřete ZLuncher a pak ho nainstalujte z {3}."
