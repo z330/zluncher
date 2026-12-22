@@ -2,6 +2,9 @@
 #include "ui/sound.h"
 #include "core/i18n.h"
 #include "launcher/launcher.h"
+#include "launcher/rom_cache.h"
+#include "core/worker.h"
+#include "retro/retro_cores.h"
 #include "net/url.h"
 #include "store/endpoints.h"
 
@@ -13,6 +16,36 @@ struct SettingsPlace {
     int section = 0, offset = 0;
 };
 SettingsPlace g_settings_place;
+
+// webMAN's own settings as last loaded, with the changes made here. UI thread only.
+struct WebmanSetupState {
+    webman::SetupForm form;
+    std::string saved;  // the query of what webMAN has
+    std::string note;
+    bool busy = false;
+    bool changed() const { return form.complete && webman::setup_query(form) != saved; }
+};
+WebmanSetupState& webman_setup() {
+    static WebmanSetupState state;
+    return state;
+}
+
+struct CacheUse {
+    std::map<std::string, uint64_t> bytes;
+    bool busy = false, loaded = false;
+};
+CacheUse& cache_use() {
+    static CacheUse use;
+    return use;
+}
+
+int step_gb(int now, int step) {
+    static const int kSteps[] = {0, 1, 2, 3, 5, 10, 15, 25, 50, 100, 200};
+    const int n = sizeof kSteps / sizeof *kSteps;
+    int i = 0;
+    while (i + 1 < n && kSteps[i + 1] <= now) ++i;
+    return kSteps[(i + step + n) % n];
+}
 }
 
 class SettingsScreen : public Screen {
@@ -263,6 +296,31 @@ private:
                                  launcher::service().set_config(c);
                              },
                              false});
+            const auto toggle_return = [&ctx = ctx] {
+                const bool on = !launcher::service().config().return_after_games;
+                if (!launcher::service().set_return_after_games(on))
+                    ctx.app.toast("Cannot write webMAN's start and exit scripts");
+            };
+            rows_.push_back({"Return here after disc games", wcfg.return_after_games ? "On" : "Off", toggle_return,
+                             [toggle_return](int) { toggle_return(); }, false});
+            const auto toggle_ps = [](int) {
+                auto c = launcher::service().config();
+                c.ps_quit_returns = !c.ps_quit_returns;
+                launcher::service().set_config(c);
+            };
+            rows_.push_back({"PS button Quit in emulators", wcfg.ps_quit_returns ? "Back to ZLuncher (test)" : "XMB",
+                             [toggle_ps] { toggle_ps(0); }, toggle_ps, false});
+            rows_.push_back({"Emulator downloads", wcfg.emulator_source.empty() ? "Automatic" : wcfg.emulator_source,
+                             [&ctx = ctx] {
+                                 open_keyboard(ctx, "Folder with emulators: web address or /net0 path, empty for automatic",
+                                               launcher::service().config().emulator_source, KeyboardKind::Text,
+                                               [](const std::string& val) {
+                                                   auto c = launcher::service().config();
+                                                   c.emulator_source = lib::trim(val);
+                                                   launcher::service().set_config(c);
+                                               });
+                             },
+                             nullptr, false});
             static const char* sources[] = {"Automatic", "GitHub + GameTDB", "jsDelivr + GameTDB", "Local only"};
             rows_.push_back({"Missing artwork", sources[wcfg.art_source], nullptr, [](int step) {
                 auto c = launcher::service().config();
@@ -291,7 +349,7 @@ private:
                              nullptr, false});
             rows_.push_back({N_("Download missing covers"), "",
                              [&ctx = ctx] {
-                                 if (launcher::service().download_covers_async())
+                                 if (launcher::service().download_covers_async(true))
                                      ctx.app.toast("Downloading covers...");
                                  else
                                      ctx.app.toast("Cover download already running");
@@ -304,6 +362,10 @@ private:
                              },
                              nullptr, false});
         }
+
+        add_folders();
+        add_cache();
+        add_webman_setup();
 
         rows_.push_back({N_("General"), "", nullptr, nullptr, true});
         rows_.push_back({N_("Language"), language_name(cfg.language), [&ctx = ctx] { open_language_menu(ctx); },
@@ -431,6 +493,210 @@ private:
         heads_.clear();
         for (int i = 0; i < (int)rows_.size(); ++i)
             if (rows_[i].heading) heads_.push_back(i);
+    }
+
+    // Rows of sections that are not open are left out: webMAN alone has more than a hundred.
+    bool open_section() {
+        int headings = 0;
+        for (const auto& r : rows_) headings += r.heading;
+        return headings - 1 == section_;
+    }
+
+    void add_folders() {
+        rows_.push_back({"Library folders", "", nullptr, nullptr, true});
+        if (!open_section()) return;
+        const auto cfg = launcher::service().config();
+        std::vector<std::string> mounts{"/dev_hdd0"};
+        for (int i = 0; i < 8; ++i) mounts.push_back("/dev_usb00" + std::to_string(i));
+        for (int i = 0; i < 5; ++i) mounts.push_back("/net" + std::to_string(i));
+        mounts.push_back("/dev_ntfs");
+        for (const auto& m : cfg.enabled_mounts)
+            if (std::find(mounts.begin(), mounts.end(), m) == mounts.end()) mounts.push_back(m);
+        for (const auto& mount : mounts) {
+            const bool on = std::find(cfg.enabled_mounts.begin(), cfg.enabled_mounts.end(), mount) != cfg.enabled_mounts.end();
+            const auto toggle = [mount](int) {
+                auto c = launcher::service().config();
+                const auto it = std::find(c.enabled_mounts.begin(), c.enabled_mounts.end(), mount);
+                if (it == c.enabled_mounts.end()) c.enabled_mounts.push_back(mount);
+                else c.enabled_mounts.erase(it);
+                launcher::service().set_config(c);
+            };
+            rows_.push_back({mount, on ? "On" : "Off", [toggle] { toggle(0); }, toggle, false});
+        }
+        rows_.push_back({"GameCube folder", cfg.gamecube_share, [&ctx = ctx] {
+                             open_keyboard(ctx, "Network folder with GameCube games", launcher::service().config().gamecube_share,
+                                           KeyboardKind::Text, [](const std::string& val) {
+                                               auto c = launcher::service().config();
+                                               c.gamecube_share = lib::trim(val);
+                                               launcher::service().set_config(c);
+                                           });
+                         }, nullptr, false});
+    }
+
+    void add_cache() {
+        rows_.push_back({"Game cache", "", nullptr, nullptr, true});
+        auto& use = cache_use();
+        if (!open_section()) { use.loaded = false; return; }
+        if (!use.busy && !use.loaded) {
+            use.busy = true;
+            lib::async<std::map<std::string, uint64_t>>(lib::make_token(),
+                [root = ctx.storage().data_root()] { return launcher::cache_usage(root); },
+                [](std::map<std::string, uint64_t>& bytes) { cache_use().bytes = bytes; cache_use().busy = false; cache_use().loaded = true; });
+        }
+        const auto cfg = launcher::service().config();
+        uint64_t total = 0;
+        for (const auto& u : use.bytes) total += u.second;
+        const auto change_total = [](int step) {
+            auto c = launcher::service().config();
+            c.cache_total_gb = step_gb(c.cache_total_gb, step);
+            launcher::service().set_config(c);
+        };
+        rows_.push_back({"All systems together", (cfg.cache_total_gb ? std::to_string(cfg.cache_total_gb) + " GB" : std::string("No limit")) +
+                         ", " + lib::format_bytes(total) + " used", nullptr, change_total, false});
+        auto systems = launcher::service().db().rom_systems_present();
+        for (const auto& u : use.bytes)
+            if (!u.first.empty() && std::find(systems.begin(), systems.end(), u.first) == systems.end()) systems.push_back(u.first);
+        for (const auto& system : systems) {
+            const int gb = webman::cache_limit_gb(cfg, system);
+            const auto it = use.bytes.find(system);
+            rows_.push_back({system, (gb ? std::to_string(gb) + " GB" : std::string("No limit")) + ", " +
+                             lib::format_bytes(it == use.bytes.end() ? 0 : it->second) + " used", nullptr, [system](int step) {
+                                 auto c = launcher::service().config();
+                                 c.cache_gb[system] = step_gb(webman::cache_limit_gb(c, system), step);
+                                 launcher::service().set_config(c);
+                             }, false});
+        }
+        rows_.push_back({"Remove all cached games", "", [&ctx = ctx] {
+                             const std::string root = ctx.storage().data_root();
+                             lib::async<bool>(lib::make_token(), [root] { launcher::clear_rom_cache(root); return true; },
+                                              [](bool&) { cache_use().loaded = false; });
+                             ctx.app.toast("Removing the copies. The games stay on the network.");
+                         }, nullptr, false});
+    }
+
+    void load_webman_setup() {
+        auto& setup = webman_setup();
+        if (setup.busy) return;
+        setup.busy = true;
+        setup.note = "Loading...";
+        struct Loaded { webman::SetupForm form; std::string error; };
+        lib::async<Loaded>(lib::make_token(), [cfg = launcher::service().config()] {
+            Loaded l;
+            l.form = webman::fetch_setup(cfg, &l.error);
+            return l;
+        }, [](Loaded& l) {
+            auto& s = webman_setup();
+            s.busy = false;
+            s.note = l.error;
+            if (!l.form.complete) return;
+            s.form = std::move(l.form);
+            s.saved = webman::setup_query(s.form);
+        });
+    }
+
+    void save_webman_setup() {
+        auto& setup = webman_setup();
+        if (setup.busy || !setup.changed()) return;
+        setup.busy = true;
+        setup.note = "Saving...";
+        struct Saved { webman::SetupForm form; std::string error; };
+        lib::async<Saved>(lib::make_token(), [cfg = launcher::service().config(), form = setup.form] {
+            Saved r;
+            if (webman::save_setup(cfg, form, r.error)) r.form = webman::fetch_setup(cfg, &r.error);  // what it kept
+            return r;
+        }, [&ctx = ctx](Saved& r) {
+            auto& s = webman_setup();
+            s.busy = false;
+            s.note = r.error;
+            if (!r.form.complete) { ctx.app.toast("webMAN: " + r.error); return; }
+            const bool same = webman::setup_query(r.form) == webman::setup_query(s.form);
+            s.form = std::move(r.form);
+            s.saved = webman::setup_query(s.form);
+            ctx.app.toast(same ? "Saved in webMAN. Some settings need a restart." : "Saved, but webMAN changed or refused some values.");
+        });
+    }
+
+    // Short names that fit the list; webMAN's last two groups share one.
+    static std::string webman_section(const std::string& name) {
+        if (lib::starts_with(name, "Scan")) return "webMAN: folders";
+        if (lib::starts_with(name, "webMAN")) return "webMAN: setup";
+        if (lib::starts_with(name, "IDPS")) return "webMAN: advanced";
+        if (lib::starts_with(name, "XMB") || lib::starts_with(name, "Wait")) return "webMAN: buttons";
+        return "webMAN: " + name;
+    }
+
+    void add_webman_setup() {
+        auto& setup = webman_setup();
+        if (!setup.form.complete) {
+            rows_.push_back({"webMAN settings", "", nullptr, nullptr, true});
+            if (open_section())
+                rows_.push_back({"Load webMAN's settings", setup.note, [this] { load_webman_setup(); }, nullptr, false});
+            return;
+        }
+        std::string section;
+        bool open = false;
+        for (size_t i = 0; i < setup.form.fields.size(); ++i) {
+            const auto& f = setup.form.fields[i];
+            if (webman_section(f.section) != section) {
+                section = webman_section(f.section);
+                rows_.push_back({section, "", nullptr, nullptr, true});
+                open = open_section();
+                if (open) {
+                    rows_.push_back({"Save to webMAN", setup.busy ? setup.note : setup.changed() ? "Changes not saved yet" : "No changes",
+                                     [this] { save_webman_setup(); }, nullptr, false, -1, setup.busy || !setup.changed()});
+                    rows_.push_back({"Load again", "", [this] { load_webman_setup(); }, nullptr, false, -1, setup.busy});
+                }
+            }
+            if (!open || f.secret) continue;
+            const auto field = [i]() -> webman::SetupField* {
+                auto& fields = webman_setup().form.fields;
+                return i < fields.size() && !webman_setup().busy ? &fields[i] : nullptr;
+            };
+            if (f.kind == webman::SetupField::Check) {
+                const auto toggle = [field](int) { if (auto* x = field()) x->checked = !x->checked; };
+                rows_.push_back({f.label, f.checked ? "On" : "Off", [toggle] { toggle(0); }, toggle, false});
+            } else if (f.kind == webman::SetupField::Radio) {
+                const auto pick = [field] {
+                    auto* x = field();
+                    if (!x) return;
+                    for (auto& other : webman_setup().form.fields)
+                        if (other.kind == webman::SetupField::Radio && other.name == x->name) other.checked = false;
+                    x->checked = true;
+                };
+                const std::string group = f.name == "temp" ? "Fan: " : f.name == "b" ? "Wait for USB: " : f.name == "s" ? "Wait for each USB drive: " : "";
+                rows_.push_back({group + f.label, f.checked ? "Selected" : "", pick, nullptr, false});
+            } else if (f.kind == webman::SetupField::Select) {
+                std::string shown = f.value;
+                for (const auto& o : f.options)
+                    if (o.first == f.value) shown = o.second;
+                rows_.push_back({f.label, shown, nullptr, [field](int step) {
+                                     auto* x = field();
+                                     if (!x || x->options.empty()) return;
+                                     int at = 0;
+                                     const int n = (int)x->options.size();
+                                     for (int k = 0; k < n; ++k)
+                                         if (x->options[k].first == x->value) at = k;
+                                     x->value = x->options[(at + step + n) % n].first;
+                                 }, false});
+            } else {
+                std::function<void(int)> adjust;
+                const bool number = f.kind == webman::SetupField::Number;
+                if (number && f.max <= 255)
+                    adjust = [field](int step) {
+                        if (auto* x = field()) x->value = std::to_string(std::max(x->min, std::min(x->max, atoi(x->value.c_str()) + step)));
+                    };
+                rows_.push_back({f.label, f.value, [&ctx = ctx, field, number, label = f.label, value = f.value] {
+                                     open_keyboard(ctx, label, value, KeyboardKind::Text, [field, number](const std::string& val) {
+                                         auto* x = field();
+                                         if (!x) return;
+                                         const auto text = lib::trim(val);
+                                         if (!number) x->value = text;
+                                         else if (!text.empty() && text.size() < 6 && text.find_first_not_of("0123456789") == std::string::npos)
+                                             x->value = std::to_string(std::max(x->min, std::min(x->max, atoi(text.c_str()))));
+                                     });
+                                 }, adjust, false});
+            }
+        }
     }
 
     static void open_about(const Context& ctx);

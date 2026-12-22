@@ -1,0 +1,185 @@
+Subject: PS3: fill the audio port ahead, from a thread that is on time
+
+The output thread ran at priority 1500, below the frontend's 1001, and
+handed over one block per wake-up, so any delay was heard. It now runs
+above the frontend and writes four blocks ahead into the port itself.
+
+Each session adds a line to /dev_hdd0/tmp/retroarch-sound.txt: how fast
+the core made its sound, the blocks that were missing, and the peak.
+---
+--- a/audio/drivers/ps3_audio.c	2026-12-22 18:10:24.512292278 +0000
++++ b/audio/drivers/ps3_audio.c	2026-12-22 18:10:24.588293000 +0000
+@@ -17,6 +17,10 @@
+ #include <stdlib.h>
+ #include <string.h>
+ #include <malloc.h>
++#ifdef __PSL1GHT__
++#include <stdio.h>
++#include <sys/systime.h>
++#endif
+ 
+ #include <retro_atomic.h>
+ #include <retro_spsc.h>
+@@ -76,8 +80,80 @@
+     * layout() reports on. */
+    uint32_t layout;
+    unsigned channels;
++#ifdef __PSL1GHT__
++   /* Written by the output thread, read once it is joined. */
++   audioPortConfig config;
++   uint64_t begin_us;    /* first block with sound data */
++   uint64_t end_us;
++   uint32_t blocks;      /* blocks taken from the ring */
++   uint32_t dry;         /* silent blocks after the first with data */
++   uint32_t resyncs;     /* times the thread woke too late */
++   float peak;
++#endif
+ } ps3_audio_t;
+ 
++#ifdef __PSL1GHT__
++/* Above the frontend (1001) and the audio pipeline: it sleeps until the
++ * port has played a block and only copies. */
++#define PS3_AUDIO_THREAD_PRIO 300
++/* Blocks kept filled ahead of the one playing (5.3 ms each). */
++#define PS3_AUDIO_AHEAD 4
++#define PS3_AUDIO_LOG "/dev_hdd0/tmp/retroarch-sound.txt"
++
++static uint64_t ps3_audio_now_us(void)
++{
++   u64 sec = 0, nsec = 0;
++   sysGetCurrentTime(&sec, &nsec);
++   return sec * 1000000 + nsec / 1000;
++}
++
++/* One line per session. The speed is the sound the core made against the
++ * time it took: under 100% the core is too slow for the console. */
++static void ps3_audio_report(const ps3_audio_t *aud)
++{
++   FILE *f;
++   uint64_t us = aud->end_us - aud->begin_us;
++   if (!aud->blocks || !us || !(f = fopen(PS3_AUDIO_LOG, "a")))
++      return;
++   fprintf(f, "%u s, speed %u%%, dry %u of %u blocks, late %u, peak %u%%, ring %u\n",
++         (unsigned)(us / 1000000),
++         (unsigned)((uint64_t)aud->blocks * AUDIO_BLOCK_SAMPLES * 1000000 / 480 / us),
++         (unsigned)aud->dry, (unsigned)(aud->blocks + aud->dry),
++         (unsigned)aud->resyncs, (unsigned)(aud->peak * 100.0f),
++         (unsigned)aud->ring_size);
++   fclose(f);
++}
++
++static void ps3_audio_fill(ps3_audio_t *aud, float *out)
++{
++   size_t i;
++   size_t block = aud->out_block_size;
++   if (retro_spsc_read_avail(&aud->ring) >= block)
++   {
++      retro_spsc_read(&aud->ring, aud->out_block, block);
++      for (i = 0; i < block / sizeof(float); i += 16)
++      {
++         float v = aud->out_block[i] < 0 ? -aud->out_block[i] : aud->out_block[i];
++         if (v > aud->peak)
++            aud->peak = v;
++      }
++      aud->end_us = ps3_audio_now_us();
++      if (!aud->blocks++)
++         aud->begin_us = aud->end_us;
++      memcpy(out, aud->out_block, block);
++   }
++   else
++   {
++      memset(out, 0, block);
++      if (aud->blocks)
++      {
++         aud->dry++;
++         retro_atomic_fetch_add_size(&aud->underruns, 1);
++      }
++   }
++}
++#endif
++
+ 
+ #ifdef __PSL1GHT__
+ static void ps3_event_loop(void *data)
+@@ -95,6 +171,39 @@
+    audioCreateNotifyEventQueue(&id, &key);
+    audioSetNotifyEventQueue(key);
+ 
++#ifdef __PSL1GHT__
++   (void)out_block;
++   {
++      /* Straight into the port's own blocks, a few ahead of the one that
++       * plays, so a wake-up that comes late is not heard. */
++      const uint32_t count = (uint32_t)aud->config.numBlocks;
++      uint8_t *port        = (uint8_t*)(uintptr_t)aud->config.audioDataStart;
++      volatile uint64_t *playing_at =
++            (volatile uint64_t*)(uintptr_t)aud->config.readIndex;
++      uint32_t next        = (uint32_t)((*playing_at + 1) % count);
++
++      while (!retro_atomic_load_acquire_int(&aud->quit_thread))
++      {
++         uint32_t playing, ahead;
++         if (sysEventQueueReceive(id, &event, 100 * 1000) != 0)
++            continue;
++         playing = (uint32_t)(*playing_at % count);
++         ahead   = (next + count - playing) % count;
++         if (ahead == 0 || ahead > PS3_AUDIO_AHEAD + 1)
++         {
++            next  = (playing + 1) % count;
++            ahead = 1;
++            aud->resyncs++;
++         }
++         for (; ahead <= PS3_AUDIO_AHEAD; ahead++)
++         {
++            ps3_audio_fill(aud, (float*)(port + (size_t)next * block));
++            next = (next + 1) % count;
++         }
++         sysLwCondSignal(&aud->cond);
++      }
++   }
++#else
+    while (!retro_atomic_load_acquire_int(&aud->quit_thread))
+    {
+       sysEventQueueReceive(id, &event, PS3_SYS_NO_TIMEOUT);
+@@ -111,6 +220,7 @@
+       audioAddData(aud->audio_port, out_block,
+             AUDIO_BLOCK_SAMPLES, 1.0);
+    }
++#endif
+ 
+    audioRemoveNotifyEventQueue(key);
+    sysThreadExit(0);
+@@ -174,6 +284,9 @@
+       }
+    }
+    data->channels  = channels;
++#ifdef __PSL1GHT__
++   audioGetPortConfig(data->audio_port, &data->config);
++#endif
+ 
+    data->out_block_size = AUDIO_BLOCK_SAMPLES * channels * sizeof(float);
+    data->out_block      = (float*)memalign(16, data->out_block_size);
+@@ -217,7 +330,12 @@
+ #else
+    (uint64_t)data,
+ #endif
+-   1500, 0x1000, SYS_THREAD_CREATE_JOINABLE, (char*)"sound");
++#ifdef __PSL1GHT__
++   PS3_AUDIO_THREAD_PRIO, 0x4000,
++#else
++   1500, 0x1000,
++#endif
++   SYS_THREAD_CREATE_JOINABLE, (char*)"sound");
+ 
+    return data;
+ }
+@@ -347,6 +465,9 @@
+    retro_atomic_store_release_int(&aud->quit_thread, 1);
+    ps3_audio_start(aud, false);
+    sysThreadJoin(aud->thread, &val);
++#ifdef __PSL1GHT__
++   ps3_audio_report(aud);
++#endif
+ 
+    ps3_audio_stop(aud);
+    audioPortClose(aud->audio_port);

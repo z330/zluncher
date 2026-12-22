@@ -1,0 +1,157 @@
+Subject: PS3: return to any launcher that asks for it
+
+Patch 0020 returns to multiMAN when it started the core. This keeps that
+and lets another launcher name itself: it passes the content first and
+then --return=<absolute path of its SELF>. Quitting starts that program
+again, except when the PS button's Quit asked for the XMB. A restart into
+another core passes the argument on.
+
+Closing content a launcher or command line started now quits too
+(quit_on_close_content defaults to its CLI value), so leaving the game
+goes back to the launcher instead of RetroArch's menu.
+---
+diff --git a/config.def.h b/config.def.h
+index 8a89c73..a53527b 100644
+--- a/config.def.h
++++ b/config.def.h
+@@ -1025,7 +1025,7 @@
+ #define DEFAULT_MENU_INSERT_DISK_RESUME true
+ #define DEFAULT_MENU_AUTO_INSERT_DISK true
+ 
+-#define DEFAULT_QUIT_ON_CLOSE_CONTENT QUIT_ON_CLOSE_CONTENT_DISABLED
++#define DEFAULT_QUIT_ON_CLOSE_CONTENT QUIT_ON_CLOSE_CONTENT_CLI
+ 
+ /* While the menu is active, supported drivers
+  * will display a screensaver after SCREENSAVER_TIMEOUT
+diff --git a/frontend/drivers/platform_ps3.c b/frontend/drivers/platform_ps3.c
+index 788f04c..e6265e5 100644
+--- a/frontend/drivers/platform_ps3.c
++++ b/frontend/drivers/platform_ps3.c
+@@ -98,38 +98,56 @@ SYS_PROCESS_PARAM(1001, 0x200000)
+ static bool multiman_detected  = false;
+ #elif !defined(IS_SALAMANDER)
+ static bool multiman_detected  = false;
++/* The program to start when RetroArch quits: the launcher that started
++ * us, or empty. A launcher passes PS3_RETURN_ARG and its own path after
++ * the content (zRetro does); multiMAN is recognised by how it starts a
++ * core. */
++static char ps3_return_self[256] = {0};
+ /* Put after the content when this frontend restarts into another core on
+  * its own (a playlist, history), so that core can tell the restart from
+- * a launcher's start. When multiMAN started the session, the restart
+- * passes MULTIMAN_SELF_FILE there instead, and the return carries over. */
++ * a launcher's start. When a launcher started the session, the restart
++ * passes PS3_RETURN_ARG there instead, and the return carries over. */
+ #define PS3_RELAUNCH_ARG "--ps3-relaunch"
++#define PS3_RETURN_ARG   "--return="
+ 
+ /* multiMAN's Retro column starts a core with the ROM as its only argument
+  * and expects to be started again (its RELOAD.SELF) when the core quits.
+  * A launcher may also name RELOAD.SELF after the content. */
+-static bool ps3_started_by_multiman(int argc, char *argv[])
++static bool ps3_started_by_launcher(int argc, char *argv[])
+ {
+    int i;
+    int args              = 0;
+    const char *content   = NULL;
+ 
+-   if (!path_is_valid(MULTIMAN_SELF_FILE))
+-      return false;
+-
+    for (i = 1; i < argc; i++)
+    {
+       if (!argv[i] || !*argv[i])
+          continue;
+-      if (string_is_equal(argv[i], MULTIMAN_SELF_FILE))
++      if (!strncmp(argv[i], PS3_RETURN_ARG, STRLEN_CONST(PS3_RETURN_ARG)))
++      {
++         const char *path = argv[i] + STRLEN_CONST(PS3_RETURN_ARG);
++         if (!path_is_valid(path))
++            return false;
++         strlcpy(ps3_return_self, path, sizeof(ps3_return_self));
+          return true;
++      }
+       if (string_is_equal(argv[i], PS3_RELAUNCH_ARG))
+          return false;
++      if (string_is_equal(argv[i], MULTIMAN_SELF_FILE))
++      {
++         args = 1;
++         break;
++      }
+       if (!content)
+          content = argv[i];
+       args++;
+    }
+ 
+-   return args == 1 && path_is_valid(content);
++   if (args != 1 || !path_is_valid(MULTIMAN_SELF_FILE)
++         || (content && !path_is_valid(content)))
++      return false;
++   strlcpy(ps3_return_self, MULTIMAN_SELF_FILE, sizeof(ps3_return_self));
++   return true;
+ }
+ #endif
+ #endif
+@@ -415,7 +433,7 @@ static void frontend_ps3_get_env(int *argc, char *argv[],
+          && path_is_valid(argv[0]))
+       strlcpy(ps3_self_path, argv[0], sizeof(ps3_self_path));
+ #if defined(__PSL1GHT__) && defined(HAVE_MULTIMAN)
+-   multiman_detected = argv && ps3_started_by_multiman(*argc, argv);
++   multiman_detected = argv && ps3_started_by_launcher(*argc, argv);
+ #endif
+ #endif
+ 
+@@ -497,8 +515,8 @@ static void frontend_ps3_get_env(int *argc, char *argv[],
+             "using the shared one.\n");
+ #if defined(__PSL1GHT__) && defined(HAVE_MULTIMAN) && !defined(IS_SALAMANDER)
+    if (multiman_detected)
+-      RARCH_LOG("[PS3] Started by multiMAN: quitting returns to %s.\n",
+-            MULTIMAN_SELF_FILE);
++      RARCH_LOG("[PS3] Started by a launcher: quitting returns to %s.\n",
++            ps3_return_self);
+ #endif
+ 
+ #ifndef IS_SALAMANDER
+@@ -671,6 +689,7 @@ static void frontend_ps3_exec(const char *path, bool should_load_game)
+    const char *arg_data[3];
+ #endif
+    char game_path[PATH_MAX_LENGTH];
++   char return_arg[sizeof(ps3_return_self) + 16];
+    bool verbosity = verbosity_is_enabled();
+ 
+    verbosity_enable();
+@@ -695,8 +714,9 @@ static void frontend_ps3_exec(const char *path, bool should_load_game)
+          arg_data[0] = game_path;
+ #if defined(__PSL1GHT__) && defined(HAVE_MULTIMAN)
+          /* Tell the next core who started the session */
+-         arg_data[1] = multiman_detected
+-               ? MULTIMAN_SELF_FILE : PS3_RELAUNCH_ARG;
++         snprintf(return_arg, sizeof(return_arg), PS3_RETURN_ARG "%s",
++               ps3_return_self);
++         arg_data[1] = multiman_detected ? return_arg : PS3_RELAUNCH_ARG;
+          arg_data[2] = NULL;
+ #else
+          arg_data[1] = NULL;
+@@ -737,7 +757,7 @@ static void frontend_ps3_exitspawn(char *s, size_t len, char *args)
+       frontend_ctx_driver_t *frontend = frontend_get_ptr();
+ 
+ #if defined(__PSL1GHT__) && defined(HAVE_MULTIMAN)
+-      /* Quit back to multiMAN when it started us. Not when the PS
++      /* Quit back to the launcher that started us. Not when the PS
+        * button's Quit asked for the XMB. Returns only if the spawn
+        * failed; then quit as usual. */
+       if (     multiman_detected
+@@ -745,10 +765,10 @@ static void frontend_ps3_exitspawn(char *s, size_t len, char *args)
+             && retro_atomic_load_acquire_int(&ps3_sysutil_exit_state)
+                == PS3_SYSUTIL_EXIT_NONE
+ #endif
+-            && path_is_valid(MULTIMAN_SELF_FILE))
++            && path_is_valid(ps3_return_self))
+       {
+-         RARCH_LOG("[PS3] Returning to multiMAN.\n");
+-         frontend_ps3_exec(MULTIMAN_SELF_FILE, false);
++         RARCH_LOG("[PS3] Returning to %s.\n", ps3_return_self);
++         frontend_ps3_exec(ps3_return_self, false);
+       }
+ #endif
+ 

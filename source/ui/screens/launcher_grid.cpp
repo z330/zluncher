@@ -8,7 +8,9 @@
 #include "launcher/launcher.h"
 #include "launcher/game_info.h"
 #include "launcher/playcube.h"
+#include "launcher/rom_cache.h"
 #include "launcher/transfer.h"
+#include "retro/retro_cores.h"
 #include "ui/screens/backdrop.h"
 #include "ui/sound.h"
 #include "webman/webman_client.h"
@@ -42,11 +44,19 @@ const char* platform_tag(const webman::WebmanGameEntry& g) {
 
 class LauncherGridScreen : public Screen {
 public:
-    LauncherGridScreen(const Context& context, int tab, webman::GamePlatform platform)
-        : Screen(context), tab_(tab), platform_(platform) {
+    LauncherGridScreen(const Context& context, int tab, webman::GamePlatform platform, const std::string& rom_system = "")
+        : Screen(context), tab_(tab), platform_(platform), rom_system_filter_(rom_system) {
         std::string mode;
         flow_ = lib::read_file(view_path(), mode, 16) && mode == "flow";
         rebuild();
+        const auto back = launcher::service().take_resume_path();
+        for (size_t i = 0; i < indices_.size() && !back.empty(); ++i) {
+            webman::WebmanGameEntry game;
+            if (!launcher::service().db().get(indices_[i], game) || game.path != back) continue;
+            nav_.index = (int)i;
+            rebuild();
+            break;
+        }
     }
 
     int tab() const override { return tab_; }
@@ -276,7 +286,7 @@ public:
         }
         backdrop_.draw(ctx, c, art);
 
-        const std::string title = webman::platform_name(platform_);
+        const std::string title = rom_system_filter_.empty() ? webman::platform_name(platform_) : rom_system_filter_;
         const int title_y = m.content_top - 4;
         const int tw = gfx::draw_text(c, Face::SansBold, 34, m.margin_x, title_y, title, t.text);
         const std::string count_str = std::to_string(indices_.size()) + " " +
@@ -383,7 +393,7 @@ private:
     void check_art(const webman::WebmanGameEntry& g, size_t index) {
         if (!g.cover_url.empty() && gfx::image_state(g.cover_url) == gfx::ImageState::Failed &&
             failed_.insert(g.cover_url).second) {
-            launcher::service().db().set_cover_url(index, "");
+            launcher::service().db().set_cover_url(index, "", g.path);
             resort_ = true;
         }
     }
@@ -472,8 +482,12 @@ private:
         auto& svc = launcher::service();
         webman::WebmanGameEntry game;
         if (!svc.db().get(index, game)) { msg = "Game no longer available."; return; }
+        if (game.platform == webman::GamePlatform::ROM && launcher::is_network_path(game.path)) {
+            launch_network_rom(index, game, msg);
+            return;
+        }
         if (game.platform != webman::GamePlatform::GameCube || !lib::starts_with(game.path, "/net")) {
-            svc.launch_entry(index, msg);
+            svc.launch_entry(index, msg, "", tab_name());
             return;
         }
         if (copy_) return;
@@ -490,8 +504,43 @@ private:
                 webman::WebmanGameEntry current;
                 auto& svc = launcher::service();
                 if (!svc.db().get(index,current) || current.path != path) result = "Library changed. Select the game again.";
-                if (result.empty()) svc.launch_entry(index, result);
+                if (result.empty()) svc.launch_entry(index, result, "", tab_name());
                 ctx.app.toast(result);
+            });
+    }
+
+    std::string tab_name() const {
+        for (const auto& t : tab_list(ctx))
+            if (t.id == tab_) return t.name;
+        return "";
+    }
+
+    struct Prepared {
+        std::string error, local;
+    };
+    void launch_network_rom(size_t index, const webman::WebmanGameEntry& game, std::string& msg) {
+        if (transfer_ || copy_) return;
+        const auto cfg = launcher::service().config();
+        // Say what is missing before a long copy, not after it.
+        if (!retro::check_launch(cfg.retroarch_title_id, game.rom_system, game.emulator_core, game.path, msg)) return;
+        transfer_ = std::make_shared<launcher::TransferJob>();
+        transfer_->label = "Loading " + game.title;
+        lib::async<Prepared>(token_,
+            [cfg, path = game.path, system = game.rom_system, size = game.size_bytes, root = ctx.storage().data_root(), job = transfer_, gone = token_] {
+                Prepared p;
+                p.error = launcher::prepare_rom(cfg, path, system, size, root, job, gone, p.local, launcher::cache_limits(cfg));
+                return p;
+            },
+            [this, index, path = game.path](Prepared& p) {
+                const bool cancelled = transfer_->cancelled;
+                transfer_.reset();
+                webman::WebmanGameEntry current;
+                std::string text = p.error;
+                if (cancelled) text = "Cancelled.";
+                else if (!launcher::service().db().get(index, current) || current.path != path)
+                    text = "Library changed. Select the game again.";
+                if (text.empty()) launcher::service().launch_entry(index, text, p.local, tab_name());
+                ctx.app.toast(text);
             });
     }
 
@@ -588,7 +637,7 @@ private:
                              }
                          }});
         items.push_back({N_("Download missing cover art"), nullptr, [this] {
-                             if (launcher::service().download_covers_async()) {
+                             if (launcher::service().download_covers_async(true)) {
                                  ctx.app.toast("Downloading missing covers...");
                              } else {
                                  ctx.app.toast("Cover download already running");
@@ -674,8 +723,9 @@ private:
 
 }  // namespace
 
-std::unique_ptr<Screen> make_launcher_screen(const Context& ctx, int tab, webman::GamePlatform platform) {
-    return std::make_unique<LauncherGridScreen>(ctx, tab, platform);
+std::unique_ptr<Screen> make_launcher_screen(const Context& ctx, int tab, webman::GamePlatform platform,
+                                             const std::string& rom_system) {
+    return std::make_unique<LauncherGridScreen>(ctx, tab, platform, rom_system);
 }
 
 }

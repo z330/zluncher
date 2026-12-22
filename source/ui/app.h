@@ -51,7 +51,7 @@ public:
     void push(std::unique_ptr<Screen> screen);
     void pop();
     void switch_tab(int tab);
-    int root_tab() const { return stack_.empty() ? -1 : stack_.front()->tab(); }
+    int root_tab() const;
     void toast(const std::string& message);
     void quit() { quit_ = true; }
     void close_all() {
@@ -102,9 +102,10 @@ private:
 std::string screen_name(const Screen& s);
 
 struct TabInfo {
-    const char* name;
+    std::string name;
     const char* icon;
     bool store;
+    int id;
 };
 std::vector<TabInfo> tab_list(const Context& ctx);
 std::vector<std::string> tab_names(const Context& ctx);

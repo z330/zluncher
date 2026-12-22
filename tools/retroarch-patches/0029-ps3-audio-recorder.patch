@@ -1,0 +1,137 @@
+Subject: PS3: record a session's sound for fault finding
+
+Off unless /dev_hdd0/tmp/retroarch-record exists. Keeps the first 20 seconds
+as the core made them and as they went to the audio port.
+---
+--- a/audio/audio_driver.c	2026-12-22 19:09:31.910813681 +0000
++++ b/audio/audio_driver.c	2026-12-22 19:09:31.986814366 +0000
+@@ -10950,8 +10950,15 @@
+    return audio_driver_batch_submit(audio_st, aflags, data, frames);
+ }
+ 
++#if defined(__PS3__) && defined(__PSL1GHT__)
++void ps3_audio_record_core(const int16_t *data, size_t frames);
++#endif
++
+ size_t audio_driver_sample_batch(const int16_t *data, size_t frames)
+ {
++#if defined(__PS3__) && defined(__PSL1GHT__)
++   ps3_audio_record_core(data, frames);
++#endif
+    return audio_driver_sample_batch_inst(CORE_INSTANCE_MAIN_SLOT, data, frames);
+ }
+ 
+--- a/audio/drivers/ps3_audio.c	2026-12-22 19:09:31.702811808 +0000
++++ b/audio/drivers/ps3_audio.c	2026-12-22 19:09:31.986814366 +0000
+@@ -124,6 +124,86 @@
+    fclose(f);
+ }
+ 
++/* For finding faults: with a file PS3_AUDIO_RECORD on the disk, the first
++ * seconds of a session are kept as the core made them and as they went to
++ * the port, and written beside it when the driver closes (16-bit stereo,
++ * big endian). */
++#define PS3_AUDIO_RECORD "/dev_hdd0/tmp/retroarch-record"
++#define PS3_AUDIO_RECORD_FRAMES (48000 * 20)
++static int16_t *ps3_record[2];
++static size_t ps3_recorded[2];
++
++static void ps3_audio_record_open(void)
++{
++   int i;
++   FILE *f = fopen(PS3_AUDIO_RECORD, "rb");
++   if (!f)
++      return;
++   fclose(f);
++   for (i = 0; i < 2; i++)
++   {
++      ps3_recorded[i] = 0;
++      if (!ps3_record[i])
++         ps3_record[i] = (int16_t*)malloc(PS3_AUDIO_RECORD_FRAMES * 4);
++   }
++}
++
++static void ps3_audio_record_close(void)
++{
++   int i, n;
++   char path[96];
++   FILE *f;
++   if (!ps3_record[0] || !ps3_record[1])
++      return;
++   for (n = 0; n < 8; n++)
++   {
++      snprintf(path, sizeof(path), PS3_AUDIO_RECORD "-%d-port.s16", n);
++      if (!(f = fopen(path, "rb")))
++         break;
++      fclose(f);
++   }
++   for (i = 0; n < 8 && i < 2; i++)
++   {
++      snprintf(path, sizeof(path), PS3_AUDIO_RECORD "-%d-%s.s16", n,
++            i ? "port" : "core");
++      if ((f = fopen(path, "wb")))
++      {
++         fwrite(ps3_record[i], 4, ps3_recorded[i], f);
++         fclose(f);
++      }
++   }
++   for (i = 0; i < 2; i++)
++   {
++      free(ps3_record[i]);
++      ps3_record[i] = NULL;
++   }
++}
++
++void ps3_audio_record_core(const int16_t *data, size_t frames)
++{
++   if (!ps3_record[0] || !data)
++      return;
++   if (frames > PS3_AUDIO_RECORD_FRAMES - ps3_recorded[0])
++      frames = PS3_AUDIO_RECORD_FRAMES - ps3_recorded[0];
++   memcpy(ps3_record[0] + ps3_recorded[0] * 2, data, frames * 4);
++   ps3_recorded[0] += frames;
++}
++
++static void ps3_audio_record_port(const float *data, size_t frames)
++{
++   size_t i;
++   int16_t *to;
++   if (!ps3_record[1] || frames > PS3_AUDIO_RECORD_FRAMES - ps3_recorded[1])
++      return;
++   to = ps3_record[1] + ps3_recorded[1] * 2;
++   for (i = 0; i < frames * 2; i++)
++   {
++      float v = data[i] * 32767.0f;
++      to[i] = (int16_t)(v > 32767.0f ? 32767.0f : v < -32768.0f ? -32768.0f : v);
++   }
++   ps3_recorded[1] += frames;
++}
++
+ static void ps3_audio_fill(ps3_audio_t *aud, float *out)
+ {
+    size_t i;
+@@ -141,6 +221,8 @@
+       if (!aud->blocks++)
+          aud->begin_us = aud->end_us;
+       memcpy(out, aud->out_block, block);
++      if (aud->channels == 2)
++         ps3_audio_record_port(aud->out_block, AUDIO_BLOCK_SAMPLES);
+    }
+    else
+    {
+@@ -286,6 +368,7 @@
+    data->channels  = channels;
+ #ifdef __PSL1GHT__
+    audioGetPortConfig(data->audio_port, &data->config);
++   ps3_audio_record_open();
+ #endif
+ 
+    data->out_block_size = AUDIO_BLOCK_SAMPLES * channels * sizeof(float);
+@@ -467,6 +550,7 @@
+    sysThreadJoin(aud->thread, &val);
+ #ifdef __PSL1GHT__
+    ps3_audio_report(aud);
++   ps3_audio_record_close();
+ #endif
+ 
+    ps3_audio_stop(aud);

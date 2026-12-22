@@ -1,0 +1,138 @@
+diff --git a/src/frontend/launcher_api.h b/src/frontend/launcher_api.h
+new file mode 100644
+index 0000000..f1598b6
+--- /dev/null
++++ b/src/frontend/launcher_api.h
+@@ -0,0 +1,59 @@
++/* SPDX-License-Identifier: GPL-2.0-or-later */
++/* Frontend launch API, version 1. A frontend such as zRetro starts an emulator with
++ *
++ *     argv[1]  absolute path of the game
++ *     argv[2]  --return=/dev_hdd0/game/<ID>/USRDIR/EBOOT.BIN
++ *
++ * The emulator opens the game without its own menu. When the game ends it stops its
++ * threads, SPUs and RSX as usual, then starts the program named by --return. Quitting
++ * from the PS button goes to the XMB instead. Arguments are read by prefix, in any
++ * order, so later versions can add more. */
++#ifndef LAUNCHER_API_H
++#define LAUNCHER_API_H
++
++#include <stdio.h>
++#include <string.h>
++
++#define LAUNCHER_RETURN_ARG "--return="
++
++struct launcher_api {
++	char game[512];
++	char back[256]; /* empty when no frontend started us */
++};
++
++static inline void launcher_api_parse(struct launcher_api *l, int argc, char **argv)
++{
++	const size_t n = sizeof LAUNCHER_RETURN_ARG - 1;
++
++	memset(l, 0, sizeof *l);
++	for (int i = 1; argv && i < argc; i++) {
++		const char *a = argv[i];
++
++		if (!a || !a[0])
++			continue;
++		if (!strncmp(a, LAUNCHER_RETURN_ARG, n)) {
++			if (a[n] == '/' && strlen(a + n) < sizeof l->back)
++				strcpy(l->back, a + n);
++		} else if (a[0] == '/' && !l->game[0] && strlen(a) < sizeof l->game) {
++			strcpy(l->game, a);
++		}
++	}
++}
++
++#ifdef __PPU__
++#include <sys/process.h>
++
++/* Only returns when there is nothing to go back to. */
++static inline void launcher_api_return(const struct launcher_api *l)
++{
++	FILE *f = l->back[0] ? fopen(l->back, "rb") : NULL;
++
++	if (!f)
++		return;
++	fclose(f);
++	const char *args[] = { NULL };
++	sysProcessExitSpawn2(l->back, args, NULL, NULL, 0, 1001, SYS_PROCESS_SPAWN_STACK_SIZE_1M);
++}
++#endif
++
++#endif
+diff --git a/tests/phase1/nucleo/main.c b/tests/phase1/nucleo/main.c
+index 8b70da3..a7c0bc1 100644
+--- a/tests/phase1/nucleo/main.c
++++ b/tests/phase1/nucleo/main.c
+@@ -64,6 +64,7 @@
+ #include "core/nds_priv.h"
+ #include "gpu2d/gpu2d_hd.h"
+ #include "frontend/dspad.h"
++#include "frontend/launcher_api.h"
+ #include "spu/gpu2d/job.h"
+ #include "spu/snd/job.h"
+ #include "spu/raster3d/job.h"
+@@ -3551,14 +3552,18 @@ static void game_run(void)
+ 		salsads_log("juego: SELECT + START mantenidos, vuelta al selector (%u cuadros de la DS)", (unsigned)nds->frames);
+ }
+ 
+-int main(void)
++int main(int argc, char **argv)
+ {
++	struct launcher_api launcher; /* the frontend that started us, if any */
+ 	char banner[160];
+ 	unsigned auto_cycles = 1;
+ 	const rsxkit_screen *si;
+ 
+ 	snprintf(banner, sizeof banner, "nucleo %s (%s, %s)", NUCLEO_VERSION, NUCLEO_TITLE, NUCLEO_APPID);
+ 	salsads_log_init_banner("nucleo", banner);
++	launcher_api_parse(&launcher, argc, argv);
++	if (launcher.game[0])
++		salsads_log("launcher: game %s, return to %s", launcher.game, launcher.back[0] ? launcher.back : "(the list)");
+ 	autotest = salsads_autotest();
+ 	if (autotest) {
+ 		FILE *ff = fopen(SALSADS_DATA_DIR "/frames.txt", "r");
+@@ -3969,6 +3974,7 @@ int main(void)
+ 	 * de carga), `ciclos.txt` veces. */
+ 	{
+ 		unsigned done = 0;
++		int direct = !autotest && launcher.game[0]; /* open the launcher's game once, without the list */
+ 
+ 		while (!quit) {
+ 			char name[NAME_MAX_LEN], path[NAME_MAX_LEN + 40];
+@@ -3979,6 +3985,13 @@ int main(void)
+ 				opened = game_open(stat(ROM_PATH, &pst) == 0 ? ROM_PATH : NULL);
+ 				if (opened != 0)
+ 					opened = game_open(NULL); /* rom.nds no sirve: la ROM de carga */
++			} else if (direct) {
++				opened = game_open(launcher.game);
++				if (opened != 0) {
++					direct = 0;
++					snprintf(sel_msg, sizeof sel_msg, "No se pudo abrir %.120s", launcher.game);
++					sel_msg_until = now_us() + 4000000;
++				}
+ 			} else {
+ 				if (!select_rom(name, sizeof name))
+ 					break;
+@@ -4005,6 +4018,9 @@ int main(void)
+ 			mem_report("tras cerrar el juego");
+ 			if (autotest && ++done >= auto_cycles)
+ 				break;
++			if (direct && launcher.back[0])
++				break; /* back to the launcher */
++			direct = 0;
+ 		}
+ 	}
+ #ifdef NUCLEO_JIT
+@@ -4041,5 +4057,8 @@ int main(void)
+ 	}
+ 	ioPadEnd();
+ 	salsads_log_shutdown();
++	/* quit: the PS button asked for the XMB */
++	if (!quit)
++		launcher_api_return(&launcher);
+ 	return failures ? 1 : 0;
+ }

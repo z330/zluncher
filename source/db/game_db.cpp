@@ -6,6 +6,7 @@
 #include <set>
 
 #include "core/fs.h"
+#include "webman/webman_parser.h"
 
 namespace db {
 
@@ -84,13 +85,26 @@ void classify_install(webman::WebmanGameEntry& g) {
 void GameDatabase::rebuild_indexes_locked() {
     path_index_.clear();
     path_index_.reserve(entries_.size());
+    std::set<std::string> systems;
     for (auto& b : platform_buckets_) b.clear();
     for (size_t i = 0; i < entries_.size(); ++i) {
-        classify_install(entries_[i]);
+        auto& game = entries_[i];
+        classify_install(game);
+        if (game.platform == webman::GamePlatform::ROM) {
+            std::string system, core;
+            // A system read from the file itself is better than the path's guess.
+            if (webman::classify_path_platform(game.path, &system, &core) == webman::GamePlatform::ROM &&
+                !system.empty() && !webman::rom_system_is_guess(game.path)) {
+                game.rom_system = std::move(system);
+                game.emulator_core = std::move(core);
+            }
+        }
+        if (game.platform == webman::GamePlatform::ROM && !game.rom_system.empty()) systems.insert(game.rom_system);
         if (!entries_[i].path.empty()) path_index_[entries_[i].path] = i;
         const size_t p = (size_t)entries_[i].platform;
         if (p < 9) platform_buckets_[p].push_back(i);
     }
+    rom_systems_.assign(systems.begin(), systems.end());
 }
 
 bool GameDatabase::load(const std::string& db_path) {
@@ -208,6 +222,7 @@ void GameDatabase::clear() {
     std::lock_guard<std::mutex> lock(mu_);
     entries_.clear();
     path_index_.clear();
+    rom_systems_.clear();
     for (auto& b : platform_buckets_) b.clear();
     last_sync_ms_ = 0;
 }
@@ -241,7 +256,25 @@ std::vector<size_t> GameDatabase::query(const QueryFilter& f) const {
         const auto& g = entries_[idx];
         if (f.favorites_only && !g.favorite) return;
         if (!f.mount.empty() && g.mount != f.mount) return;
-        if (!f.rom_system.empty() && g.rom_system != f.rom_system) return;
+        if (!f.rom_system.empty()) {
+            if (f.rom_system.find(',') != std::string::npos) {
+                bool match = false;
+                size_t start = 0;
+                while (start <= f.rom_system.size()) {
+                    const size_t comma = f.rom_system.find(',', start);
+                    const size_t len = (comma == std::string::npos ? f.rom_system.size() : comma) - start;
+                    if (g.rom_system.size() == len && f.rom_system.compare(start, len, g.rom_system) == 0) {
+                        match = true;
+                        break;
+                    }
+                    if (comma == std::string::npos) break;
+                    start = comma + 1;
+                }
+                if (!match) return;
+            } else if (g.rom_system != f.rom_system) {
+                return;
+            }
+        }
         if (!q.empty() && !icontains(g.title, q) && !icontains(g.id, q) && !icontains(g.rom_system, q)) return;
         out.push_back(idx);
     };
@@ -303,10 +336,7 @@ std::vector<std::string> GameDatabase::mounts_present() const {
 
 std::vector<std::string> GameDatabase::rom_systems_present() const {
     std::lock_guard<std::mutex> lock(mu_);
-    std::set<std::string> s;
-    for (const auto& g : entries_)
-        if (!g.rom_system.empty()) s.insert(g.rom_system);
-    return std::vector<std::string>(s.begin(), s.end());
+    return rom_systems_;
 }
 
 bool GameDatabase::toggle_favorite(size_t index) {
@@ -323,9 +353,10 @@ void GameDatabase::record_launch(size_t index, uint64_t now_ms) {
     entries_[index].last_played_ms = now_ms;
 }
 
-void GameDatabase::set_cover_url(size_t index, const std::string& cover_url) {
+void GameDatabase::set_cover_url(size_t index, const std::string& cover_url, const std::string& expected_path) {
     std::lock_guard<std::mutex> lock(mu_);
     if (index >= entries_.size()) return;
+    if (!expected_path.empty() && entries_[index].path != expected_path) return;
     entries_[index].cover_url = cover_url;
 }
 

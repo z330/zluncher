@@ -8,6 +8,7 @@
 #include <string>
 #include <typeinfo>
 
+#include "launcher/launcher.h"
 #include "core/fs.h"
 #include "core/log.h"
 #include "core/worker.h"
@@ -170,13 +171,22 @@ void App::sync_profile() {
 void App::push(std::unique_ptr<Screen> screen) { pending_push_.push_back(std::move(screen)); }
 void App::pop() { ++pending_pops_; }
 void App::switch_tab(int tab) {
-    const int n = (int)tab_names(ctx_).size();
-    const int target = n ? ((tab % n) + n) % n : 0;
+    const auto tabs = tab_list(ctx_);
+    const int n = (int)tabs.size();
+    const int target = tabs[((tab % n) + n) % n].id;
     LOG("navigation: opening tab %d", target);
     lib::log_flush();
     pending_root_ = make_tab_screen(ctx_, target);
     LOG("navigation: tab %d constructed", target);
     lib::log_flush();
+}
+
+int App::root_tab() const {
+    if (stack_.empty()) return -1;
+    const auto tabs = tab_list(ctx_);
+    const int id = stack_.front()->tab();
+    const auto found = std::find_if(tabs.begin(), tabs.end(), [id](const TabInfo& tab) { return tab.id == id; });
+    return found == tabs.end() ? -1 : int(found - tabs.begin());
 }
 
 void App::toast(const std::string& message) {
@@ -309,7 +319,9 @@ void App::draw_frame(gfx::Canvas& c) {
 
 void App::open() {
     const auto names = tab_names(ctx_);
-    const auto first = std::find(names.begin(), names.end(), ctx_.store.catalog()->config().start_tab);
+    // Back from a game: open the tab it was started from. Its screen selects the game.
+    auto first = std::find(names.begin(), names.end(), launcher::service().resume_tab());
+    if (first == names.end()) first = std::find(names.begin(), names.end(), ctx_.store.catalog()->config().start_tab);
     switch_tab(first == names.end() ? 0 : (int)(first - names.begin()));
     apply_pending();
 }
@@ -323,7 +335,8 @@ void App::handle(const Input& in) {
     const uint64_t generation = stack_generation_;
     bool tab = false;
     if (stack_.size() == 1 && top->tab() >= 0 && tabs > 1 && (in.press(kL1) || in.press(kR1))) {
-        switch_tab(top->tab() + (in.press(kR1) ? 1 : -1));
+        const int current = root_tab();
+        switch_tab(current < 0 ? 0 : current + (in.press(kR1) ? 1 : -1));
         tab = true;
     } else {
         top->update(in);

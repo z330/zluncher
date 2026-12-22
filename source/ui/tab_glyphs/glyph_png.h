@@ -22,4 +22,19 @@ extern const GlyphPng emulators;
 extern const GlyphPng downloads;
 extern const GlyphPng settings;
 extern const GlyphPng store;
+// ROM systems, from tools/system-glyphs.py
+extern const GlyphPng sys_nes;
+extern const GlyphPng sys_snes;
+extern const GlyphPng sys_n64;
+extern const GlyphPng sys_gb;
+extern const GlyphPng sys_gba;
+extern const GlyphPng sys_nds;
+extern const GlyphPng sys_genesis;
+extern const GlyphPng sys_pad2;
+extern const GlyphPng sys_handheld;
+extern const GlyphPng sys_disc;
+extern const GlyphPng sys_threedo;
+extern const GlyphPng sys_arcade;
+extern const GlyphPng sys_joystick;
+extern const GlyphPng sys_cartridge;
 }

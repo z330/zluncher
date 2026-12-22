@@ -6,6 +6,7 @@
 #include <cstring>
 #include <unordered_map>
 
+#include "core/fs.h"
 #include "core/text.h"
 
 namespace webman {
@@ -134,42 +135,97 @@ uint64_t parse_size_after(const std::string& lower_text, const std::string& key)
     return (uint64_t)num;
 }
 
-struct RomRule {
-    const char* ext;
+// The core each system uses unless the game names another. N64 and NDS have no PS3 libretro
+// core: Salsa64 and SalsaDS run them.
+struct SystemCore {
     const char* system;
     const char* core;
 };
+const SystemCore kSystemCores[] = {
+    {"NES", "nestopia_libretro_ps3.SELF"},
+    {"Famicom Disk System", "nestopia_libretro_ps3.SELF"},
+    {"SNES", "snes9x2010_libretro_ps3.SELF"},
+    {"N64", "salsa64.self"},
+    {"NDS", "salsads.self"},
+    {"GB", "gambatte_libretro_ps3.SELF"},
+    {"GBC", "gambatte_libretro_ps3.SELF"},
+    {"GBA", "mgba_libretro_ps3.SELF"},
+    {"Virtual Boy", "mednafen_vb_libretro_ps3.SELF"},
+    {"Genesis", "genesis_plus_gx_libretro_ps3.SELF"},
+    {"Sega CD", "genesis_plus_gx_libretro_ps3.SELF"},
+    {"Sega 32X", "picodrive_libretro_ps3.SELF"},
+    {"Master System", "genesis_plus_gx_libretro_ps3.SELF"},
+    {"Game Gear", "genesis_plus_gx_libretro_ps3.SELF"},
+    {"SG-1000", "genesis_plus_gx_libretro_ps3.SELF"},
+    {"Arcade", "fbneo_libretro_ps3.SELF"},
+    {"Neo Geo", "fbneo_libretro_ps3.SELF"},
+    {"Neo Geo Pocket", "mednafen_ngp_libretro_ps3.SELF"},
+    {"PC Engine", "mednafen_pce_fast_libretro_ps3.SELF"},
+    {"3DO", "opera_libretro_ps3.SELF"},
+    {"Atari 2600", "stella2014_libretro_ps3.SELF"},
+    {"Atari 7800", "prosystem_libretro_ps3.SELF"},
+    {"Atari Lynx", "handy_libretro_ps3.SELF"},
+    {"WonderSwan", "mednafen_wswan_libretro_ps3.SELF"},
+    {"Vectrex", "vecx_libretro_ps3.SELF"},
+};
 
+// Extensions that belong to one system.
+struct RomRule {
+    const char* ext;
+    const char* system;
+};
 const RomRule kRomRules[] = {
-    {".nes", "NES", "nestopia_libretro_ps3.SELF"},
-    {".fds", "NES", "nestopia_libretro_ps3.SELF"},
-    {".unf", "NES", "nestopia_libretro_ps3.SELF"},
-    {".sfc", "SNES", "snes9x_libretro_ps3.SELF"},
-    {".smc", "SNES", "snes9x_libretro_ps3.SELF"},
-    {".fig", "SNES", "snes9x_libretro_ps3.SELF"},
-    {".gba", "GBA", "mgba_libretro_ps3.SELF"},
-    {".gbc", "GBC", "gambatte_libretro_ps3.SELF"},
-    {".gb", "GB", "gambatte_libretro_ps3.SELF"},
-    {".md", "Genesis", "genesis_plus_gx_libretro_ps3.SELF"},
-    {".gen", "Genesis", "genesis_plus_gx_libretro_ps3.SELF"},
-    {".smd", "Genesis", "genesis_plus_gx_libretro_ps3.SELF"},
-    {".sms", "Master System", "genesis_plus_gx_libretro_ps3.SELF"},
-    {".gg", "Game Gear", "genesis_plus_gx_libretro_ps3.SELF"},
-    {".pce", "PC Engine", "mednafen_pce_fast_libretro_ps3.SELF"},
-    {".sgx", "PC Engine", "mednafen_pce_fast_libretro_ps3.SELF"},
-    {".ngp", "Neo Geo Pocket", "mednafen_ngp_libretro_ps3.SELF"},
-    {".ngc", "Neo Geo Pocket", "mednafen_ngp_libretro_ps3.SELF"},
-    {".a26", "Atari 2600", "stella_libretro_ps3.SELF"},
-    {".a78", "Atari 7800", "prosystem_libretro_ps3.SELF"},
-    {".lnx", "Atari Lynx", "handy_libretro_ps3.SELF"},
-    {".ws", "WonderSwan", "mednafen_wswan_libretro_ps3.SELF"},
-    {".wsc", "WonderSwan", "mednafen_wswan_libretro_ps3.SELF"},
-    {".n64", "N64", "mupen64plus_next_libretro_ps3.SELF"},
-    {".z64", "N64", "mupen64plus_next_libretro_ps3.SELF"},
-    {".v64", "N64", "mupen64plus_next_libretro_ps3.SELF"},
-    {".nds", "NDS", "desmume_libretro_ps3.SELF"},
-    {".vb", "Virtual Boy", "mednafen_vb_libretro_ps3.SELF"},
-    {".vec", "Vectrex", "vecx_libretro_ps3.SELF"},
+    {".nes", "NES"},           {".unf", "NES"},          {".unif", "NES"},         {".fds", "Famicom Disk System"},
+    {".sfc", "SNES"},          {".smc", "SNES"},         {".fig", "SNES"},         {".swc", "SNES"},
+    {".n64", "N64"},           {".z64", "N64"},          {".v64", "N64"},          {".nds", "NDS"},
+    {".gb", "GB"},             {".sgb", "GB"},           {".gbc", "GBC"},          {".cgb", "GBC"},
+    {".gba", "GBA"},           {".agb", "GBA"},          {".vb", "Virtual Boy"},   {".md", "Genesis"},
+    {".gen", "Genesis"},       {".smd", "Genesis"},      {".32x", "Sega 32X"},     {".sms", "Master System"},
+    {".gg", "Game Gear"},      {".sg", "SG-1000"},       {".pce", "PC Engine"},    {".sgx", "PC Engine"},
+    {".ngp", "Neo Geo Pocket"}, {".ngc", "Neo Geo Pocket"}, {".a26", "Atari 2600"}, {".a78", "Atari 7800"},
+    {".lnx", "Atari Lynx"},    {".ws", "WonderSwan"},    {".wsc", "WonderSwan"},   {".vec", "Vectrex"},
+};
+
+// Folder names, reduced to lower case letters and digits. A whole folder name must match, so a game's own
+// folder ("Arcade Classics") is never taken for a system.
+struct FolderRule {
+    const char* folder;
+    const char* system;
+};
+const FolderRule kFolderRules[] = {
+    {"nes", "NES"}, {"fc", "NES"}, {"famicom", "NES"}, {"nintendo", "NES"}, {"nintendoentertainmentsystem", "NES"},
+    {"fds", "Famicom Disk System"}, {"famicomdisksystem", "Famicom Disk System"},
+    {"familycomputerdisksystem", "Famicom Disk System"},
+    {"snes", "SNES"}, {"sfc", "SNES"}, {"superfamicom", "SNES"}, {"supernintendo", "SNES"}, {"supernes", "SNES"},
+    {"supernintendoentertainmentsystem", "SNES"},
+    {"n64", "N64"}, {"nintendo64", "N64"},
+    {"nds", "NDS"}, {"ds", "NDS"}, {"nintendods", "NDS"},
+    {"gb", "GB"}, {"gameboy", "GB"}, {"gbc", "GBC"}, {"gameboycolor", "GBC"},
+    {"gba", "GBA"}, {"gameboyadvance", "GBA"},
+    {"vb", "Virtual Boy"}, {"virtualboy", "Virtual Boy"},
+    {"genesis", "Genesis"}, {"megadrive", "Genesis"}, {"md", "Genesis"}, {"segagenesis", "Genesis"},
+    {"segamegadrive", "Genesis"}, {"megadrivegenesis", "Genesis"}, {"genesismegadrive", "Genesis"},
+    {"32x", "Sega 32X"}, {"sega32x", "Sega 32X"},
+    {"segacd", "Sega CD"}, {"megacd", "Sega CD"}, {"scd", "Sega CD"}, {"segamegacd", "Sega CD"},
+    {"megacdsegacd", "Sega CD"},
+    {"mastersystem", "Master System"}, {"sms", "Master System"}, {"segamastersystem", "Master System"},
+    {"mastersystemmarkiii", "Master System"},
+    {"gamegear", "Game Gear"}, {"gg", "Game Gear"}, {"segagamegear", "Game Gear"},
+    {"sg1000", "SG-1000"}, {"segasg1000", "SG-1000"},
+    {"arcade", "Arcade"}, {"fba", "Arcade"}, {"fbneo", "Arcade"}, {"finalburnneo", "Arcade"}, {"fbalpha", "Arcade"},
+    {"fbalpha2012", "Arcade"}, {"cps", "Arcade"}, {"cps1", "Arcade"}, {"cps2", "Arcade"},
+    {"mame", "Arcade"}, {"mame2003", "Arcade"}, {"mame2003plus", "Arcade"}, {"mame2010", "Arcade"},
+    {"neogeo", "Neo Geo"}, {"snkneogeo", "Neo Geo"},
+    {"neogeopocket", "Neo Geo Pocket"}, {"neogeopocketcolor", "Neo Geo Pocket"}, {"ngp", "Neo Geo Pocket"},
+    {"ngpc", "Neo Geo Pocket"},
+    {"pcengine", "PC Engine"}, {"pce", "PC Engine"}, {"tg16", "PC Engine"}, {"turbografx16", "PC Engine"},
+    {"turbografx", "PC Engine"}, {"supergrafx", "PC Engine"}, {"pcengineturbografx16", "PC Engine"},
+    {"3do", "3DO"}, {"3d0", "3DO"}, {"panasonic3do", "3DO"}, {"the3docompany3do", "3DO"},
+    {"atari2600", "Atari 2600"}, {"a2600", "Atari 2600"}, {"2600", "Atari 2600"},
+    {"atari7800", "Atari 7800"}, {"a7800", "Atari 7800"}, {"7800", "Atari 7800"},
+    {"atarilynx", "Atari Lynx"}, {"lynx", "Atari Lynx"},
+    {"wonderswan", "WonderSwan"}, {"wonderswancolor", "WonderSwan"}, {"wswan", "WonderSwan"}, {"ws", "WonderSwan"},
+    {"vectrex", "Vectrex"},
 };
 
 std::string file_ext(const std::string& path) {
@@ -181,41 +237,34 @@ std::string file_ext(const std::string& path) {
 
 bool is_archive_ext(const std::string& ext) { return ext == ".zip" || ext == ".7z" || ext == ".rar"; }
 
-std::string rom_system_from_folder(const std::string& lower_path, std::string* core_out) {
-    struct FolderMap {
-        const char* folder;
-        const char* system;
-        const char* core;
+std::string folder_system(const std::string& folder) {
+    const auto lookup = [](const std::string& text) -> std::string {
+        std::string key;
+        for (unsigned char c : text)
+            if (std::isalnum(c)) key += (char)std::tolower(c);
+        for (const char* tail : {"roms", "games"})
+            if (key.size() > std::strlen(tail) && lib::ends_with(key, tail)) key.resize(key.size() - std::strlen(tail));
+        for (const auto& rule : kFolderRules)
+            if (key == rule.folder) return rule.system;
+        return "";
     };
-    static const FolderMap kFolders[] = {
-        {"/snes", "SNES", "snes9x_libretro_ps3.SELF"},
-        {"/sfc", "SNES", "snes9x_libretro_ps3.SELF"},
-        {"/nes", "NES", "nestopia_libretro_ps3.SELF"},
-        {"/fc", "NES", "nestopia_libretro_ps3.SELF"},
-        {"/gba", "GBA", "mgba_libretro_ps3.SELF"},
-        {"/gbc", "GBC", "gambatte_libretro_ps3.SELF"},
-        {"/gb/", "GB", "gambatte_libretro_ps3.SELF"},
-        {"/genesis", "Genesis", "genesis_plus_gx_libretro_ps3.SELF"},
-        {"/megadrive", "Genesis", "genesis_plus_gx_libretro_ps3.SELF"},
-        {"/md/", "Genesis", "genesis_plus_gx_libretro_ps3.SELF"},
-        {"/sms", "Master System", "genesis_plus_gx_libretro_ps3.SELF"},
-        {"/gg", "Game Gear", "genesis_plus_gx_libretro_ps3.SELF"},
-        {"/fba", "Arcade", "fbneo_libretro_ps3.SELF"},
-        {"/fbneo", "Arcade", "fbneo_libretro_ps3.SELF"},
-        {"/mame", "Arcade", "mame2003_plus_libretro_ps3.SELF"},
-        {"/neogeo", "Neo Geo", "fbneo_libretro_ps3.SELF"},
-        {"/pce", "PC Engine", "mednafen_pce_fast_libretro_ps3.SELF"},
-        {"/n64", "N64", "mupen64plus_next_libretro_ps3.SELF"},
-        {"/atari2600", "Atari 2600", "stella_libretro_ps3.SELF"},
-        {"/a2600", "Atari 2600", "stella_libretro_ps3.SELF"},
-        {"/lynx", "Atari Lynx", "handy_libretro_ps3.SELF"},
-        {"/wswan", "WonderSwan", "mednafen_wswan_libretro_ps3.SELF"},
-    };
-    for (const auto& f : kFolders) {
-        if (lower_path.find(f.folder) != std::string::npos) {
-            if (core_out) *core_out = f.core;
-            return f.system;
-        }
+    std::string name = folder.substr(0, folder.find_first_of("(["));
+    std::string found = lookup(name);
+    // No-Intro and Redump sets are named "Maker - System".
+    const size_t dash = name.find(" - ");
+    if (found.empty() && dash != std::string::npos) found = lookup(name.substr(dash + 3));
+    return found;
+}
+
+// The nearest parent folder named after a system.
+std::string rom_system_from_folder(const std::string& path) {
+    size_t end = path.find_last_of('/');
+    while (end != std::string::npos && end > 0) {
+        const size_t start = path.find_last_of('/', end - 1);
+        if (start == std::string::npos) break;
+        const std::string found = folder_system(path.substr(start + 1, end - start - 1));
+        if (!found.empty()) return found;
+        end = start;
     }
     return "";
 }
@@ -245,6 +294,21 @@ bool is_title_id_token(const std::string& tok) {
 
 }  // namespace
 
+std::string system_core(const std::string& system) {
+    for (const auto& s : kSystemCores)
+        if (system == s.system) return s.core;
+    return "";
+}
+
+std::string system_for_folder(const std::string& folder) { return folder_system(folder); }
+
+bool rom_system_is_guess(const std::string& path) {
+    const std::string ext = file_ext(path);
+    for (const auto& rule : kRomRules)
+        if (ext == rule.ext) return false;
+    return rom_system_from_folder(path).empty();
+}
+
 std::string extract_title_id(const std::string& text) {
     std::string upper = text;
     for (char& c : upper) c = (char)std::toupper((unsigned char)c);
@@ -262,18 +326,66 @@ std::string mount_of_path(const std::string& path) {
     return slash == std::string::npos ? path.substr(1) : path.substr(1, slash - 1);
 }
 
+bool is_bios_file(const std::string& path) {
+    static const char* const kNames[] = {"panafz1.bin", "panafz10.bin", "panafz10-norsa.bin", "panafz10e-anvil.bin",
+        "goldstar.bin", "sanyotry.bin", "3do_arcade_saot.bin", "disksys.rom", "bios_cd_u.bin", "bios_cd_e.bin",
+        "bios_cd_j.bin", "gba_bios.bin", "gb_bios.bin", "gbc_bios.bin", "bios7.bin", "bios9.bin", "firmware.bin",
+        "syscard3.pce", "lynxboot.img", "neogeo.zip"};
+    const std::string name = to_lower(lib::file_name(path));
+    for (const char* bios : kNames)
+        if (name == bios) return true;
+    return false;
+}
+
+bool is_rom_collection(const std::string& path, const std::string& rom_system, uint64_t size) {
+    static const char* const kCartridges[] = {"NES", "SNES", "N64", "GB", "GBC", "GBA", "Virtual Boy", "Genesis",
+        "Sega 32X", "Master System", "Game Gear", "SG-1000", "Neo Geo Pocket", "Atari 2600", "Atari 7800",
+        "Atari Lynx", "WonderSwan", "Vectrex"};
+    if (size <= 64ull * 1024 * 1024 || !is_archive_ext(file_ext(path))) return false;
+    for (const char* system : kCartridges)
+        if (rom_system == system) return true;
+    return false;
+}
+
+std::unordered_set<std::string> redundant_dumps(const std::vector<std::string>& files) {
+    // GoodTools tags: [a1] alternate, [b1] bad, [f1] fixed, [h1] hack, [o1] overdump, [p1] pirate, [t1] trainer.
+    const auto altered = [](const std::string& name) {
+        for (size_t at = name.find('['); at != std::string::npos; at = name.find('[', at + 1)) {
+            size_t i = at + 1;
+            if (i >= name.size() || !std::strchr("abfhopt", name[i])) continue;
+            for (++i; i < name.size() && std::isalnum((unsigned char)name[i]); ++i) {}
+            if (i < name.size() && name[i] == ']' && (i == at + 2 || std::isdigit((unsigned char)name[at + 2]))) return true;
+        }
+        return false;
+    };
+    const auto base = [](const std::string& path) { return lib::trim(path.substr(0, path.find('[', path.find_last_of('/') + 1))); };
+    const auto stem = [](const std::string& path) {
+        const size_t dot = path.find_last_of('.');
+        return dot == std::string::npos ? path : path.substr(0, dot);
+    };
+    std::unordered_set<std::string> clean, redundant;
+    for (const auto& f : files)
+        if (!altered(lib::file_name(f))) clean.insert(base(stem(f)));
+    for (const auto& f : files)
+        if (altered(lib::file_name(f)) && clean.count(base(stem(f)))) redundant.insert(f);
+    return redundant;
+}
+
 std::string title_from_filename(const std::string& path) {
     const size_t slash = path.find_last_of('/');
     std::string name = slash == std::string::npos ? path : path.substr(slash + 1);
+    // "Dr. Mario" and "Emit Vol. 1" have a dot but no extension.
     const size_t dot = name.find_last_of('.');
     if (dot != std::string::npos && dot > 0) {
-        const std::string ext = to_lower(name.substr(dot));
-        if (ext == ".iso" || ext == ".bin" || ext == ".cue" || ext == ".img" || ext == ".cso" || ext == ".pkg" ||
-            is_archive_ext(ext) || !ext.empty()) {
-            name = name.substr(0, dot);
-        }
+        const std::string ext = name.substr(dot + 1);
+        const bool plain = !ext.empty() && ext.size() <= 5 &&
+                           std::all_of(ext.begin(), ext.end(), [](unsigned char c) { return std::isalnum(c); });
+        const bool letters = std::any_of(ext.begin(), ext.end(), [](unsigned char c) { return std::isalpha(c); });
+        if (plain && letters) name.resize(dot);
     }
     name = lib::replace_all(name, "_", " ");
+    // "verified dump" and "checksum" say nothing about the game.
+    for (const char* tag : {"[!]", "[c]"}) name = lib::replace_all(name, tag, "");
     return lib::trim(name);
 }
 
@@ -292,20 +404,20 @@ GamePlatform classify_path_platform(const std::string& path, std::string* rom_sy
     if (lp.find("/psxiso/") != std::string::npos || lp.find("/ps1iso/") != std::string::npos) return GamePlatform::PS1;
     if (lp.find("/pspiso/") != std::string::npos) return GamePlatform::PSP;
 
-    for (const auto& rule : kRomRules) {
-        if (ext == rule.ext) {
-            if (rom_system) *rom_system = rule.system;
-            if (emulator_core) *emulator_core = rule.core;
-            return GamePlatform::ROM;
-        }
+    const bool in_roms = lp.find("/roms") != std::string::npos;
+    std::string sys;
+    for (const auto& rule : kRomRules)
+        if (ext == rule.ext) sys = rule.system;
+    if (sys.empty() || sys == "Genesis") {
+        const std::string folder = in_roms ? rom_system_from_folder(path) : "";
+        // 32X games often carry a Mega Drive extension.
+        if (sys.empty() || folder == "Sega 32X") sys = folder;
+        if (sys == "Genesis" && to_lower(lib::file_name(path)).find(" 32x") != std::string::npos) sys = "Sega 32X";
     }
-    if (lp.find("/roms/") != std::string::npos || lp.find("/roms") != std::string::npos) {
-        std::string core;
-        std::string sys = rom_system_from_folder(lp, &core);
+    if (!sys.empty() || in_roms) {
         if (sys.empty() && is_archive_ext(ext)) sys = "Arcade";
-        if (core.empty() && sys == "Arcade") core = "fbneo_libretro_ps3.SELF";
+        if (emulator_core) *emulator_core = system_core(sys);
         if (rom_system) *rom_system = sys.empty() ? "ROM" : sys;
-        if (emulator_core) *emulator_core = core;
         return GamePlatform::ROM;
     }
     if (lp.find("/dev_hdd0/game/") != std::string::npos) {
@@ -508,11 +620,21 @@ std::vector<WebmanMount> parse_mounts_html(const std::string& html) {
 }
 
 std::vector<std::string> parse_directory_html(const std::string& html, const std::string& base_path) {
+    return parse_directory_html(html, base_path, nullptr);
+}
+
+std::vector<std::string> parse_directory_html(const std::string& html, const std::string& base_path,
+                                              std::unordered_set<std::string>* directories,
+                                              std::unordered_map<std::string, uint64_t>* sizes) {
     std::vector<std::string> entries;
     if (html.empty()) return entries;
     const std::string lower = to_lower(html);
     size_t pos = 0;
     while ((pos = lower.find("href=", pos)) != std::string::npos) {
+        const size_t tag = lower.rfind('<', pos);
+        const std::string attrs = tag == std::string::npos ? "" : lower.substr(tag, pos - tag);
+        const bool directory = attrs.find("class=\"d\"") != std::string::npos ||
+                               attrs.find("class='d'") != std::string::npos;
         pos += 5;
         char q = 0;
         if (pos < html.size() && (html[pos] == '"' || html[pos] == '\'')) q = html[pos++];
@@ -522,12 +644,25 @@ std::vector<std::string> parse_directory_html(const std::string& html, const std
         }
         std::string href = url_decode(decode_entities(html.substr(pos, end - pos)));
         pos = end;
+        // The size column: <a href="/mount.ps3/net0/..." title="367,707,301 b">
+        if (sizes && lib::starts_with(href, "/mount.ps3/")) {
+            const size_t close = html.find('>', end);
+            const size_t title = lower.find("title=\"", end);
+            if (close != std::string::npos && title < close) {
+                uint64_t size = 0;
+                size_t at = title + 7;
+                for (; at < close && (std::isdigit((unsigned char)html[at]) || html[at] == ','); ++at)
+                    if (html[at] != ',') size = size * 10 + (html[at] - '0');
+                if (size && lower.compare(at, 3, " b\"") == 0) (*sizes)[href.substr(10)] = size;
+            }
+        }
         if (href.empty() || href == "/" || href == "../" || href == "./" || href[0] == '?' || href[0] == '#') continue;
         if (lib::starts_with(href, "http://") || lib::starts_with(href, "https://")) continue;
         std::string full = href[0] == '/' ? href : (base_path + (base_path.empty() || base_path.back() == '/' ? "" : "/") + href);
         if (!full.empty() && full.back() == '/') full.pop_back();
         if (!lib::starts_with(full, base_path + "/") || full.find("/../") != std::string::npos || lib::ends_with(full, "/..")) continue;
         if (full == base_path || full.size() <= base_path.size()) continue;
+        if (directories && directory) directories->insert(full);
         entries.push_back(std::move(full));
     }
     std::sort(entries.begin(), entries.end());

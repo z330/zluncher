@@ -1,0 +1,192 @@
+{
+ "base_url": "",
+ "emulators": [
+  {
+   "file": "nestopia_libretro_ps3.SELF",
+   "name": "Nestopia UE",
+   "systems": [
+    "NES",
+    "Famicom Disk System"
+   ],
+   "size": 5562880,
+   "sha256": "0d34ad7eb65b4ff266867ea99b4c0002f35c630d7b3c738ccac4547208b4e7d2"
+  },
+  {
+   "file": "snes9x2010_libretro_ps3.SELF",
+   "name": "Snes9x 2010",
+   "systems": [
+    "SNES"
+   ],
+   "size": 5146160,
+   "sha256": "207d3b56c3f37456c8a4e4ccf72cd39fd4ca1db761cedea99954e555555f0408"
+  },
+  {
+   "file": "salsa64.self",
+   "name": "Salsa64",
+   "systems": [
+    "N64"
+   ],
+   "size": 2200912,
+   "sha256": "2dfdd0058e9d788c6d848a52e515795f25f7333010a2aa3b00ea64f6c712d52a"
+  },
+  {
+   "file": "salsads.self",
+   "name": "SalsaDS",
+   "systems": [
+    "NDS"
+   ],
+   "size": 775232,
+   "sha256": "3de0341861d7e9d99abeb918048f3647188f5820c6627de1b06b3ddbdf19f6be"
+  },
+  {
+   "file": "gambatte_libretro_ps3.SELF",
+   "name": "Gambatte",
+   "systems": [
+    "GB",
+    "GBC"
+   ],
+   "size": 4778480,
+   "sha256": "30b89c19d2379931018f2159b4cc20d84b8c5e889a84be01282f7f4980f60fa6"
+  },
+  {
+   "file": "mgba_libretro_ps3.SELF",
+   "name": "mGBA",
+   "systems": [
+    "GBA"
+   ],
+   "size": 4895376,
+   "sha256": "e235642e3b34e8eecf3d353c9c63ead7c15be6bc3c865537e9c78670d9fc7aa4"
+  },
+  {
+   "file": "mednafen_vb_libretro_ps3.SELF",
+   "name": "Beetle VB",
+   "systems": [
+    "Virtual Boy"
+   ],
+   "size": 4523808,
+   "sha256": "08afd6f504a384f3fadca75dd168db8aa7f706805e03adcb108bf7557be8e180"
+  },
+  {
+   "file": "genesis_plus_gx_libretro_ps3.SELF",
+   "name": "Genesis Plus GX",
+   "systems": [
+    "Genesis",
+    "Sega CD",
+    "Master System",
+    "Game Gear",
+    "SG-1000"
+   ],
+   "size": 5267680,
+   "sha256": "b7efce702a70a5ae1025d03d3118a548ab079f3c7cc8dc5976f6029a2c341281"
+  },
+  {
+   "file": "picodrive_libretro_ps3.SELF",
+   "name": "PicoDrive",
+   "systems": [
+    "Sega 32X"
+   ],
+   "size": 5208800,
+   "sha256": "075f6bf2e89c7f5c2db26fceae6f4b1cc204dd7157bd0120d98d928812319efe"
+  },
+  {
+   "file": "opera_libretro_ps3.SELF",
+   "name": "Opera",
+   "systems": [
+    "3DO"
+   ],
+   "size": 4472480,
+   "sha256": "22dee4f0a3a5cc4338ddc6a68a0e3f58104990d89291e772f30b204a766e7128"
+  },
+  {
+   "file": "fbneo_neogeo_libretro_ps3.SELF",
+   "name": "FinalBurn Neo (Neo Geo)",
+   "systems": [
+    "Neo Geo"
+   ],
+   "size": 9593456,
+   "sha256": "6df94ab790e58b328667be5c5aadb402d66e8a4a3128c565b80f840d29d800c5"
+  },
+  {
+   "file": "fbalpha2012_libretro_ps3.SELF",
+   "name": "FB Alpha 2012",
+   "systems": [
+    "Arcade",
+    "Neo Geo"
+   ],
+   "size": 8626784,
+   "sha256": "9e4c1a41afc1db296412c0de822aa839609509854b2e0860f09da9227f6aed30"
+  },
+  {
+   "file": "mame2003_plus_libretro_ps3.SELF",
+   "name": "MAME 2003-Plus",
+   "systems": [
+    "Arcade"
+   ],
+   "size": 13928432,
+   "sha256": "f7590b4b6a3bad91885b3cbc8aeef7ab1d95c6c28f8efed62e2bcae09fc0c95e"
+  },
+  {
+   "file": "mednafen_pce_fast_libretro_ps3.SELF",
+   "name": "Beetle PCE Fast",
+   "systems": [
+    "PC Engine"
+   ],
+   "size": 4885616,
+   "sha256": "d6e1624dfc1b5056ea757ca6474d77421d92ad8ae202862b14a0b7baf7a141ee"
+  },
+  {
+   "file": "mednafen_ngp_libretro_ps3.SELF",
+   "name": "Beetle NeoPop",
+   "systems": [
+    "Neo Geo Pocket"
+   ],
+   "size": 4527968,
+   "sha256": "d5ca71fa224d1783220f7606be592b83ddac0d184a735ea21ff49ea57acd61b6"
+  },
+  {
+   "file": "mednafen_wswan_libretro_ps3.SELF",
+   "name": "Beetle WonderSwan",
+   "systems": [
+    "WonderSwan"
+   ],
+   "size": 4496144,
+   "sha256": "5d732bf78be6a6d40a645b89f1b3998e3264c0427735535c56e2c8f133e835c2"
+  },
+  {
+   "file": "handy_libretro_ps3.SELF",
+   "name": "Handy",
+   "systems": [
+    "Atari Lynx"
+   ],
+   "size": 4487360,
+   "sha256": "d7483bd0f506c0e49aefd5922baf3d89199b89473f2457424184e1f066179d83"
+  },
+  {
+   "file": "stella2014_libretro_ps3.SELF",
+   "name": "Stella 2014",
+   "systems": [
+    "Atari 2600"
+   ],
+   "size": 5126560,
+   "sha256": "f150374b0966fe0270051262bbd32480b8b0f49eafa67f77d564f713cf79e845"
+  },
+  {
+   "file": "prosystem_libretro_ps3.SELF",
+   "name": "ProSystem",
+   "systems": [
+    "Atari 7800"
+   ],
+   "size": 4404272,
+   "sha256": "53b3b33407e270b813dff821e485cd9adcc7ad28c91058366ee6fe16c038f712"
+  },
+  {
+   "file": "vecx_libretro_ps3.SELF",
+   "name": "VecX",
+   "systems": [
+    "Vectrex"
+   ],
+   "size": 4390800,
+   "sha256": "6e079c771f62cf822b29795074ac7fb39c557332101577f46065817babc9976b"
+  }
+ ]
+}

@@ -3,6 +3,7 @@
 
 #include <string>
 #include <vector>
+#include <map>
 
 namespace webman {
 
@@ -92,10 +93,22 @@ struct WebmanConfig {
     int art_source = 0;  // automatic, GitHub, jsDelivr, local only
     std::string gamecube_share = "/net0/GAMECUBE";
     std::string retroarch_title_id = "SSNE10000";
+    std::string emulator_source;      // where emulators are downloaded from; empty: the list's own address
+    // Space for network games copied to the HDD, in GB. A system without a value of its own has default_cache_gb.
+    int cache_total_gb = 0;  // for all systems together; 0: only the systems' own limits
+    std::map<std::string, int> cache_gb;
+    bool ps_quit_returns = false;     // the PS button's Quit leaves an emulator for ZLuncher, not the XMB
+    bool return_after_games = false;  // webMAN reopens ZLuncher when a disc game ends
     std::vector<std::string> enabled_mounts{
         "/dev_hdd0", "/dev_usb000", "/dev_usb001", "/dev_usb002", "/dev_usb003", "/dev_usb004", "/dev_usb005", "/dev_usb006", "/dev_usb007", "/net0",
     };
 };
+
+inline int default_cache_gb(const std::string& system) { return system == "3DO" ? 5 : 1; }
+inline int cache_limit_gb(const WebmanConfig& cfg, const std::string& system) {
+    const auto it = cfg.cache_gb.find(system);
+    return it == cfg.cache_gb.end() ? default_cache_gb(system) : it->second;
+}
 
 inline const char* platform_name(GamePlatform p) {
     switch (p) {

@@ -1,3 +1,12 @@
+#include <map>
+#include "core/sha256.h"
+#include "launcher/cover_names.h"
+#include "launcher/rom_cache.h"
+#include "launcher/webman_return.h"
+#include "retro/emulator_store.h"
+#include "retro/core_settings.h"
+#include "retro/retro_cores.h"
+#include "webman/rom_identify.h"
 #include "launcher/game_info.h"
 #include "test.h"
 
@@ -70,7 +79,7 @@ TEST(webman_classify_roms_and_urls) {
     CHECK(webman::classify_path_platform("/dev_hdd0/ROMS/snes/Super Metroid.sfc", &sys, &core) ==
           webman::GamePlatform::ROM);
     CHECK(sys == "SNES");
-    CHECK(core == "snes9x_libretro_ps3.SELF");
+    CHECK(core == "snes9x2010_libretro_ps3.SELF");
 
     CHECK(webman::classify_path_platform("/dev_usb000/ROMS/gba/Minish Cap.gba", &sys, &core) ==
           webman::GamePlatform::ROM);
@@ -80,6 +89,21 @@ TEST(webman_classify_roms_and_urls) {
     CHECK(webman::classify_path_platform("/net0/ROMS/fba/mslug3.zip", &sys, &core) == webman::GamePlatform::ROM);
     CHECK(sys == "Arcade");
     CHECK(core == "fbneo_libretro_ps3.SELF");
+
+    CHECK(webman::classify_path_platform("/dev_hdd0/ROMS/3DO/Game (USA).chd", &sys, &core) ==
+          webman::GamePlatform::ROM);
+    CHECK(sys == "3DO");
+    CHECK(core == "opera_libretro_ps3.SELF");
+    CHECK(webman::classify_path_platform("/dev_usb000/ROMS/Game.Z64", &sys, &core) ==
+          webman::GamePlatform::ROM);
+    CHECK(sys == "N64");
+
+    CHECK(webman::classify_path_platform("/dev_usb001/ROMS/MasterSystem/Game.zip", &sys, &core) ==
+          webman::GamePlatform::ROM);
+    CHECK(sys == "Master System");
+    CHECK(webman::classify_path_platform("/dev_usb001/ROMS/NeoGeoPocket/Game.zip", &sys, &core) ==
+          webman::GamePlatform::ROM);
+    CHECK(sys == "Neo Geo Pocket");
 
     webman::WebmanConfig cfg;
     cfg.host = "192.168.1.99";
@@ -174,6 +198,18 @@ TEST(local_mount_scanner) {
     CHECK(found.size() == 3);
 }
 
+TEST(webman_rom_dotted_directories) {
+    const std::string root = "/net0/ROMS/3DO";
+    std::unordered_set<std::string> dirs;
+    const auto entries = webman::parse_directory_html(
+        "<tr><td><a class=\"d\" href=\"Mr.+Test+(USA)\">Mr. Test (USA)</a>"
+        "<td><a href=\"/mount.ps3/net0/ROMS/3DO/Mr.+Test+(USA)\">&lt;dir></a>"
+        "<tr><td><a class=\"w rom\" href=\"Game.chd\">Game.chd</a>", root, &dirs);
+    CHECK(entries.size() == 2);
+    CHECK(dirs.size() == 1);
+    CHECK(dirs.count(root + "/Mr. Test (USA)") == 1);
+}
+
 TEST(cover_candidates_generation) {
     webman::WebmanConfig cfg;
     cfg.host = "127.0.0.1";
@@ -190,8 +226,17 @@ TEST(cover_candidates_generation) {
     snes.platform = webman::GamePlatform::ROM;
     snes.rom_system = "SNES";
     const auto snes_urls = webman::cover_candidates(cfg, snes);
-    CHECK(snes_urls.size() == 2);
+    CHECK(snes_urls.size() == 4);
     CHECK(snes_urls[0].find("raw.githubusercontent.com") != std::string::npos);
+    webman::WebmanGameEntry opera;
+    opera.title = "Gex";
+    opera.path = "/dev_hdd0/ROMS/3DO/Gex (USA) (Rev 1).chd";
+    opera.platform = webman::GamePlatform::ROM;
+    opera.rom_system = "3DO";
+    const auto opera_urls = webman::cover_candidates(cfg, opera);
+    CHECK(!opera_urls.empty());
+    CHECK(opera_urls.front().find("The_3DO_Company_-_3DO/master/Named_Boxarts/Gex%20%28USA%29%20%28Rev%201%29.png") !=
+          std::string::npos);
 }
 
 TEST(compact_webman) {
@@ -304,4 +349,333 @@ TEST(optional_existing_console_library) {
     CHECK(db.count(P::PS3)==12);
     CHECK(db.count(P::Homebrew)==19);
     CHECK(db.count(P::Emulator)==6);
+}
+
+namespace test { std::map<std::string, std::string>& web(); }
+
+TEST(rom_systems_from_folders_and_names) {
+    const auto system = [](const std::string& path) {
+        std::string s;
+        return webman::classify_path_platform(path, &s) == webman::GamePlatform::ROM ? s : "-";
+    };
+    CHECK(system("/net0/ROMS/MegaDrive/Sonic.zip") == "Genesis");
+    CHECK(system("/net0/ROMS/Sega - Mega Drive - Genesis (Verified)/Sonic.bin") == "Genesis");
+    CHECK(system("/net0/ROMS/Nintendo - Super Nintendo Entertainment System/Zelda.zip") == "SNES");
+    CHECK(system("/net0/ROMS/SNES ROMs/Zelda.zip") == "SNES");
+    CHECK(system("/net0/ROMS/GBC/Zelda.zip") == "GBC");
+    CHECK(system("/net0/ROMS/GB/Zelda.zip") == "GB");
+    CHECK(system("/net0/ROMS/N64/Game.rom") == "N64");
+    CHECK(system("/net0/ROMS/NDS/Game.zip") == "NDS");
+    CHECK(system("/net0/ROMS/3DO/Arcade Classics (USA)/Arcade Classics.cue") == "3DO");
+    CHECK(system("/net0/ROMS/32X/Doom.md") == "Sega 32X");
+    CHECK(system("/net0/ROMS/Ggame/x.bin") == "ROM");
+    CHECK(system("/net0/ROMS/sf2.zip") == "Arcade");
+    CHECK(webman::rom_system_is_guess("/net0/ROMS/sf2.zip"));
+    CHECK(!webman::rom_system_is_guess("/net0/ROMS/snes/a.zip"));
+    CHECK(webman::system_core("N64") == "salsa64.self");
+    CHECK(webman::title_from_filename("/r/Emit Vol. 1 - Lost (Japan).cue") == "Emit Vol. 1 - Lost (Japan)");
+    CHECK(webman::title_from_filename("/r/Emit Vol. 1 - Lost (Japan)") == "Emit Vol. 1 - Lost (Japan)");
+    CHECK(webman::title_from_filename("/r/Dr. Mario.v64") == "Dr. Mario");
+    CHECK(webman::title_from_filename("/r/Game v1.2") == "Game v1.2");
+}
+
+TEST(rom_sets) {
+    const std::string dir = "/net0/ROMS/GENESIS/";
+    CHECK(webman::title_from_filename(dir + "Comix Zone (4) [c][!].bin") == "Comix Zone (4)");
+    CHECK(webman::title_from_filename(dir + "Road Rash (U) [b1].bin") == "Road Rash (U) [b1]");
+    const auto drop = webman::redundant_dumps({dir + "A (U) [!].bin", dir + "A (U) [b1].bin", dir + "A (U) [h1C].bin",
+                                               dir + "B (U) [b2].bin", dir + "C (E) [c].bin", dir + "A (E) [a1].bin"});
+    CHECK(drop.size() == 2 && drop.count(dir + "A (U) [b1].bin") && drop.count(dir + "A (U) [h1C].bin"));
+    std::string system;
+    webman::classify_path_platform(dir + "Darxide 32X (A) [!].bin", &system, nullptr);
+    CHECK(system == "Sega 32X");
+    std::unordered_map<std::string, uint64_t> sizes;
+    const auto files = webman::parse_directory_html(
+        "<a class=\"w cfg\" href=\"Genesis.zip\">Genesis.zip</a><td> <a href=\"/mount.ps3/net0/ROMS/GENESIS/Genesis.zip\" "
+        "title=\"661,220,314 b\">630 MB</a>", "/net0/ROMS/GENESIS", nullptr, &sizes);
+    CHECK(files.size() == 1 && sizes[files[0]] == 661220314u);
+    CHECK(webman::is_rom_collection(files[0], "Genesis", sizes[files[0]]));
+    CHECK(!webman::is_rom_collection("/r/Sonic.zip", "Genesis", 2000000));
+    CHECK(webman::is_bios_file("/net0/ROMS/3DO/PANAFZ10.bin"));
+    CHECK(!webman::is_bios_file("/net0/ROMS/3DO/Gex.bin"));
+    CHECK(!webman::is_rom_collection("/r/mslug5.zip", "Arcade", 90000000));
+}
+
+TEST(rom_headers) {
+    const auto with = [](size_t size, size_t at, const std::string& bytes) {
+        std::string d(size, '\0');
+        d.replace(at, bytes.size(), bytes);
+        return d;
+    };
+    const std::string logo("\x24\xFF\xAE\x51\x69\x9A\xA2\x21", 8);
+    CHECK(webman::identify_rom("") == "");
+    CHECK(webman::identify_rom(std::string(70000, '\0')) == "");
+    CHECK(webman::identify_rom(with(64, 0, "NES\x1A")) == "NES");
+    CHECK(webman::identify_rom(with(64, 0, "\x37\x80\x40\x12")) == "N64");
+    CHECK(webman::identify_rom(with(512, 4, logo)) == "GBA");
+    CHECK(webman::identify_rom(with(512, 0xC0, logo)) == "NDS");
+    CHECK(webman::identify_rom(with(512, 0x100, "SEGA MEGA DRIVE")) == "Genesis");
+    CHECK(webman::identify_rom(with(512, 0x100, "SEGA 32X")) == "Sega 32X");
+    CHECK(webman::identify_rom(with(4096, 16, "\x01\x5A\x5A\x5A\x5A\x5A\x01")) == "3DO");
+    CHECK(webman::identify_rom(with(4096, 16, "SEGADISCSYSTEM")) == "Sega CD");
+    std::string gb = with(512, 0x104, std::string("\xCE\xED\x66\x66\xCC\x0D\x00\x0B", 8));
+    CHECK(webman::identify_rom(gb) == "GB");
+    gb[0x143] = (char)0xC0;
+    CHECK(webman::identify_rom(gb) == "GBC");
+    std::string sms = with(0x8000, 0x7FF0, "TMR SEGA");
+    sms[0x7FFF] = 0x4C;
+    CHECK(webman::identify_rom(sms) == "Master System");
+    sms[0x7FFF] = 0x6C;
+    CHECK(webman::identify_rom(sms) == "Game Gear");
+    std::string snes = with(0x8000, 0x7FC0, "SUPER METROID        ");
+    snes.replace(0x7FDC, 4, "\x00\xFF\xFF\x00", 4);
+    CHECK(webman::identify_rom(snes) == "SNES");
+    std::string zip("PK\x03\x04", 4);
+    zip.resize(30, '\0');
+    zip[26] = 8;
+    CHECK(webman::identify_rom(zip + "game.gba") == "GBA");
+    CHECK(webman::identify_rom(zip + "game.bin") == "");
+    std::string nds = with(512, 0xC0, logo);
+    nds.replace(0x0C, 4, "ADME");
+    CHECK(webman::nds_game_code(nds) == "ADME");
+    CHECK(webman::nds_game_code(std::string(512, 'A')) == "");
+}
+
+#ifdef FAKE_WEB  // launcher_runner.cpp answers the requests
+TEST(network_scan_reads_headers_and_groups_discs) {
+    webman::end_quiet_time();
+    webman::WebmanConfig cfg;
+    cfg.host = "ps3";
+    cfg.enabled_mounts = {"/net0"};
+    const std::string root = "http://ps3/net0/ROMS";
+    auto& web = test::web();
+    web[root] = "<a class=\"d\" href=\"3DO\">3DO</a><a class=\"d\" href=\"Mixed\">Mixed</a><a class=\"d\" href=\"MegaDrive\">x</a>";
+    web[root + "/3DO"] = "<a class=\"d\" href=\"Gex\">Gex</a>";
+    web[root + "/3DO/Gex"] = "<a class=\"w\" href=\"Gex.cue\">c</a><a class=\"w\" href=\"Track 1.bin\">b</a>";
+    web[root + "/MegaDrive"] = "<a class=\"w\" href=\"CD.cue\">c</a><a class=\"w\" href=\"CD (Track 1).bin\">b</a><a class=\"w\" href=\"Sonic.bin\">b</a>";
+    web[root + "/Mixed"] = "<a class=\"w\" href=\"a.bin\">a</a><a class=\"w\" href=\"b.bin\">b</a>";
+    std::string cart(70000, '\0');
+    cart.replace(0x100, 4, "SEGA");
+    web[root + "/Mixed/a.bin"] = cart;
+    std::map<std::string, std::string> found;
+    for (const auto& g : webman::scan_all_sources(cfg, test::temp_dir())) found[g.path] = g.rom_system;
+    web.clear();
+    CHECK(found.size() == 5);
+    CHECK(found["/net0/ROMS/3DO/Gex/Gex.cue"] == "3DO");
+    CHECK(found.count("/net0/ROMS/MegaDrive/Sonic.bin") == 1);
+    CHECK(found.count("/net0/ROMS/MegaDrive/CD (Track 1).bin") == 0);
+    CHECK(found["/net0/ROMS/Mixed/a.bin"] == "Genesis");
+    CHECK(found["/net0/ROMS/Mixed/b.bin"] == "ROM");
+
+    // A folder that cannot be reached ends the walk and is reported; so is one webMAN cuts off.
+    std::string warning, big;
+    web[root] = "<a class=\"d\" href=\"NES\">n</a><a class=\"d\" href=\"SNES\">s</a>";
+    for (int i = 0; i < 738; ++i) big += "<a class=\"w\" href=\"Game " + std::to_string(i) + ".nes\">g</a>";
+    web[root + "/NES"] = big;
+    web[root + "/SNES"] = "<a class=\"w\" href=\"Zool.smc\">z</a>";
+    CHECK(webman::scan_all_sources(cfg, test::temp_dir(), nullptr, &warning).size() == 739);
+    CHECK(warning.find("/net0/ROMS/NES") != std::string::npos);
+    web.erase(root + "/NES");
+    web["DOWN"] = "";
+    warning.clear();
+    CHECK(webman::scan_all_sources(cfg, test::temp_dir(), nullptr, &warning).empty());
+    CHECK(warning.find("stopped answering") != std::string::npos);
+    // ...and nothing more is sent for a while.
+    web.clear();
+    web[root] = "<a class=\"d\" href=\"SNES\">s</a>";
+    std::string error;
+    CHECK(!webman::fetch_vitals(cfg, &error).reachable && error.find("not answering") != std::string::npos);
+    webman::end_quiet_time();
+    web.clear();
+}
+#endif
+
+TEST(cover_name_matching) {
+    const auto dir = lib::join_path(test::temp_dir(), "covers");
+    lib::make_dirs(dir);
+    lib::write_file_atomic(lib::join_path(dir, "Repo.txt"),
+                           "GoldenEye 007 (USA)\nMega Man X (USA)\nMega Man X2 (USA)\nMega Man X3 (Europe)\n"
+                           "Legend of Zelda, The - Ocarina of Time (USA)\nLegend of Zelda, The - Ocarina of Time (Europe)\n"
+                           "Boogerman - A Pick and Flick Adventure (USA)\nStreet Fighter II (USA)\nPok\xC3\xA9mon Snap (USA)\n"
+                           "Tarzan (USA)\nSonic Adventure One (USA)\nSonic Adventure Two (USA)\n");
+    launcher::CoverNames names(dir);
+    const auto match = [&](const std::string& title) {
+        webman::WebmanGameEntry g;
+        g.title = title;
+        g.path = "/net0/ROMS/N64/" + title + ".z64";
+        return names.match("Repo", g);
+    };
+    CHECK(match("007 - GoldenEye (U) [!]") == "GoldenEye 007 (USA)");
+    CHECK(match("The Legend of Zelda - Ocarina of Time (E)") == "Legend of Zelda, The - Ocarina of Time (Europe)");
+    CHECK(match("Mega Man X 2 (U)") == "Mega Man X2 (USA)");
+    CHECK(match("Mega Man X4 (U)") == "");
+    CHECK(match("Street Fighter 2") == "Street Fighter II (USA)");
+    CHECK(match("Boogerman") == "Boogerman - A Pick and Flick Adventure (USA)");
+    CHECK(match("Pokemon Snap (U)") == "Pok\xC3\xA9mon Snap (USA)");
+    CHECK(match("Disney's Tarzan (U) [!]") == "Tarzan (USA)");
+    CHECK(match("Sonic Adventure (U)") == "");  // two games fit equally well
+    CHECK(match("Unknown Homebrew") == "");
+}
+
+#ifdef FAKE_WEB  // launcher_runner.cpp answers the requests
+TEST(network_rom_is_copied_with_its_tracks) {
+    webman::WebmanConfig cfg;
+    cfg.host = "ps3";
+    const std::string root = lib::join_path(test::temp_dir(), "data");
+    auto& web = test::web();
+    web["http://ps3/net0/ROMS/3DO/G/G.cue"] = "FILE \"G (Track 1).bin\" BINARY\r\n  TRACK 01 MODE1/2352\r\nFILE \"G (Track 2).bin\" BINARY\r\n";
+    web["http://ps3/net0/ROMS/3DO/G/G%20%28Track%201%29.bin"] = std::string(3000, 'a');
+    web["http://ps3/net0/ROMS/3DO/G/G%20%28Track%202%29.bin"] = std::string(3000, 'b');
+    web["http://ps3/net0/ROMS/SNES/Z.sfc"] = std::string(5000, 'z');
+    auto job = std::make_shared<launcher::TransferJob>();
+    std::string disc, cart;
+    const launcher::CacheLimits none_at_all;
+    launcher::CacheLimits small;
+    small.total = 5500;
+    CHECK(launcher::prepare_rom(cfg, "/net0/ROMS/3DO/G/G.cue", "3DO", 0, root, job, lib::make_token(), disc, none_at_all) == "");
+    CHECK(lib::file_size(disc) > 0);
+    CHECK(lib::file_size(lib::join_path(lib::parent_dir(disc), "G (Track 2).bin")) == 3000);
+    // A small limit drops the older game, never the one about to start.
+    CHECK(launcher::prepare_rom(cfg, "/net0/ROMS/SNES/Z.sfc", "SNES", 5000, root, job, lib::make_token(), cart, small) == "");
+    CHECK(lib::file_exists(cart));
+    CHECK(!lib::file_exists(disc));
+    std::string none;
+    CHECK(launcher::prepare_rom(cfg, "/net0/ROMS/SNES/missing.sfc", "SNES", 0, root, job, lib::make_token(), none, none_at_all) != "");
+    CHECK(launcher::sheet_files("FILE \"../../x.bin\" BINARY\nFILE \"/dev_flash/x\" BINARY\n", true).empty());
+    web.clear();
+}
+#endif
+
+#ifdef FAKE_WEB  // launcher_runner.cpp answers the requests
+TEST(emulator_installer) {
+    const std::string body = "emulator";
+    const std::string good = [&] { lib::Sha256 s; s.update(body.data(), body.size()); return s.hex(); }();
+    const std::string assets = lib::join_path(test::temp_dir(), "assets"), cores = lib::join_path(test::temp_dir(), "cores");
+    lib::make_dirs(assets);
+    const auto manifest = [&](const std::string& file, const std::string& hash) {
+        return "{\"base_url\":\"https://example.org/emu\",\"emulators\":[{\"file\":\"" + file +
+               "\",\"name\":\"X\",\"systems\":[\"SNES\",\"NES\"],\"size\":8,\"sha256\":\"" + hash + "\"}]}";
+    };
+    retro::EmulatorManifest parsed;
+    CHECK(!retro::parse_manifest(manifest("../EBOOT.BIN", good), parsed));
+    CHECK(!retro::parse_manifest(manifest("x.self", "abc"), parsed));
+    CHECK(!retro::parse_manifest("nonsense", parsed));
+
+    lib::write_file_atomic(lib::join_path(assets, "emulators.json"), manifest("x.self", good));
+    retro::EmulatorStore store;
+    CHECK(store.load(assets, cores));
+    CHECK(store.missing({"SNES", "NES"}).size() == 1);
+    CHECK(store.missing({"3DO"}).empty());
+    webman::WebmanConfig cfg;
+    std::string message;
+    test::web()["https://example.org/emu/x.self"] = "tampered";
+    CHECK(store.install_async(cfg, {"SNES"}, message));
+    CHECK(!store.status().error.empty());
+    CHECK(!lib::file_exists(lib::join_path(cores, "x.self")));
+    test::web()["https://example.org/emu/x.self"] = body;
+    CHECK(store.install_async(cfg, {"SNES"}, message));
+    CHECK(store.status().error.empty());
+    CHECK(store.missing({"SNES"}).empty());
+    test::web().clear();
+}
+#endif
+
+TEST(emulator_choice_and_arguments) {
+    const std::vector<retro::InstalledCore> cores = {
+        {"fceumm_libretro_ps3.SELF", "/old/fceumm", "SSNE10000", ""},
+        {"nestopia_libretro_ps3.SELF", "/old/nestopia", "SSNE10000", ""},
+        {"fceumm_libretro_ps3.SELF", "/own/fceumm", "ZLUN00001", ""},
+        {"snes9x2010_libretro_ps3.SELF", "/old/snes9x2010", "SSNE10000", ""},
+    };
+    CHECK(retro::pick_core(cores, "NES", "nestopia_libretro_ps3.SELF") == "/own/fceumm");  // ours returns here
+    CHECK(retro::pick_core(cores, "SNES", "snes9x_libretro_ps3.SELF") == "/old/snes9x2010");
+    CHECK(retro::pick_core(cores, "3DO", "") == "");
+    const auto args = retro::launch_arguments("/dev_hdd0/a b.sfc");
+    CHECK(args.size() == 2);
+    CHECK(args[0] == "/dev_hdd0/a b.sfc");
+    CHECK(args[1] == "--return=/dev_hdd0/game/ZLUN00001/USRDIR/ZLuncher.self");
+}
+
+TEST(core_settings_keep_the_users_choices) {
+    const auto dir = lib::join_path(test::temp_dir(), "config");
+    const auto nes = lib::join_path(dir, "Nestopia/Nestopia.cfg"), snes = lib::join_path(dir, "Snes9x 2010/Snes9x 2010.cfg");
+    lib::make_dirs(lib::parent_dir(nes));
+    lib::make_dirs(lib::parent_dir(snes));
+    lib::write_file_atomic(nes, "video_smooth = \"true\"\n");
+    lib::write_file_atomic(snes, std::string(retro::settings_mark()) + " 0\nold\n");
+    retro::install_core_settings(dir);
+    std::string text;
+    CHECK(lib::read_file(nes, text, 9999) && text == "video_smooth = \"true\"\n");
+    CHECK(lib::read_file(snes, text, 9999) && text.find("audio_rate_control = \"true\"") != std::string::npos);
+    CHECK(lib::file_exists(lib::join_path(dir, "Opera/Opera.opt")));
+    CHECK(retro::launch_arguments("/a.sfc").size() == 2 && retro::launch_arguments("/a.sfc", true)[2] == "--return-always");
+}
+
+TEST(rom_cache_keeps_each_system_to_its_share) {
+    const auto root = lib::join_path(test::temp_dir(), "RomCache");
+    const auto add = [&root](const std::string& name, size_t bytes) {
+        lib::make_dirs(lib::join_path(root, name));
+        lib::write_file_atomic(lib::join_path(root, name + "/game"), std::string(bytes, 'x'));
+    };
+    const std::string a(16, 'a'), b(16, 'b'), c(16, 'c'), d(16, 'd');
+    add(a, 100); add(b, 100); add(c, 100); add(d, 100);
+    std::vector<launcher::CacheEntry> order{{a, "NES"}, {b, "3DO"}, {c, "NES"}, {d, "NES"}};
+    launcher::CacheLimits limits;
+    limits.system = [](const std::string& system) { return uint64_t(system == "NES" ? 200 : 0); };
+    launcher::trim_rom_cache(root, order, limits);  // the oldest NES game goes, the 3DO game stays
+    CHECK(order.size() == 3 && order[1].name == b && order[2].name == c && !lib::dir_exists(lib::join_path(root, d)));
+    launcher::write_cache_index(root, order);
+    CHECK(launcher::read_cache_index(root)[1].system == "3DO");
+    limits.total = 150;
+    launcher::trim_rom_cache(root, order, limits);
+    CHECK(order.size() == 1 && order[0].name == a);
+    webman::WebmanConfig cfg;
+    cfg.cache_gb["NES"] = 7;
+    CHECK(webman::cache_limit_gb(cfg, "NES") == 7 && webman::cache_limit_gb(cfg, "SNES") == 1);
+}
+
+TEST(webman_setup_form) {
+    const std::string page =
+        "<input name=\"outside\"><form action=\"/setup.ps3\" method=\"get\"><b><a class=\"tg\" href=\"x\"> Scan </a></b><br>"
+        "<label><input type=\"checkbox\" name=\"u0\" value=\"1\"  checked=\"checked\"/> /dev_usb000</label><br>"
+        "<label><input type=\"checkbox\" name=\"u1\" value=\"1\" /> /dev_usb001</label><br>"
+        "<a href=\"/net0\">PS3NETSRV#1 IP:</a><input name=\"neth0\" type=\"text\" value=\"10.0.0.2\" maxlength=\"15\">"
+        "<b><a class=\"tg\" href=\"x\"> Setup </a></b><br><input name=\"autop\" type=\"text\" value=\"/dev_hdd0/A B.ISO\">"
+        "<select name=\"ic\" id=\"ic\"><option value=0>MM<option value=3>ONLINE</select><script>document.getElementById(\"ic\").value=0003</script>"
+        "<select id=\"xi\" name=\"xi\"><option value=\"0x03\">None<option value=\"0x13\">Tags</select>"
+        "<script>document.getElementById(\"xi\").value=\"0x\"+(\"0\"+(1*\"0019\").toString(16)).slice(-2);</script>"
+        "<input name=\"vID1\" type=\"text\" value=\"0011223344556677\"><input type=\"button\" value=\" \">"
+        "<label><input type=\"radio\" name=\"b\" value=\"0\" id=\"b_0\"/> 0 sec</label><label><input type=\"radio\" name=\"b\" value=\"5\" id=\"b_5\"/> 5 sec</label>";
+    const std::string chosen = "<script>id=1*\"0005\";document.getElementById(\"b_\"+id).checked=true;</script>";
+    const auto form = webman::parse_setup_form(page + chosen + "</form>");
+    CHECK(form.complete);
+    CHECK(webman::setup_query(form) == "u0=1&neth0=10.0.0.2&autop=%2Fdev_hdd0%2FA%20B.ISO&ic=3&xi=0x13&vID1=0011223344556677&b=5");
+    CHECK(form.fields[0].label == "/dev_usb000" && form.fields[0].section == "Scan" && form.fields[2].label == "/net0: server address");
+    for (const auto& f : form.fields) CHECK(f.secret == (f.name == "vID1"));
+    CHECK(!webman::parse_setup_form(page + chosen).complete);    // cut off
+    CHECK(!webman::parse_setup_form(page + "</form>").complete);  // an unknown choice would be lost
+    webman::WebmanConfig cfg;
+    std::string error;
+    CHECK(!webman::save_setup(cfg, webman::SetupForm{}, error) && !error.empty());
+    cfg.host = "ps3";
+    CHECK(webman::play_title_url(cfg, "NPUA80966") == "http://ps3/wait.ps3?xmb;/wait.ps3?2;/play.ps3?NPUA80966");
+}
+
+TEST(webman_return_scripts) {
+    const auto hdd = lib::join_path(test::temp_dir(), "hdd");
+    lib::make_dirs(hdd);
+    const auto xmb = lib::join_path(hdd, "onxmb.bat"), game = lib::join_path(hdd, "ingame.bat");
+    lib::write_file_atomic(xmb, "popup Hello\n");
+    std::string text;
+    CHECK(launcher::update_return_scripts(hdd, true));
+    CHECK(launcher::update_return_scripts(hdd, true));  // no second copy
+    lib::read_file(xmb, text);
+    CHECK(text.find("popup Hello\n# ZLuncher begin\n") == 0);
+    CHECK(text.find("# ZLuncher begin") == text.rfind("# ZLuncher begin"));
+    CHECK(text.find("/play.ps3?ZLUN00001") != std::string::npos);
+    CHECK(lib::file_exists(game));
+    CHECK(launcher::update_return_scripts(hdd, false));
+    lib::read_file(xmb, text);
+    CHECK(text == "popup Hello\n");
+    CHECK(!lib::file_exists(game));
 }

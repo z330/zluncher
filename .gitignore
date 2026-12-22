@@ -2,6 +2,7 @@
 /build/
 /dist/
 /releases/
+/emulators/
 *.pkg
 *.o
 *.self
@@ -12,3 +13,4 @@ HANDOVER.md
 *.wav
 *.s16be
 .claude/
+.build-host

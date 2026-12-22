@@ -120,7 +120,9 @@ void run_install(const Context& ctx, const std::string& path, const Item& item);
 void open_install_recovery(const Context& ctx, const std::string& path, const std::string& name);
 
 std::unique_ptr<Screen> make_store_screen(const Context& ctx, int tab, Category category);
-std::unique_ptr<Screen> make_launcher_screen(const Context& ctx, int tab, webman::GamePlatform platform);
+std::unique_ptr<Screen> make_launcher_screen(const Context& ctx, int tab, webman::GamePlatform platform,
+                                             const std::string& rom_system = "");
+std::unique_ptr<Screen> make_retro_screen(const Context& ctx, int tab);
 std::unique_ptr<Screen> make_webman_screen(const Context& ctx, int tab);
 std::unique_ptr<Screen> make_downloads_screen(const Context& ctx, int tab);
 std::unique_ptr<Screen> make_settings_screen(const Context& ctx, int tab);

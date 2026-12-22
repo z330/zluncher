@@ -6,6 +6,8 @@ TITLE      := ZLuncher
 APPID      := ZLUN00001
 UPDATE_REPO ?= ZeeO/zluncher
 DEBUG_LOG  ?= 1
+# 1 puts the emulators built into emulators/ in the package; 0 leaves them to the installer in the app.
+BUNDLE_EMULATORS ?= 1
 RSX_CHECK  ?= $(DEBUG_LOG)
 CONTENTID  := UP0001-$(APPID)_00-ZLUNCHERPS300001
 SFOXML     := $(CURDIR)/build/ps3/sfo.xml
@@ -163,7 +165,11 @@ pkg: $(OUT)/ZLuncher.self
 	@cp assets/i18n/*.po $(PKGFILES)/USRDIR/assets/i18n/
 	@python3 -I tools/changelog.py app-log --out $(PKGFILES)/USRDIR/assets/changelog.txt
 	@cp $(addprefix third_party/fonts/,$(PS3_FONTS)) $(PKGFILES)/USRDIR/assets/fonts/
-	@cp -R assets/info $(PKGFILES)/USRDIR/assets/
+	@cp -R assets/info assets/covers $(PKGFILES)/USRDIR/assets/
+	@cp assets/emulators.json $(PKGFILES)/USRDIR/assets/
+	@cp $(OUT)/ZLuncher.self $(PKGFILES)/USRDIR/ZLuncher.self
+	@if [ "$(BUNDLE_EMULATORS)" = 1 ] && ls emulators/*.[sS][eE][lL][fF] >/dev/null 2>&1; then \
+	  mkdir -p $(PKGFILES)/USRDIR/cores; cp emulators/*.[sS][eE][lL][fF] $(PKGFILES)/USRDIR/cores/; fi
 	@cp assets/ps3/PIC1.PNG $(PKGFILES)/PIC1.PNG
 	@cp LICENSE $(PKGFILES)/USRDIR/licenses/LICENSE.txt
 	@cp NOTICE $(PKGFILES)/USRDIR/licenses/NOTICE.txt

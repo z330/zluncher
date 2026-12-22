@@ -1,0 +1,155 @@
+diff --git a/src/frontend/launcher_api.h b/src/frontend/launcher_api.h
+new file mode 100644
+index 0000000..f1598b6
+--- /dev/null
++++ b/src/frontend/launcher_api.h
+@@ -0,0 +1,59 @@
++/* SPDX-License-Identifier: GPL-2.0-or-later */
++/* Frontend launch API, version 1. A frontend such as zRetro starts an emulator with
++ *
++ *     argv[1]  absolute path of the game
++ *     argv[2]  --return=/dev_hdd0/game/<ID>/USRDIR/EBOOT.BIN
++ *
++ * The emulator opens the game without its own menu. When the game ends it stops its
++ * threads, SPUs and RSX as usual, then starts the program named by --return. Quitting
++ * from the PS button goes to the XMB instead. Arguments are read by prefix, in any
++ * order, so later versions can add more. */
++#ifndef LAUNCHER_API_H
++#define LAUNCHER_API_H
++
++#include <stdio.h>
++#include <string.h>
++
++#define LAUNCHER_RETURN_ARG "--return="
++
++struct launcher_api {
++	char game[512];
++	char back[256]; /* empty when no frontend started us */
++};
++
++static inline void launcher_api_parse(struct launcher_api *l, int argc, char **argv)
++{
++	const size_t n = sizeof LAUNCHER_RETURN_ARG - 1;
++
++	memset(l, 0, sizeof *l);
++	for (int i = 1; argv && i < argc; i++) {
++		const char *a = argv[i];
++
++		if (!a || !a[0])
++			continue;
++		if (!strncmp(a, LAUNCHER_RETURN_ARG, n)) {
++			if (a[n] == '/' && strlen(a + n) < sizeof l->back)
++				strcpy(l->back, a + n);
++		} else if (a[0] == '/' && !l->game[0] && strlen(a) < sizeof l->game) {
++			strcpy(l->game, a);
++		}
++	}
++}
++
++#ifdef __PPU__
++#include <sys/process.h>
++
++/* Only returns when there is nothing to go back to. */
++static inline void launcher_api_return(const struct launcher_api *l)
++{
++	FILE *f = l->back[0] ? fopen(l->back, "rb") : NULL;
++
++	if (!f)
++		return;
++	fclose(f);
++	const char *args[] = { NULL };
++	sysProcessExitSpawn2(l->back, args, NULL, NULL, 0, 1001, SYS_PROCESS_SPAWN_STACK_SIZE_1M);
++}
++#endif
++
++#endif
+diff --git a/src/frontend/main.c b/src/frontend/main.c
+index 439e124..a815561 100644
+--- a/src/frontend/main.c
++++ b/src/frontend/main.c
+@@ -170,6 +170,7 @@
+ #include <spukit/spukit.h>
+ 
+ #include "core/rompg.h"
++#include "frontend/launcher_api.h"
+ #include "core/boot.h"
+ #include "core/endian.h"
+ #include "core/gamefix.h"
+@@ -483,6 +484,10 @@ static void system_overlay_off(void)
+ static volatile int rsx_in_wait;
+ static bool overlay_off_pending;
+ 
++/* The program that started us, if any (launcher_api.h), and whether the PS button asked for the XMB. */
++static struct launcher_api launcher;
++static volatile int xmb_quit;
++
+ /* Eventos del sistema. Corre dentro de sysUtilCheckCallback, en el hilo
+  * de presentación (o el del menú): puede tocar pause_ctl y escribir al log. */
+ static void sysutil_cb(u64 status, u64 param, void *user)
+@@ -493,6 +498,7 @@ static void sysutil_cb(u64 status, u64 param, void *user)
+ 	switch (status) {
+ 	case SYSUTIL_EXIT_GAME:
+ 		salsa64_log("sistema: «Salir del juego»");
++		xmb_quit = 1;
+ 		app_quit = 1;
+ 		running = 0;
+ 		break;
+@@ -7128,11 +7134,11 @@ static enum game_end menu_open(const struct rom_entry *e)
+ static char direct_rom[DIRECT_ROM_MAX + 1];
+ static const char *direct_from = "";
+ 
+-static void direct_request(int argc, char **argv)
++static void direct_request(void)
+ {
+ 	direct_rom[0] = '\0';
+-	if (argc > 1 && argv && argv[1] && argv[1][0]) {
+-		snprintf(direct_rom, sizeof direct_rom, "%s", argv[1]);
++	if (launcher.game[0]) {
++		snprintf(direct_rom, sizeof direct_rom, "%s", launcher.game);
+ 		direct_from = "argv";
+ 	} else {
+ 		char txt[96];
+@@ -7201,7 +7207,9 @@ static bool direct_launch(void)
+ 	snprintf(path, sizeof path, "%s", direct_rom);
+ 	enum game_end end = menu_open_path(path, &one->e[0]);
+ 	romlist_free(one);
+-	return end == GAME_QUIT || app_quit;
++	/* A frontend started this game: leaving it leaves the emulator. A game that
++	 * did not start stays here, so the menu can say why. */
++	return end == GAME_QUIT || app_quit || (launcher.back[0] && end != GAME_FAILED);
+ }
+ 
+ /* ---- Carga previa y secuencia de arranque ----------------------------------
+@@ -7803,6 +7811,9 @@ int main(int argc, char **argv)
+ 	char banner[192];
+ 	version_banner(banner, sizeof banner);
+ 	salsa64_log_init_banner("salsa64", banner);
++	launcher_api_parse(&launcher, argc, argv);
++	if (launcher.back[0])
++		salsa64_log("launcher: started by %s", launcher.back);
+ 	version_label(salsa64_version, salsa64_commit, version_text, sizeof version_text);
+ 	if (!version_build(salsa64_title, salsa64_appid, build_text, sizeof build_text))
+ 		build_text[0] = '\0';
+@@ -7972,9 +7983,9 @@ int main(int argc, char **argv)
+ 		 * (intro_run, en menu_loop); sin ella, todo en el principal. */
+ 		/* En la prueba automática no hay secuencia, salvo con el archivo intro-prueba. */
+ 		if ((!pres.autotest || file_exists(INTRO_TEST_PATH)) && !file_exists(INTRO_OFF_PATH) &&
+-		    ui_init_once() == RSXKIT_OK)
++		    !launcher.game[0] && ui_init_once() == RSXKIT_OK)
+ 			preload_start();
+-		direct_request(argc, argv);
++		direct_request();
+ 		salsa64_log("sin %s: menú", EMBED_PATH);
+ 		status = menu_loop();
+ 	}
+@@ -7997,6 +8008,10 @@ int main(int argc, char **argv)
+ 	}
+ 	salsa64_log("salida normal%s", app_quit ? " («Salir del juego» del sistema)" : "");
+ 	salsa64_ps3_fastmem_stop();
++	if (launcher.back[0])
++		salsa64_log("launcher: %s", xmb_quit ? "quit to the XMB" : "returning");
+ 	salsa64_log_shutdown();
++	if (!xmb_quit)
++		launcher_api_return(&launcher);
+ 	return status;
+ }

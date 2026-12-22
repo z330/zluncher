@@ -1,0 +1,20 @@
+Subject: Build for the PS3 with PSL1GHT (platform=psl1ght)
+---
+diff --git a/Makefile b/Makefile
+index 006625b..a6a1fbe 100644
+--- a/Makefile
++++ b/Makefile
+@@ -228,6 +228,13 @@ else ifeq ($(platform), ps3)
+    STATIC_LINKING = 1
+    FLAGS += -DMSB_FIRST -D__CELLOS_LV2__
+    OLD_GCC = 1
++else ifeq ($(platform), psl1ght)
++   TARGET := $(TARGET_NAME)_libretro_$(platform).a
++   CC = $(PS3DEV)/ppu/bin/ppu-gcc$(EXE_EXT)
++   AR = $(PS3DEV)/ppu/bin/ppu-ar$(EXE_EXT)
++   STATIC_LINKING = 1
++   FLAGS += -DMSB_FIRST -D__CELLOS_LV2__ -D__PSL1GHT__ -mcpu=cell -mno-sum-in-toc
++   INCFLAGS_PLATFORM = -I$(PSL1GHT)/ppu/include
+ else ifeq ($(platform), sncps3)
+    TARGET := $(TARGET_NAME)_libretro_ps3.a
+    CC = $(CELL_SDK)/host-win32/sn/bin/ps3ppusnc.exe

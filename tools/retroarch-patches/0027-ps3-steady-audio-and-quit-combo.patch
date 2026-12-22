@@ -1,0 +1,121 @@
+Subject: PS3: steady audio, and a pad combo to quit
+
+Rate control was off, as on every console: the ring drained a little each
+second when the core's frame rate and the display's differ (SNES and NES
+60.1 Hz, PS3 59.94 Hz), and every time it ran dry a silent block was
+heard. It is on now. The ring was fixed at 43 ms; it follows the latency
+setting now, 96 ms by default.
+
+START+SELECT quits a game. A launcher that passes --return-always gets
+the PS button's Quit as well (patch 0026 sends that one to the XMB).
+---
+--- a/audio/drivers/ps3_audio.c
++++ b/audio/drivers/ps3_audio.c
+@@ -28,6 +28,12 @@
+ #define AUDIO_BLOCKS 8
+ #define AUDIO_CHANNELS 2
+ 
++/* The ring between the frontend and the output thread, in blocks of
++ * AUDIO_BLOCK_SAMPLES (5.3 ms), follows the latency setting between
++ * these bounds. At a fixed 8 blocks (43 ms) one late frame ran it dry. */
++#define PS3_AUDIO_RING_MIN 8
++#define PS3_AUDIO_RING_MAX 48
++
+ /* Bound on any wait for the audio thread to consume, in microseconds
+  * (sysLwCondWait's unit; 0 there means no timeout at all), and how many
+  * of them before the caller gets the pass back. */
+@@ -115,6 +121,7 @@
+       unsigned *new_rate)
+ {
+    unsigned channels;
++   unsigned ring_blocks;
+    audioPortParam params;
+    ps3_audio_t *data                 = NULL;
+ #ifdef __PSL1GHT__
+@@ -178,8 +185,15 @@
+       return NULL;
+    }
+ 
++   /* The port always runs at 48 kHz: 48 samples a millisecond. */
++   ring_blocks = (latency * 48 + AUDIO_BLOCK_SAMPLES - 1) / AUDIO_BLOCK_SAMPLES;
++   if (ring_blocks < PS3_AUDIO_RING_MIN)
++      ring_blocks = PS3_AUDIO_RING_MIN;
++   if (ring_blocks > PS3_AUDIO_RING_MAX)
++      ring_blocks = PS3_AUDIO_RING_MAX;
++
+    data->ring_size = AUDIO_BLOCK_SAMPLES *
+-         channels * AUDIO_BLOCKS * sizeof(float);
++         channels * ring_blocks * sizeof(float);
+    data->ring_init = retro_spsc_init(&data->ring, data->ring_size);
+    if (!data->ring_init)
+    {
+--- a/config.def.h
++++ b/config.def.h
+@@ -1217,7 +1217,11 @@
+ #define DEFAULT_MENU_TOGGLE_GAMEPAD_COMBO INPUT_COMBO_NONE
+ #endif
+ 
++#if defined(__PS3__)
++#define DEFAULT_QUIT_GAMEPAD_COMBO INPUT_COMBO_START_SELECT
++#else
+ #define DEFAULT_QUIT_GAMEPAD_COMBO INPUT_COMBO_NONE
++#endif
+ 
+ #if defined(VITA)
+ #define DEFAULT_INPUT_BACKTOUCH_ENABLE false
+@@ -1524,6 +1528,10 @@
+ /* For most Android devices, 64ms is way too low. */
+ #define DEFAULT_OUT_LATENCY 128
+ #define DEFAULT_IN_LATENCY 128
++#elif defined(__PS3__)
++/* Six 60 Hz frames: a late frame is not heard. */
++#define DEFAULT_OUT_LATENCY 96
++#define DEFAULT_IN_LATENCY 64
+ #else
+ #define DEFAULT_OUT_LATENCY 64
+ #define DEFAULT_IN_LATENCY 64
+@@ -1567,7 +1575,7 @@
+ #endif
+ 
+ /* Audio rate control. */
+-#if !defined(RARCH_CONSOLE)
++#if !defined(RARCH_CONSOLE) || defined(__PS3__)
+ #define DEFAULT_RATE_CONTROL true
+ #else
+ #define DEFAULT_RATE_CONTROL false
+--- a/frontend/drivers/platform_ps3.c
++++ b/frontend/drivers/platform_ps3.c
+@@ -109,6 +109,10 @@
+  * passes PS3_RETURN_ARG there instead, and the return carries over. */
+ #define PS3_RELAUNCH_ARG "--ps3-relaunch"
+ #define PS3_RETURN_ARG   "--return="
++/* With this argument too, the PS button's Quit also goes back to the
++ * launcher. Without it that Quit goes to the XMB. */
++#define PS3_RETURN_ALWAYS_ARG "--return-always"
++static bool ps3_return_always = false;
+ 
+ /* multiMAN's Retro column starts a core with the ROM as its only argument
+  * and expects to be started again (its RELOAD.SELF) when the core quits.
+@@ -120,6 +124,10 @@
+    const char *content   = NULL;
+ 
+    for (i = 1; i < argc; i++)
++      if (argv[i] && string_is_equal(argv[i], PS3_RETURN_ALWAYS_ARG))
++         ps3_return_always = true;
++
++   for (i = 1; i < argc; i++)
+    {
+       if (!argv[i] || !*argv[i])
+          continue;
+@@ -762,8 +770,9 @@
+        * failed; then quit as usual. */
+       if (     multiman_detected
+ #ifdef HAVE_SYSUTILS
+-            && retro_atomic_load_acquire_int(&ps3_sysutil_exit_state)
+-               == PS3_SYSUTIL_EXIT_NONE
++            && (  ps3_return_always
++               || retro_atomic_load_acquire_int(&ps3_sysutil_exit_state)
++                  == PS3_SYSUTIL_EXIT_NONE)
+ #endif
+             && path_is_valid(ps3_return_self))
+       {

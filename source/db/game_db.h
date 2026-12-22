@@ -54,7 +54,7 @@ public:
 
     bool toggle_favorite(size_t index);
     void record_launch(size_t index, uint64_t now_ms);
-    void set_cover_url(size_t index, const std::string& cover_url);
+    void set_cover_url(size_t index, const std::string& cover_url, const std::string& expected_path = "");
 
 private:
     void rebuild_indexes_locked();
@@ -62,6 +62,7 @@ private:
     mutable std::mutex mu_;
     std::vector<webman::WebmanGameEntry> entries_;
     std::unordered_map<std::string, size_t> path_index_;
+    std::vector<std::string> rom_systems_;
     std::vector<size_t> platform_buckets_[9];
     uint64_t last_sync_ms_ = 0;
 };

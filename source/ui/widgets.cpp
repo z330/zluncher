@@ -243,7 +243,10 @@ void draw_rail(Canvas& c, const Context& ctx, int active) {
     const RailLook& look = m.layout == pal::Layout::Compact ? kRailCompact : kRailTv;
     const std::vector<TabInfo> tabs = tab_list(ctx);
     const int n = (int)tabs.size();
-    if (active >= n) active = -1;
+    const auto selected = std::find_if(tabs.begin(), tabs.end(), [active](const TabInfo& tab) {
+        return tab.id == active;
+    });
+    active = selected == tabs.end() ? -1 : int(selected - tabs.begin());
     ease_rail(tabs, active);
     const std::vector<float>& open = g_rail.open;
 
@@ -320,7 +323,7 @@ void draw_header(Canvas& c, const Context& ctx, int active) {
     const Metrics& m = ctx.metrics;
     const int cy = m.header_cy;
     c.fill_vgradient({0, 0, c.width(), m.header_h + 10}, gfx::with_alpha(t.bg, 235), gfx::with_alpha(t.bg, 0));
-    draw_rail(c, ctx, active >= 0 ? active : ctx.app.root_tab());
+    draw_rail(c, ctx, active);
 
     constexpr int logo = 50;
     draw_app_logo(c, ctx, m.rail_cx, cy, logo);
@@ -700,6 +703,22 @@ void draw_game_box(Canvas& c, const Rect& r, const std::string& art, const std::
         look = {gfx::rgb(0x3A3E46), gfx::rgb(0xE2E5EA), gfx::rgb(0x9DA2AB), gfx::rgb(0x111318), gfx::rgb(0x6E737C), 55};
         break;
     }
+    if (style == BoxStyle::ROM && tag) {
+        const std::string_view system(tag);
+        struct RomAccent { std::string_view system; unsigned color; };
+        static constexpr RomAccent accents[] = {
+            {"NES", 0xFF7777}, {"Famicom Disk System", 0xFFB56E}, {"SNES", 0xC9ADFF},
+            {"N64", 0x8DE48C}, {"3DO", 0xFFDA7F}, {"Genesis", 0x82B8FF},
+            {"Master System", 0xFF999F}, {"Game Gear", 0x79DFE9}, {"Sega CD", 0xA3AFFF},
+            {"Sega 32X", 0xFFA879}, {"GB", 0xC2DF80}, {"GBC", 0xDD9FEF}, {"GBA", 0xADA4FF},
+            {"Arcade", 0xFFAFDC}, {"PC Engine", 0xF0B485},
+        };
+        for (const auto& accent : accents) {
+            if (system != accent.system) continue;
+            look.rule = look.label = gfx::rgb(accent.color);
+            break;
+        }
+    }
     c.fill_rounded(r, radius, look.body);
     const int f = std::max(3, r.w * 3 / 100);
     const int band = std::max(14, r.w * 135 / 1000);
@@ -709,7 +728,10 @@ void draw_game_box(Canvas& c, const Rect& r, const std::string& art, const std::
     const int lpx = std::max(10, band * 64 / 100);
     const int ly = band_r.y + (band - gfx::font_metrics(Face::SansBold, lpx).line_height) / 2;
     std::string label = box_label(style);
-    if (tag && *tag) label += std::string(" \xC2\xB7 ") + tag;
+    if (tag && *tag) {
+        if (style == BoxStyle::ROM) label = tag;
+        else label += std::string(" \xC2\xB7 ") + tag;
+    }
     label = gfx::ellipsize(Face::SansBold, lpx, label, band_r.w - band * 8 / 10);
     gfx::draw_text(c, Face::SansBold, lpx, band_r.x + band * 4 / 10, ly, label, look.label);
     c.fill({band_r.x, band_r.bottom() - 1, band_r.w, 1}, look.rule);
@@ -742,6 +764,21 @@ void draw_game_box(Canvas& c, const Rect& r, const std::string& art, const std::
         c.fill_vgradient(window, stub.top, stub.bottom);
         const int px = std::max(14, window.w / 9);
         const int pad = window.w / 10;
+        if (style == BoxStyle::ROM && !g_covers_passing) {
+            const std::string_view system = tag ? tag : "";
+            const bool disc = system == "3DO" || system == "Sega CD";
+            const int size = std::max(6, window.w / 8);
+            const int x = window.x + window.w / 2;
+            const int y = window.y + window.h * 3 / 4;
+            if (disc) {
+                c.fill_circle(x, y, size, look.label);
+                c.fill_circle(x, y, std::max(2, size / 4), look.band_bottom);
+            } else {
+                c.fill_rounded({x - size, y - size, 2 * size, 2 * size}, 3, look.label);
+                c.fill({x - size * 3 / 4, y - size / 2, size * 3 / 2, size}, look.band_bottom);
+                c.fill({x - size / 2, y + size * 3 / 4, size, std::max(1, size / 4)}, look.band_bottom);
+            }
+        }
         if (!g_covers_passing)
             gfx::draw_wrapped(c, Face::SansBold, px, window.x + pad, window.y + window.h / 5, window.w - 2 * pad, title,
                               stub.text, 4);
