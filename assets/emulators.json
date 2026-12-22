@@ -2,14 +2,14 @@
  "base_url": "",
  "emulators": [
   {
-   "file": "nestopia_libretro_ps3.SELF",
-   "name": "Nestopia UE",
+   "file": "fceumm_libretro_ps3.SELF",
+   "name": "FCEUmm",
    "systems": [
     "NES",
     "Famicom Disk System"
    ],
-   "size": 5562880,
-   "sha256": "0d34ad7eb65b4ff266867ea99b4c0002f35c630d7b3c738ccac4547208b4e7d2"
+   "size": 4947328,
+   "sha256": "f2cbbce3b20e059e2d2989f7c7ed144866db6b7ad8056acd6c182ced36ca146e"
   },
   {
    "file": "snes9x2010_libretro_ps3.SELF",
@@ -17,8 +17,8 @@
    "systems": [
     "SNES"
    ],
-   "size": 5146160,
-   "sha256": "207d3b56c3f37456c8a4e4ccf72cd39fd4ca1db761cedea99954e555555f0408"
+   "size": 5147472,
+   "sha256": "f61a5eb171214d41c154358d74c8276936f24e04a49e592add2b1852d1347947"
   },
   {
    "file": "salsa64.self",

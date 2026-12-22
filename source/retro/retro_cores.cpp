@@ -71,7 +71,7 @@ const std::vector<SystemInfo>& systems() {
          {{"fceumm_libretro", "FCEUmm"}, {"nestopia_libretro", "Nestopia UE"}, {"quicknes_libretro", "QuickNES"}},
          "", ""},
         {"Famicom Disk System", "Nintendo - Family Computer Disk System",
-         {{"nestopia_libretro", "Nestopia UE"}, {"fceumm_libretro", "FCEUmm"}},
+         {{"fceumm_libretro", "FCEUmm"}, {"nestopia_libretro", "Nestopia UE"}},
          "disksys.rom", "https://raw.githubusercontent.com/Abdess/retrobios/main/bios/Arcade/FBNeo/fdsbios.nes", 8192},
         {"GBA", "Nintendo - Game Boy Advance",
          {{"mgba_libretro", "mGBA"}, {"vba_next_libretro", "VBA Next"}, {"gpsp_libretro", "gpSP"}},

@@ -37,7 +37,7 @@ confirm_quit = "false"
 quit_on_close_content = "2"
 )";
     // Beetle VB measured faster with threaded video on a PS3 (../retroarch-ps3/docs/cores.md).
-    static const char* const kCores[] = {"Nestopia", "Snes9x 2010", "Snes9x", "Gambatte", "mGBA", "Beetle VB",
+    static const char* const kCores[] = {"FCEUmm", "Nestopia", "Snes9x 2010", "Snes9x", "Gambatte", "mGBA", "Beetle VB",
         "Genesis Plus GX", "PicoDrive", "FinalBurn Neo (neogeo subset)", "FB Alpha 2012", "MAME 2003-Plus",
         "Beetle NeoPop", "Beetle PCE Fast", "Stella 2014", "ProSystem", "Handy", "Beetle WonderSwan", "VecX", "Opera"};
     std::vector<std::pair<std::string, std::string>> files;

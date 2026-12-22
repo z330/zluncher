@@ -18,7 +18,7 @@ systems=("$@")
 for s in "${systems[@]}"; do [[ "$s" =~ ^[a-z0-9-]+$ ]] || { echo "odd system name: $s" >&2; exit 2; }; done
 
 # One core per job: the ones source/webman/webman_parser.cpp and source/retro/retro_cores.cpp choose.
-keep=" nestopia snes9x2010 gambatte mgba mednafen_vb genesis_plus_gx picodrive fbneo_neogeo fbalpha2012
+keep=" fceumm snes9x2010 gambatte mgba mednafen_vb genesis_plus_gx picodrive fbneo_neogeo fbalpha2012
   mame2003_plus mednafen_ngp mednafen_pce_fast stella2014 prosystem handy mednafen_wswan vecx opera "
 
 stage="$(mktemp -d)"
@@ -52,7 +52,9 @@ for s in "${systems[@]}"; do
   grep -qP "^$s\t.*\tdefault$" <<< "$results" || { echo "build-cores: no core for $s (build status ${status:-0})" >&2; missing=1; }
 done
 mkdir -p emulators
-rsync -a --include='*_libretro_psl1ght.SELF' --exclude='*' "$host:$work/retroarch-ps3/build/out/" emulators/
+wanted=()
+for core in $keep; do wanted+=("--include=${core}_libretro_psl1ght.SELF"); done  # out/ may hold cores no longer used
+rsync -a "${wanted[@]}" --exclude='*' "$host:$work/retroarch-ps3/build/out/" emulators/
 for f in emulators/*_libretro_psl1ght.SELF; do
   [ -e "$f" ] && mv -f "$f" "${f%_psl1ght.SELF}_ps3.SELF"
 done

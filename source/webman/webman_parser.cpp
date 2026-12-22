@@ -142,8 +142,8 @@ struct SystemCore {
     const char* core;
 };
 const SystemCore kSystemCores[] = {
-    {"NES", "nestopia_libretro_ps3.SELF"},
-    {"Famicom Disk System", "nestopia_libretro_ps3.SELF"},
+    {"NES", "fceumm_libretro_ps3.SELF"},
+    {"Famicom Disk System", "fceumm_libretro_ps3.SELF"},
     {"SNES", "snes9x2010_libretro_ps3.SELF"},
     {"N64", "salsa64.self"},
     {"NDS", "salsads.self"},

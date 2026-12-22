@@ -15,7 +15,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 LIST = ROOT / "assets/emulators.json"
 # The first emulator that lists a system is the one installed for it.
 EMULATORS = [
-    ("nestopia_libretro_ps3.SELF", "Nestopia UE", ["NES", "Famicom Disk System"]),
+    ("fceumm_libretro_ps3.SELF", "FCEUmm", ["NES", "Famicom Disk System"]),
     ("snes9x2010_libretro_ps3.SELF", "Snes9x 2010", ["SNES"]),
     ("salsa64.self", "Salsa64", ["N64"]),
     ("salsads.self", "SalsaDS", ["NDS"]),
